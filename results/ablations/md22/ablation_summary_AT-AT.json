@@ -1,0 +1,52 @@
+{
+  "atoms_only": {
+    "id": "A",
+    "description": "Atoms only (--k-bond-splats 0)",
+    "expected_trainable_params": 4993267,
+    "completed_seeds": 3,
+    "per_seed": {
+      "0": {
+        "epochs_completed": 267,
+        "best_epoch": 264,
+        "n_trainable_params": 4993267,
+        "n_allocated_params": 5052767,
+        "energy_mae_mev": 1.97954782425108,
+        "energy_rmse_mev": 2.5304615541385616,
+        "force_mae_mev_per_ang": 2.0604495435580787,
+        "force_rmse_mev_per_ang": 3.035256711862445,
+        "n_test": 17001,
+        "n_nonfinite_test": 0,
+        "nonfinite_train_batches": 0,
+        "mean_epoch_seconds": 146.48
+      },
+      "1": {
+        "epochs_completed": 267,
+        "best_epoch": 262,
+        "n_trainable_params": 4993267,
+        "n_allocated_params": 5052767,
+        "energy_mae_mev": 2.0042477757606565,
+        "energy_rmse_mev": 2.56014898735741,
+        "force_mae_mev_per_ang": 2.0042142431576155,
+        "force_rmse_mev_per_ang": 2.964014764362352,
+        "n_test": 17001,
+        "n_nonfinite_test": 0,
+        "nonfinite_train_batches": 0,
+        "mean_epoch_seconds": 145.0
+      },
+      "2": {
+        "epochs_completed": 267,
+        "best_epoch": 265,
+        "n_trainable_params": 4993267,
+        "n_allocated_params": 5052767,
+        "energy_mae_mev": 2.037952816343969,
+        "energy_rmse_mev": 2.6240028953912486,
+        "force_mae_mev_per_ang": 2.2416724157475185,
+        "force_rmse_mev_per_ang": 3.3259184669223636,
+        "n_test": 17001,
+        "n_nonfinite_test": 0,
+        "nonfinite_train_batches": 1096,
+        "mean_epoch_seconds": 144.54
+      }
+    }
+  }
+}

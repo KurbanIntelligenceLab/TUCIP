@@ -1,0 +1,111 @@
+{
+  "integrator": "Velocity Verlet NVE (dt = 0.5 fs, float64 phase space, strict float32 allow_tf32=False forces)",
+  "aspirin_21at_nve": {
+    "anisotropic_k1_default": {
+      "n_atoms": 21,
+      "n_steps": 2000,
+      "dt_fs": 0.5,
+      "sim_time_ps": 1.0,
+      "nonfinite_steps": 0,
+      "wall_seconds": 151.21,
+      "steps_per_sec": 13.23,
+      "mean_temperature_K": 403.41,
+      "std_temperature_K": 54.2,
+      "energy_drift_slope_mev_per_atom_ps": -0.007345,
+      "total_energy_std_mev_per_atom": 0.04463,
+      "kinetic_energy_std_mev_per_atom": 6.3388,
+      "etot_to_ekin_fluctuation_ratio": 0.007041,
+      "max_abs_etot_deviation_mev_per_atom": 0.213844,
+      "max_linear_momentum_u_A_fs": 1.213e-07,
+      "max_angular_momentum_change_u_A2_fs": 4.367e-07
+    },
+    "anisotropic_k0_atoms_only": {
+      "n_atoms": 21,
+      "n_steps": 2000,
+      "dt_fs": 0.5,
+      "sim_time_ps": 1.0,
+      "nonfinite_steps": 0,
+      "wall_seconds": 142.48,
+      "steps_per_sec": 14.04,
+      "mean_temperature_K": 402.41,
+      "std_temperature_K": 53.78,
+      "energy_drift_slope_mev_per_atom_ps": -0.012307,
+      "total_energy_std_mev_per_atom": 0.047392,
+      "kinetic_energy_std_mev_per_atom": 6.2901,
+      "etot_to_ekin_fluctuation_ratio": 0.007534,
+      "max_abs_etot_deviation_mev_per_atom": 0.220767,
+      "max_linear_momentum_u_A_fs": 2.425e-07,
+      "max_angular_momentum_change_u_A2_fs": 5.305e-07
+    },
+    "spherical_k1_isotropic": {
+      "n_atoms": 21,
+      "n_steps": 2000,
+      "dt_fs": 0.5,
+      "sim_time_ps": 1.0,
+      "nonfinite_steps": 0,
+      "wall_seconds": 140.2,
+      "steps_per_sec": 14.27,
+      "mean_temperature_K": 402.48,
+      "std_temperature_K": 53.03,
+      "energy_drift_slope_mev_per_atom_ps": -0.007391,
+      "total_energy_std_mev_per_atom": 0.044886,
+      "kinetic_energy_std_mev_per_atom": 6.2018,
+      "etot_to_ekin_fluctuation_ratio": 0.007238,
+      "max_abs_etot_deviation_mev_per_atom": 0.216498,
+      "max_linear_momentum_u_A_fs": 1.723e-07,
+      "max_angular_momentum_change_u_A2_fs": 2.661e-07
+    }
+  },
+  "buckyball_catcher_148at_nve": {
+    "anisotropic_k1_default": {
+      "n_atoms": 148,
+      "n_steps": 1000,
+      "dt_fs": 0.5,
+      "sim_time_ps": 0.5,
+      "nonfinite_steps": 0,
+      "wall_seconds": 78.86,
+      "steps_per_sec": 12.68,
+      "mean_temperature_K": 362.12,
+      "std_temperature_K": 17.98,
+      "energy_drift_slope_mev_per_atom_ps": 0.007759,
+      "total_energy_std_mev_per_atom": 0.017684,
+      "kinetic_energy_std_mev_per_atom": 2.2929,
+      "etot_to_ekin_fluctuation_ratio": 0.007713,
+      "max_abs_etot_deviation_mev_per_atom": 0.068414,
+      "max_linear_momentum_u_A_fs": 5.608e-07,
+      "max_angular_momentum_change_u_A2_fs": 1.961e-06,
+      "host_guest_com_dist_ang_range": [
+        4.8136,
+        5.599
+      ],
+      "guest_c60_mean_rot_speed_deg_per_ps": 7.598,
+      "guest_c60_cumulative_rotation_deg": 3.799,
+      "guest_c60_net_kabsch_rotation_deg": 3.533
+    },
+    "anisotropic_k0_atoms_only": {
+      "n_atoms": 148,
+      "n_steps": 1000,
+      "dt_fs": 0.5,
+      "sim_time_ps": 0.5,
+      "nonfinite_steps": 0,
+      "wall_seconds": 73.23,
+      "steps_per_sec": 13.66,
+      "mean_temperature_K": 362.11,
+      "std_temperature_K": 18.05,
+      "energy_drift_slope_mev_per_atom_ps": 0.007738,
+      "total_energy_std_mev_per_atom": 0.018523,
+      "kinetic_energy_std_mev_per_atom": 2.3013,
+      "etot_to_ekin_fluctuation_ratio": 0.008049,
+      "max_abs_etot_deviation_mev_per_atom": 0.070431,
+      "max_linear_momentum_u_A_fs": 2.728e-07,
+      "max_angular_momentum_change_u_A2_fs": 2.9e-06,
+      "host_guest_com_dist_ang_range": [
+        4.8198,
+        5.599
+      ],
+      "guest_c60_mean_rot_speed_deg_per_ps": 7.65,
+      "guest_c60_cumulative_rotation_deg": 3.825,
+      "guest_c60_net_kabsch_rotation_deg": 3.589
+    }
+  }
+}

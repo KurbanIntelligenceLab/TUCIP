@@ -1,0 +1,11 @@
+{
+  "all_held_out": {
+    "n_test": 5502,
+    "n_force_components": 2442888,
+    "n_nonfinite": 0,
+    "energy_mae_mev": 10.797618041551651,
+    "energy_rmse_mev": 14.421596323168723,
+    "force_mae_mev_per_ang": 2.3420783905745193,
+    "force_rmse_mev_per_ang": 3.719063276388552
+  }
+}

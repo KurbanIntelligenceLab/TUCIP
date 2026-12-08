@@ -1,0 +1,39 @@
+# PyTorch checkpoints and model weights
+*.pt
+*.pth
+*.bin
+*.ckpt
+checkpoints/
+**/checkpoints/**
+
+# Local datasets and caches
+data/
+*_cache/
+*_raw/
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.sqlite
+*.xz
+
+# Logs and temporary files
+*.log
+*.tmp
+.*.tmp
+
+# Python / build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
