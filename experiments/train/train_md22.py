@@ -336,7 +336,7 @@ def train_md22(
     log_path = run_dir / "training_log.json"
 
     if resume and last_ckpt_path.exists():
-        ck = torch.load(last_ckpt_path, map_location=device)
+        ck = torch.load(last_ckpt_path, map_location=device, weights_only=False)
         model.load_state_dict(ck["model"], strict=False)
         optimizer.load_state_dict(ck["optimizer"])
         ema.load_state_dict(ck["ema"], model=model)
@@ -661,7 +661,7 @@ def train_md22(
 
     panel_results = None
     if evaluate_test and best_ckpt_path.exists():
-        best_ckpt = torch.load(best_ckpt_path, map_location=device)
+        best_ckpt = torch.load(best_ckpt_path, map_location=device, weights_only=False)
         model.load_state_dict(best_ckpt["model"], strict=True)
         eval_bs = max(batch_size * 2, 1)
         panel_results = evaluate_md22_test_set(

@@ -552,6 +552,103 @@ def test_tucip_alias_and_checkpoint_compatibility(device: torch.device) -> None:
     assert torch.allclose(f1, f2, atol=1e-5)
 
 
+def test_common_clipper_stopper_and_checkpoint_roundtrip(device: torch.device) -> None:
+    from tucip.common import PlateauStopper, ZScoreGradClipper
+    from tucip.data.qm7x import TUCIPQM7X
+    from tucip.data.spice import TUCIPMultiMol
+
+    eval_dir = str(Path(__file__).resolve().parents[1] / "experiments" / "eval")
+    if eval_dir not in sys.path:
+        sys.path.insert(0, eval_dir)
+    from nve_md import load_md22_checkpoint
+    from qm7x_dipole_probe import load_qm7x_prod_checkpoint
+    from spice_s66 import build_spice_model_from_checkpoint
+
+    # 1. Exercise ZScoreGradClipper, PlateauStopper, and SharedForceReferences.from_dict
+    p = torch.nn.Parameter(torch.ones(8, device=device))
+    clipper = ZScoreGradClipper(threshold=2.5, alpha=0.99, warmup=2)
+    for g_scale in (1.0, 1.0, 5.0):
+        p.grad = torch.full_like(p, g_scale)
+        gn = clipper([p])
+        assert math.isfinite(gn)
+    clipper2 = ZScoreGradClipper()
+    clipper2.load_state_dict(clipper.state_dict())
+    assert clipper2.count == 3
+
+    stopper = PlateauStopper()
+    stopper.observe(1.0)
+    stopper.observe(1.0)
+    assert stopper.bad_checks == 1
+    assert stopper.should_stop(epoch=100, min_epochs=10, patience=1, lr_grace=1) is True
+
+    refs = SharedForceReferences(per_element={1: -13.6, 6: -1028.0, 8: -2042.0}, residual_mean=0.05, residual_std=1.2)
+    refs_rt = SharedForceReferences.from_dict({"per_element": {"1": -13.6, "6": -1028.0, "8": -2042.0}, "residual_mean": 0.05, "residual_std": 1.2})
+    assert refs_rt == refs
+
+    R = torch.randn(1, 5, 3, device=device, dtype=torch.float32)
+    Z = torch.tensor([[6, 6, 8, 1, 1]], device=device, dtype=torch.long)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+
+        # 2. MD22 / Chignolin checkpoint round-trip
+        md22_cfg = dict(
+            hidden_dim=32, num_vec_channels=8, num_quad_channels=4, k_bond_splats=1,
+            num_layers=2, d_edge=16, d_bond_vec=4, d_edge_vec=8, d_edge_quad=8,
+            num_fourier_shells=8, d_ffn=48, r_max=5.5, r0_intra=0.25, max_shift=0.50,
+            overlap_features=True, anisotropic=True, long_range=True, readout_linear_mix=0.15,
+            covalent_core=True, core_alpha_sr=0.78, core_scale=0.60,
+        )
+        m_md22 = TUCIP(**md22_cfg, energy_mean=refs.residual_mean, energy_std=refs.residual_std, per_element_ref=refs.per_element).to(device).eval()
+        md22_ckpt = tmp_path / "md22_best.pt"
+        torch.save({"model": m_md22.state_dict(), "refs": refs.to_dict(), "config": md22_cfg}, md22_ckpt)
+        m_md22_loaded, _ = load_md22_checkpoint(md22_ckpt, device=device)
+        e_a, f_a = m_md22(R.clone().requires_grad_(True), Z)
+        e_b, f_b = m_md22_loaded(R.clone().requires_grad_(True), Z)
+        assert torch.allclose(e_a, e_b, atol=1e-6) and torch.allclose(f_a, f_b, atol=1e-5)
+
+        # 3. SPICE checkpoint round-trip
+        spice_cfg = dict(
+            hidden_dim=32, num_vec_channels=8, num_quad_channels=4, k_bond_splats=1,
+            num_layers=2, d_edge=16, d_bond_vec=4, d_edge_vec=8, d_edge_quad=8,
+            num_fourier_shells=8, d_ffn=48, r_max=5.5, r0_intra=0.25, long_range=True,
+            readout_linear_mix=0.15, covalent_core=True, core_alpha_sr=0.78, core_scale=0.60,
+            direct_forces=False, eps_vq=0.025, inv_norm_eps=1e-4, cov_s_cap=3.5,
+            full_norm_mix=0.15, readout_gate="swiglu",
+        )
+        m_sp = TUCIPMultiMol(**spice_cfg, scale_bias_per_atom=True, energy_mean=refs.residual_mean, energy_std=refs.residual_std, per_element_ref=refs.per_element).to(device).eval()
+        sp_ckpt = tmp_path / "spice_best.pt"
+        torch.save({"model": m_sp.state_dict(), "refs": refs.to_dict(), "config": spice_cfg}, sp_ckpt)
+        m_sp_loaded, _, _ = build_spice_model_from_checkpoint(sp_ckpt, device=device)
+        e_sa, f_sa = m_sp(R.clone().requires_grad_(True), Z)
+        e_sb, f_sb = m_sp_loaded(R.clone().requires_grad_(True), Z)
+        assert torch.allclose(e_sa, e_sb, atol=1e-6) and torch.allclose(f_sa, f_sb, atol=1e-5)
+
+        # 4. QM7-X checkpoint round-trip
+        qm_cfg = dict(
+            variant="v10_qm7x_prod",
+            hidden_dim=32, num_vec_channels=8, num_quad_channels=4, k_bond_splats=1,
+            num_layers=2, d_edge=16, d_bond_vec=4, num_fourier_shells=8, num_radial=32,
+            num_heads=4, d_ffn=48, r_max=5.5, r0=0.06, r0_intra=0.25, max_shift=0.50,
+            eps_vq=0.002, inv_norm_eps=1e-5, norm_linear_mix=0.10, rbf_beta_scale=1.0,
+            edge_pair_readout=True, readout_gate="sigmoid_glu", cov_s_cap=3.7,
+            long_range=True, readout_linear_mix=0.15, covalent_core=True,
+            core_alpha_sr=0.78, core_scale=0.60,
+        )
+        m_qm = TUCIPQM7X(
+            max_z=100,
+            **{k: v for k, v in qm_cfg.items() if k != "variant"},
+            direct_forces=False, scale_bias_per_atom=True,
+            energy_mean=refs.residual_mean, energy_std=refs.residual_std, per_element_ref=refs.per_element,
+        ).to(device).eval()
+        qm_ckpt = tmp_path / "qm7x_best.pt"
+        torch.save({"model_state_dict": m_qm.state_dict(), "references": refs.to_dict(), "config": qm_cfg}, qm_ckpt)
+        m_qm_loaded, _, _ = load_qm7x_prod_checkpoint(qm_ckpt, device=device)
+        e_qa, f_qa = m_qm(R.clone().requires_grad_(True), Z)
+        e_qb, f_qb = m_qm_loaded(R.clone().requires_grad_(True), Z)
+        assert torch.allclose(e_qa, e_qb, atol=1e-6) and torch.allclose(f_qa, f_qb, atol=1e-5)
+
+
 def main() -> None:
     torch.set_num_threads(4)
     torch.backends.cuda.matmul.allow_tf32 = False

@@ -8,6 +8,7 @@ from __future__ import annotations
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 import hashlib
+import math
 import os
 from pathlib import Path
 from typing import Iterable
@@ -48,6 +49,14 @@ class SplitArtifact:
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
 
+    @classmethod
+    def from_dict(cls, data: dict) -> SharedForceReferences:
+        return cls(
+            per_element={int(k): float(v) for k, v in data["per_element"].items()},
+            residual_mean=float(data["residual_mean"]),
+            residual_std=float(data["residual_std"]),
+        )
+
 
 @dataclass(frozen=True)
 class SharedForceReferences:
@@ -63,6 +72,14 @@ class SharedForceReferences:
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict) -> SharedForceReferences:
+        return cls(
+            per_element={int(k): float(v) for k, v in data["per_element"].items()},
+            residual_mean=float(data["residual_mean"]),
+            residual_std=float(data["residual_std"]),
+        )
 
 
 def sha256_file(path: Path) -> str:

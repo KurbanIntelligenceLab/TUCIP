@@ -40,9 +40,6 @@ from s66_separation import compute_com, load_begdb_1p00_complexes
 from tucip.data.qm7x import ASGFQM7XV10, DEFAULT_QM7X_RAW_DIR, build_or_load_qm7x_splits
 from tucip.common import EV_TO_MEV, SharedForceReferences
 from tucip.data.spice import ASGFMultiMolV10, SYMBOL_TO_Z
-import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'train'))
-from train_qm7x import resolve_variant_config
 
 Z_TO_SYMBOL = {int(v): k for k, v in SYMBOL_TO_Z.items()}
 AUSTIN_TZ = ZoneInfo("America/Chicago")
@@ -50,50 +47,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_qm7x_ckpt(ckpt_path: Path, device: torch.device) -> tuple[ASGFQM7XV10, dict, SharedForceReferences]:
-    ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
-    cfg = ck["config"]
-    refs = SharedForceReferences.from_dict(ck["references"])
-    nm, rb, ep, rg, cc = resolve_variant_config(cfg)
-    model = ASGFQM7XV10(
-        max_z=int(cfg.get("max_z", 32)),
-        hidden_dim=int(cfg.get("hidden_dim", 196)),
-        num_layers=int(cfg.get("num_layers", 6)),
-        d_edge=int(cfg.get("d_edge", 64)),
-        d_bond_vec=int(cfg.get("d_bond_vec", 16)),
-        num_rbf=int(cfg.get("num_rbf", 32)),
-        num_heads=int(cfg.get("num_heads", 4)),
-        num_vec_channels=int(cfg.get("num_vec_channels", 72)),
-        num_quad_channels=int(cfg.get("num_quad_channels", 32)),
-        num_st_couplings=int(cfg.get("num_st_couplings", 16)),
-        num_gf_shells=int(cfg.get("num_gf_shells", 8)),
-        num_lr_channels=int(cfg.get("num_lr_channels", 16)),
-        k_bond_splats=int(cfg.get("k_bond_splats", 1)),
-        d_ffn=int(cfg.get("d_ffn", 201)),
-        r_max=float(cfg.get("r_max", 5.5)),
-        r0=float(cfg.get("r0", 0.06)),
-        r0_intra=float(cfg.get("r0_intra", 0.25)),
-        max_shift=float(cfg.get("max_shift", 0.50)),
-        eps_vq=float(cfg.get("eps_vq", 0.002)),
-        inv_norm_eps=float(cfg.get("inv_norm_eps", 1e-5)),
-        norm_linear_mix=nm,
-        rbf_beta_scale=rb,
-        edge_pair_readout=ep,
-        readout_gate=rg,
-        cov_s_cap=cc,
-        long_range=bool(cfg.get("long_range", True)),
-        readout_linear_mix=float(cfg.get("readout_linear_mix", 0.15)),
-        covalent_core=bool(cfg.get("covalent_core", True)),
-        core_alpha_sr=float(cfg.get("core_alpha_sr", 0.78)),
-        core_scale=float(cfg.get("core_scale", 0.60)),
-        direct_forces=False,
-        scale_bias_per_atom=True,
-        energy_mean=refs.residual_mean,
-        energy_std=refs.residual_std,
-        per_element_ref=refs.per_element,
-    ).to(device)
-    model.load_state_dict(ck["model_state_dict"], strict=True)
-    model.eval()
-    return model, ck, refs
+    return load_qm7x_prod_checkpoint(ckpt_path, device=device)
 
 
 def parse_multi_xyz(xyz_path: Path) -> list[dict]:
