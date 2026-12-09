@@ -1,11 +1,11 @@
 # TUCIP: Tunable Unbound Clouds for Interatomic Potentials
 
-**Can Polat**<sup>1</sup>, **Mustafa Kurban**<sup>2,3</sup>, **Erchin Serpedin**<sup>1</sup>, **Hasan Kurban**<sup>4,2</sup>
+**Can Polat**<sup>a</sup>, **Mustafa Kurban**<sup>b,c</sup>, **Erchin Serpedin**<sup>a</sup>, and **Hasan Kurban**<sup>d</sup>
 
-<sup>1</sup> Department of Electrical and Computer Engineering, Texas A&M University, College Station, Texas, USA
-<sup>2</sup> Department of Electrical and Computer Engineering, Texas A&M University at Qatar, Doha, Qatar
-<sup>3</sup> Department of Prosthetics and Orthotics, Ankara University, Ankara, Turkey
-<sup>4</sup> College of Science and Engineering, Hamad Bin Khalifa University, Doha, Qatar
+<sup>a</sup> Department of Electrical and Computer Engineering, Texas A&M University, College Station, Texas, USA.<br>
+<sup>b</sup> Department of Electrical and Computer Engineering, Texas A&M University at Qatar, Doha, Qatar.<br>
+<sup>c</sup> Department of Prosthetics and Orthotics, Ankara University, Ankara, Turkey.<br>
+<sup>d</sup> College of Science and Engineering, Hamad Bin Khalifa University, Doha, Qatar.
 
 ## Abstract
 
