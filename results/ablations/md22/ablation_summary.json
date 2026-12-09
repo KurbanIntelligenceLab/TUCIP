@@ -1,0 +1,82 @@
+{
+  "atoms_only": {
+    "id": "A",
+    "description": "Atoms only (--k-bond-splats 0)",
+    "expected_trainable_params": 4993267,
+    "completed_seeds": 1,
+    "per_seed": {
+      "0": {
+        "epochs_completed": 200,
+        "best_epoch": 197,
+        "n_trainable_params": 4993267,
+        "n_allocated_params": 5052767,
+        "energy_mae_mev": 2.0664123483269927,
+        "energy_rmse_mev": 2.6133466078036482,
+        "force_mae_mev_per_ang": 2.1283876385816223,
+        "force_rmse_mev_per_ang": 3.239980739629698,
+        "n_test": 79109,
+        "n_nonfinite_test": 0,
+        "nonfinite_train_batches": 0,
+        "mean_epoch_seconds": 432.93
+      }
+    }
+  },
+  "no_long_range": {
+    "id": "B",
+    "description": "No long-range Coulomb/dispersion (--no-long-range)",
+    "expected_trainable_params": 4994749,
+    "completed_seeds": 1,
+    "per_seed": {
+      "0": {
+        "epochs_completed": 200,
+        "best_epoch": 200,
+        "n_trainable_params": 4994749,
+        "n_allocated_params": 5054249,
+        "energy_mae_mev": 2.0360329128475234,
+        "energy_rmse_mev": 2.584230727219364,
+        "force_mae_mev_per_ang": 2.2360938157601877,
+        "force_rmse_mev_per_ang": 3.5024404040050787,
+        "n_test": 79109,
+        "n_nonfinite_test": 0,
+        "nonfinite_train_batches": 0,
+        "mean_epoch_seconds": 441.2
+      }
+    }
+  },
+  "valence_on_nucleus": {
+    "id": "C",
+    "description": "Valence Gaussians held on nucleus (--max-shift 0)",
+    "expected_trainable_params": 4994168,
+    "completed_seeds": 1,
+    "per_seed": {
+      "0": {
+        "epochs_completed": 200,
+        "best_epoch": 200,
+        "n_trainable_params": 4994168,
+        "n_allocated_params": 5053668,
+        "energy_mae_mev": 2.0660449172096436,
+        "energy_rmse_mev": 2.6117991978154036,
+        "force_mae_mev_per_ang": 2.1877523055599375,
+        "force_rmse_mev_per_ang": 3.3604742605261526,
+        "n_test": 79109,
+        "n_nonfinite_test": 0,
+        "nonfinite_train_batches": 2319,
+        "mean_epoch_seconds": 451.74
+      }
+    }
+  },
+  "no_overlap": {
+    "id": "D",
+    "description": "No covariance-overlap edge features (--no-overlap-features)",
+    "expected_trainable_params": 4992980,
+    "completed_seeds": 0,
+    "per_seed": {}
+  },
+  "isotropic": {
+    "id": "E",
+    "description": "Isotropic Gaussians (--isotropic)",
+    "expected_trainable_params": 4996544,
+    "completed_seeds": 0,
+    "per_seed": {}
+  }
+}

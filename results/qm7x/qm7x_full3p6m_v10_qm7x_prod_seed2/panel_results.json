@@ -1,0 +1,111 @@
+{
+  "dataset": "qm7x",
+  "mode": "full3p6m",
+  "variant": "v10_qm7x_prod",
+  "seed": 2,
+  "split_seed": 123,
+  "best_epoch": "8.10000",
+  "n_participating_trainable_params": 4994264,
+  "n_allocated_params": 5053764,
+  "val_known_349900": {
+    "n_frames": 349900,
+    "n_force_components": 17679759,
+    "n_nonfinite": 0,
+    "energy_mae_mev": 2.927416654866957,
+    "energy_rmse_mev": 5.794754907556163,
+    "energy_mae_mev_per_atom": 0.17941065035090542,
+    "energy_rmse_mev_per_atom": 0.4127362551037293,
+    "force_mae_mev_per_ang": 3.074247711736065,
+    "force_rmse_mev_per_ang": 10.512564264731715
+  },
+  "val_unseen_mols_10100": {
+    "n_frames": 10100,
+    "n_force_components": 507222,
+    "n_nonfinite": 0,
+    "energy_mae_mev": 2.9783313799464954,
+    "energy_rmse_mev": 4.059212778736381,
+    "energy_mae_mev_per_atom": 0.18249943053129536,
+    "energy_rmse_mev_per_atom": 0.2527703746359076,
+    "force_mae_mev_per_ang": 3.3162901796994984,
+    "force_rmse_mev_per_ang": 6.201381848856691
+  },
+  "test_known_molecules_10100": {
+    "n_frames": 10100,
+    "n_force_components": 508653,
+    "n_nonfinite": 0,
+    "energy_mae_mev": 2.885392290507444,
+    "energy_rmse_mev": 5.160126186373414,
+    "energy_mae_mev_per_atom": 0.1763020853973781,
+    "energy_rmse_mev_per_atom": 0.33656382617910513,
+    "force_mae_mev_per_ang": 3.088349058674937,
+    "force_rmse_mev_per_ang": 7.963568880242391
+  },
+  "test_unknown_molecules_10100": {
+    "n_frames": 10100,
+    "n_force_components": 500556,
+    "n_nonfinite": 0,
+    "energy_mae_mev": 3.2972492981851333,
+    "energy_rmse_mev": 4.8136000035038675,
+    "energy_mae_mev_per_atom": 0.20347248597929218,
+    "energy_rmse_mev_per_atom": 0.30207282279469666,
+    "force_mae_mev_per_ang": 4.084054713383618,
+    "force_rmse_mev_per_ang": 8.67949090739394
+  },
+  "published_sota_baselines": {
+    "SpookyNet [Nat. Commun. 2021, E+F+Dipole D]": {
+      "supervision": "E + F + DFT Dipole D",
+      "test_known": [
+        10.62,
+        14.851
+      ],
+      "test_unknown": [
+        13.151,
+        17.326
+      ]
+    },
+    "SO3krates (F=264) [Nat. Commun. 2024, E+F only]": {
+      "supervision": "E + F only",
+      "test_known": [
+        15.228,
+        18.446
+      ],
+      "test_unknown": [
+        21.75,
+        23.169
+      ]
+    },
+    "SO3krates + non-local (F=132) [Nat. Commun. 2024, E+F only]": {
+      "supervision": "E + F only",
+      "test_known": [
+        16.176,
+        19.879
+      ],
+      "test_unknown": [
+        20.071,
+        24.236
+      ]
+    },
+    "PaiNN [ICML 2021, E+F only]": {
+      "supervision": "E + F only",
+      "test_known": [
+        15.691,
+        20.301
+      ],
+      "test_unknown": [
+        17.594,
+        24.161
+      ]
+    },
+    "SchNet [JCP 2018, E+F only]": {
+      "supervision": "E + F only",
+      "test_known": [
+        50.847,
+        53.695
+      ],
+      "test_unknown": [
+        51.275,
+        62.77
+      ]
+    }
+  }
+}
