@@ -1,0 +1,1689 @@
+{
+  "file_count": 327,
+  "total_bytes": 36489185,
+  "files": [
+    {
+      "path": "splits/chignolin/split_lsrm_712_seed1.json",
+      "bytes": 113683,
+      "sha256": "79ca145a0e6f8a0c65520383a5590d59d7320a268227bc451368f826720f0d86"
+    },
+    {
+      "path": "splits/md22/AT-AT-CG-CG/split.json",
+      "bytes": 121202,
+      "sha256": "cec227cab9b470ae9385e3641cb32dc21b5e96cf72711aa5befb7f6d135099a4"
+    },
+    {
+      "path": "splits/md22/AT-AT/split.json",
+      "bytes": 249214,
+      "sha256": "4c59bb05153b31912206c1458f7cd3483b811a2e18025f7fdabb8eaa719fac56"
+    },
+    {
+      "path": "splits/md22/Ac-Ala3-NHMe/split.json",
+      "bytes": 1095632,
+      "sha256": "f806b61523f1444a27075206d3af194be8c3d33a132dcd6bac87d74b692e2bb7"
+    },
+    {
+      "path": "splits/md22/DHA/split.json",
+      "bytes": 895986,
+      "sha256": "0e18f7c38830615a0a4106f06fba96a938c449fae7aceaa6dfac3f9b0a591f63"
+    },
+    {
+      "path": "splits/md22/buckyball-catcher/split.json",
+      "bytes": 72448,
+      "sha256": "40ae8b8ab0b4af587cff2665a68408b89d79163e37524e5337db1fe10ec5299e"
+    },
+    {
+      "path": "splits/md22/double-walled_nanotube/split.json",
+      "bytes": 59618,
+      "sha256": "44792c08ab32dc67829bea0e486e95f4dbe213cfc5184cb3b37ff6abc3c058ff"
+    },
+    {
+      "path": "splits/md22/stachyose/split.json",
+      "bytes": 343745,
+      "sha256": "a0565c69cd852eca3a63be685404da48fb3115c6134c8c8f911cf5722019cdfd"
+    },
+    {
+      "path": "results/ablations/chignolin/atoms_only/ablation_summary_k0.json",
+      "bytes": 2866,
+      "sha256": "6e452e31313f2c96f04c4d28b49280aeab9b1d366fb22e391bfadb7132a1d779",
+      "source_sha256": "8fff5ae14a9732910f07ba1794b1be927fffcd8dfcb994133703f03137be93cd",
+      "source_bytes": 2881,
+      "transformation": "portable paths and public labels"
+    },
+    {
+      "path": "results/ablations/chignolin/atoms_only/chignolin_seed0/panel_results.json",
+      "bytes": 490,
+      "sha256": "c0b49483a089eb947855ed8594f303aca9bb99627dc39da76ac174f3437900e3"
+    },
+    {
+      "path": "results/ablations/chignolin/atoms_only/chignolin_seed0/reference_energies.json",
+      "bytes": 223,
+      "sha256": "c56e19328d65a3150700cc277c57376e2453efb6e682b28674d87cddf8723f1a"
+    },
+    {
+      "path": "results/ablations/chignolin/atoms_only/chignolin_seed0/training_log.json",
+      "bytes": 64383,
+      "sha256": "442f81bf587b463a9f0520bc6d9329550f197210d088ad5a3ba89c2e22c00992"
+    },
+    {
+      "path": "results/ablations/chignolin/atoms_only/chignolin_seed1/panel_results.json",
+      "bytes": 490,
+      "sha256": "090289d4e53c792483ad59719a9d99964ffee48370997f23cdd2d2b2745f9c96"
+    },
+    {
+      "path": "results/ablations/chignolin/atoms_only/chignolin_seed1/reference_energies.json",
+      "bytes": 223,
+      "sha256": "c56e19328d65a3150700cc277c57376e2453efb6e682b28674d87cddf8723f1a"
+    },
+    {
+      "path": "results/ablations/chignolin/atoms_only/chignolin_seed1/training_log.json",
+      "bytes": 64493,
+      "sha256": "5397d92d627ab1e380e54652e14bdf9ee3de7e2330ad00ab8a60795c4a92b469"
+    },
+    {
+      "path": "results/ablations/chignolin/atoms_only/chignolin_seed2/panel_results.json",
+      "bytes": 491,
+      "sha256": "20b29ba5923e0ea0357106225adb9fe633caf5fa9918ef1fd51e6c94153f7d78"
+    },
+    {
+      "path": "results/ablations/chignolin/atoms_only/chignolin_seed2/reference_energies.json",
+      "bytes": 223,
+      "sha256": "c56e19328d65a3150700cc277c57376e2453efb6e682b28674d87cddf8723f1a"
+    },
+    {
+      "path": "results/ablations/chignolin/atoms_only/chignolin_seed2/training_log.json",
+      "bytes": 64471,
+      "sha256": "9261c5c5a5c63f27c54535881b67a721d6245f835f8de10dba82458edf0dcc93"
+    },
+    {
+      "path": "results/ablations/chignolin/two_valence/ablation_summary_k2.json",
+      "bytes": 2895,
+      "sha256": "cd785b3b57aed40290a46dfcc688cfbe341c5a98e60564a18e189b4cc12003d3",
+      "source_sha256": "ad0f4a54eb15d1951b69be5bc162919b5cbd1cc21ef1ff5d7169659dc1807250",
+      "source_bytes": 2910,
+      "transformation": "portable paths and public labels"
+    },
+    {
+      "path": "results/ablations/chignolin/two_valence/chignolin_seed0/panel_results.json",
+      "bytes": 492,
+      "sha256": "fb87bedae9d6602b22225a99c1fd5ab9987be283d0ec2ddcb9e43cda9ab81989"
+    },
+    {
+      "path": "results/ablations/chignolin/two_valence/chignolin_seed0/reference_energies.json",
+      "bytes": 223,
+      "sha256": "c56e19328d65a3150700cc277c57376e2453efb6e682b28674d87cddf8723f1a"
+    },
+    {
+      "path": "results/ablations/chignolin/two_valence/chignolin_seed0/training_log.json",
+      "bytes": 64544,
+      "sha256": "7400f7d9c3915933493f7d6306230d4ce3e6afccb5b83669eb5efd855770fa47"
+    },
+    {
+      "path": "results/ablations/chignolin/two_valence/chignolin_seed1/panel_results.json",
+      "bytes": 492,
+      "sha256": "647bfa0a4396402f69a1b2ed6280990f7f61f371a1b878011d9169a0027439e5"
+    },
+    {
+      "path": "results/ablations/chignolin/two_valence/chignolin_seed1/reference_energies.json",
+      "bytes": 223,
+      "sha256": "c56e19328d65a3150700cc277c57376e2453efb6e682b28674d87cddf8723f1a"
+    },
+    {
+      "path": "results/ablations/chignolin/two_valence/chignolin_seed1/training_log.json",
+      "bytes": 64556,
+      "sha256": "5ab064e267cacea621f08e45c5ff05f10422c8896e9d2c0ab469e80c88f5f785"
+    },
+    {
+      "path": "results/ablations/chignolin/two_valence/chignolin_seed2/panel_results.json",
+      "bytes": 490,
+      "sha256": "ef5f009d6b9a777cea47cb7c6a6f07263f2d96291e260e1a071c09e7ed1f53f8"
+    },
+    {
+      "path": "results/ablations/chignolin/two_valence/chignolin_seed2/reference_energies.json",
+      "bytes": 223,
+      "sha256": "c56e19328d65a3150700cc277c57376e2453efb6e682b28674d87cddf8723f1a"
+    },
+    {
+      "path": "results/ablations/chignolin/two_valence/chignolin_seed2/training_log.json",
+      "bytes": 64622,
+      "sha256": "9857db3c8d7cdf8f267837918b16b692820e99836ac7aab4ac98d43223e46cdf"
+    },
+    {
+      "path": "results/ablations/md22/ablation_summary.json",
+      "bytes": 2458,
+      "sha256": "ff26b3864da5df3c9cad064f523c1d491f950a952c35d8cf1d26b2068767cee4"
+    },
+    {
+      "path": "results/ablations/md22/ablation_summary_AT-AT-CG-CG.json",
+      "bytes": 1651,
+      "sha256": "5b1520f894703777d01b7a6254daeae826da25449b4647479a276b83533cb4a9"
+    },
+    {
+      "path": "results/ablations/md22/ablation_summary_AT-AT.json",
+      "bytes": 1652,
+      "sha256": "19d6b53079ee4fd6fb03ac68781e7b28cf07b213d4ac0af6cf636daad8815272"
+    },
+    {
+      "path": "results/ablations/md22/ablation_summary_Ac-Ala3-NHMe.json",
+      "bytes": 10033,
+      "sha256": "4d775b70fdf89067caf7095392436f410c38407668ac29cf79d7380f3865de34"
+    },
+    {
+      "path": "results/ablations/md22/ablation_summary_DHA.json",
+      "bytes": 1656,
+      "sha256": "684e5d7ec2152b9941e718967d1fe688613ceb06b73ff8e0e5c1db5b52fd14bf"
+    },
+    {
+      "path": "results/ablations/md22/ablation_summary_buckyball-catcher.json",
+      "bytes": 2654,
+      "sha256": "a0c886b4bfc400330316b3ac6fe1dcd95d0a75f0ffecd1eff5f724242f4cddfc"
+    },
+    {
+      "path": "results/ablations/md22/ablation_summary_double-walled_nanotube.json",
+      "bytes": 1650,
+      "sha256": "3e7b837817452f1761e8cb3a767ed4ec069ef56b011ce7cb017b1431a5b22382"
+    },
+    {
+      "path": "results/ablations/md22/ablation_summary_stachyose.json",
+      "bytes": 1656,
+      "sha256": "18f50bb03dfe0f28894897aa9f280ec15778a2e2872a2ec42f6a7493add05ef8"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT-CG-CG_seed0/panel_results.json",
+      "bytes": 285,
+      "sha256": "94da48847b010e7afb55184d0d71d2f1abd28fa8259f9b7a7ae24a259228d40c"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT-CG-CG_seed0/reference_energies.json",
+      "bytes": 223,
+      "sha256": "269e41ba2a8c78c1b32c1955a32e9d8772bc6668541c744443d7e5ce8ab954f4"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT-CG-CG_seed0/training_log.json",
+      "bytes": 225223,
+      "sha256": "b0c91645fd22a9e77501e06ab1a38d71218a63f92fe54fb64787e75a95946cd8"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT-CG-CG_seed1/panel_results.json",
+      "bytes": 287,
+      "sha256": "034d73352e2c7ab8f7d3b3d0a7b2b4f12c3c99398948f32840b37684b8104ff0"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT-CG-CG_seed1/reference_energies.json",
+      "bytes": 223,
+      "sha256": "269e41ba2a8c78c1b32c1955a32e9d8772bc6668541c744443d7e5ce8ab954f4"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT-CG-CG_seed1/training_log.json",
+      "bytes": 225209,
+      "sha256": "d326fe690ed8793c6657b0393ed9ba4ba667b085546d47fb43eff9dcb3b2938c"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT-CG-CG_seed2/panel_results.json",
+      "bytes": 285,
+      "sha256": "390756b8a104bf54741b7d4b25feff88766116698fc6094b4d1daa8edf8c089f"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT-CG-CG_seed2/reference_energies.json",
+      "bytes": 223,
+      "sha256": "269e41ba2a8c78c1b32c1955a32e9d8772bc6668541c744443d7e5ce8ab954f4"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT-CG-CG_seed2/training_log.json",
+      "bytes": 225317,
+      "sha256": "53b36f09d5bbd2c3a4957d00acf25b43fc435c1efabe9361e8ff10149f1c88ff"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT_seed0/panel_results.json",
+      "bytes": 285,
+      "sha256": "628fc64edc03be839e72a68e709d5ffd9728848f43912a4d4e08bd58f6e649c0"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT_seed0/reference_energies.json",
+      "bytes": 222,
+      "sha256": "86fd211b73af19b1469cb28f4062706b8f4c3b14d697858e77d7743de8ab0e3a"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT_seed0/training_log.json",
+      "bytes": 150941,
+      "sha256": "9b9cc3b08d2410db2afbb4a61157c0457c363823e3e24da8237eb57c72b324b3"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT_seed1/panel_results.json",
+      "bytes": 285,
+      "sha256": "01b725606536951c9c27910687ea25007cdaff8b791d09d1ffeaee7d4bcdc0c4"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT_seed1/reference_energies.json",
+      "bytes": 222,
+      "sha256": "86fd211b73af19b1469cb28f4062706b8f4c3b14d697858e77d7743de8ab0e3a"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT_seed1/training_log.json",
+      "bytes": 150974,
+      "sha256": "e2e810ec47d56696087a4a6c051fe6b9b87b1574f6d3280830e409d2d18cc9dc"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT_seed2/panel_results.json",
+      "bytes": 287,
+      "sha256": "ea3e5bd22abc65aa3f143ae5c13bb53839a7ee23fb8138be67cd0cbfdedeeb8c"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT_seed2/reference_energies.json",
+      "bytes": 222,
+      "sha256": "86fd211b73af19b1469cb28f4062706b8f4c3b14d697858e77d7743de8ab0e3a"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/AT-AT_seed2/training_log.json",
+      "bytes": 150870,
+      "sha256": "d3377ee4d3cd21e5a9d7b8fb6bf56328df01f8271db30177fb7e3369d23cce87"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/Ac-Ala3-NHMe_seed0/panel_results.json",
+      "bytes": 287,
+      "sha256": "06c2690b027377f961412087a91f59edffcbad749854748de00bf952dd8fbf8f"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/Ac-Ala3-NHMe_seed0/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/Ac-Ala3-NHMe_seed0/training_log.json",
+      "bytes": 113412,
+      "sha256": "1599e4a5ed7310eb8ace7425a53e5f86e7c2a2c72fc14f6e29f5ba33d06e3011"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/Ac-Ala3-NHMe_seed1/panel_results.json",
+      "bytes": 285,
+      "sha256": "7e749bd76076c6b905e446566436d6c394139ee9af54529d59010895309d0f09"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/Ac-Ala3-NHMe_seed1/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/Ac-Ala3-NHMe_seed1/training_log.json",
+      "bytes": 113451,
+      "sha256": "f7ed1c92ab1a36edcbc8b0d2324b1ffaa5db0ce2108ef6de50c10ee483e2edf9"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/Ac-Ala3-NHMe_seed2/panel_results.json",
+      "bytes": 287,
+      "sha256": "15fdf98fce4413a9f61c55baa812490f43483deb2d96df87d73bf718ecd1cb79"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/Ac-Ala3-NHMe_seed2/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/Ac-Ala3-NHMe_seed2/training_log.json",
+      "bytes": 113366,
+      "sha256": "bda3d1e0741c4aa79555dd744f0f9a413941bd902ad08d1b9775734d1eec510f"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/DHA_seed0/panel_results.json",
+      "bytes": 289,
+      "sha256": "bac423e7e47ae56605f71a0c8a21c135f34a1b2809c3f031f16280eb126c5ec7"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/DHA_seed0/reference_energies.json",
+      "bytes": 195,
+      "sha256": "7aba61d7f047ed6b5a039f7db48eb51728e46b6ceca025744dd469ee3ef7e3f1"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/DHA_seed0/training_log.json",
+      "bytes": 57017,
+      "sha256": "ca9ede848e12d07d23789e767f3f8325872debbe1d690dafe7cff1868f98df02"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/DHA_seed1/panel_results.json",
+      "bytes": 288,
+      "sha256": "f5d676db427df1ef8b2eb4db934d7b27f8513b7639b1fff53421f1a01622b4a5"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/DHA_seed1/reference_energies.json",
+      "bytes": 195,
+      "sha256": "7aba61d7f047ed6b5a039f7db48eb51728e46b6ceca025744dd469ee3ef7e3f1"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/DHA_seed1/training_log.json",
+      "bytes": 57088,
+      "sha256": "077d8935ad7dc6a08cf5da0b6eda38dc2a436e52824f37e0c1834b1c02dfced2"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/DHA_seed2/panel_results.json",
+      "bytes": 286,
+      "sha256": "39a0f348ca4079d72d565f024031d0cfc1d16f8a6391f9612071a88e1d7369a0"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/DHA_seed2/reference_energies.json",
+      "bytes": 195,
+      "sha256": "7aba61d7f047ed6b5a039f7db48eb51728e46b6ceca025744dd469ee3ef7e3f1"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/DHA_seed2/training_log.json",
+      "bytes": 57099,
+      "sha256": "c3b978bc5f0676101ce7d6b5dd605bd1c7731d3a9ff230ec7784b43091ba7a57"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/buckyball-catcher_seed0/panel_results.json",
+      "bytes": 286,
+      "sha256": "8dc81da5b91b8d2ff846e8b12b29017ceeac32d8f86f96501d7ac641a21e6ac2"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/buckyball-catcher_seed0/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/buckyball-catcher_seed0/training_log.json",
+      "bytes": 754154,
+      "sha256": "4fccf8df6f0ddfea8dfef9ed18b567f1429f55f2e0edbacc24048212aa3c729e"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/buckyball-catcher_seed1/panel_results.json",
+      "bytes": 287,
+      "sha256": "e9d332400b8e85ba5638970ccc37e2889b683dd3ff2784eeacf0f705a6f3b85b"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/buckyball-catcher_seed1/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/buckyball-catcher_seed1/training_log.json",
+      "bytes": 753471,
+      "sha256": "95f3f554ccb8d160a287ae61aaa60a5cc5e00e1eb006be2a04702b18c1147352"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/buckyball-catcher_seed2/panel_results.json",
+      "bytes": 286,
+      "sha256": "0becff00bfcd26f8b753377e3b519e448a02292675f405de892f1cd6aab4d72e"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/buckyball-catcher_seed2/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/buckyball-catcher_seed2/training_log.json",
+      "bytes": 754053,
+      "sha256": "662d0d2f132dadd8720389b6045d49870c9444e1c1beb765501c8fdccab27fa2"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/double-walled_nanotube_seed0/panel_results.json",
+      "bytes": 285,
+      "sha256": "bbdd5e885c9de565b2ad64c10410aacfdee19bc2c211cd01ec6f9d4ab927af02"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/double-walled_nanotube_seed0/reference_energies.json",
+      "bytes": 167,
+      "sha256": "6344b7009d1474c386d57bcd0c11a5b5dbb66708ac4b5c877b1b764de3d77383"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/double-walled_nanotube_seed0/training_log.json",
+      "bytes": 560961,
+      "sha256": "52592ee42ef1ebf6563af8e016cb13b9b3949fe2c1507c1dd003f0b259a08d5b"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/double-walled_nanotube_seed1/panel_results.json",
+      "bytes": 282,
+      "sha256": "ba23548435644655e1590f61ec7a49e4bc5f380d9943c41cb706ac470fc3be61"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/double-walled_nanotube_seed1/reference_energies.json",
+      "bytes": 167,
+      "sha256": "6344b7009d1474c386d57bcd0c11a5b5dbb66708ac4b5c877b1b764de3d77383"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/double-walled_nanotube_seed1/training_log.json",
+      "bytes": 561416,
+      "sha256": "2fd75f60683d359f4c5a4980b3cdc46861731218770ab4636e7a6096770b13cd"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/double-walled_nanotube_seed2/panel_results.json",
+      "bytes": 285,
+      "sha256": "288086153894ff3fd69e3e2cdc1b8e1c83b4447a52be623759c974dfaa4c6549"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/double-walled_nanotube_seed2/reference_energies.json",
+      "bytes": 167,
+      "sha256": "6344b7009d1474c386d57bcd0c11a5b5dbb66708ac4b5c877b1b764de3d77383"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/double-walled_nanotube_seed2/training_log.json",
+      "bytes": 561299,
+      "sha256": "e1a9834a628acd83f3465c27c997ee2a3eff87588ec27c2052eb6cf2d5f86174"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/stachyose_seed0/panel_results.json",
+      "bytes": 287,
+      "sha256": "bf1a6da8d2384b674875bd6f28f085cf1025d6b31ecb50fe6c6d4b625331a6cc"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/stachyose_seed0/reference_energies.json",
+      "bytes": 192,
+      "sha256": "d2751477b37a1da40e7256c4c273528995527dbcd463a13282892005e98731b7"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/stachyose_seed0/training_log.json",
+      "bytes": 56952,
+      "sha256": "a9edbe3d16676600c0258d11c0928b5dce2696ac08b9cfeb73a35c7bbf3e04e0"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/stachyose_seed1/panel_results.json",
+      "bytes": 284,
+      "sha256": "d0f4ca70bd8d095e4d6eb30f6a7da5f99d2e384444b1647846f410e20ed928e0"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/stachyose_seed1/reference_energies.json",
+      "bytes": 192,
+      "sha256": "d2751477b37a1da40e7256c4c273528995527dbcd463a13282892005e98731b7"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/stachyose_seed1/training_log.json",
+      "bytes": 57010,
+      "sha256": "fff71c452b599166c16b07eb546538d903b6562a859c885bfe93f425607abcbb"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/stachyose_seed2/panel_results.json",
+      "bytes": 286,
+      "sha256": "9654fa8f690209203a315c6ddda6cdaa3a46492ffa79914fe65b9836c5af1034"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/stachyose_seed2/reference_energies.json",
+      "bytes": 192,
+      "sha256": "d2751477b37a1da40e7256c4c273528995527dbcd463a13282892005e98731b7"
+    },
+    {
+      "path": "results/ablations/md22/atoms_only/stachyose_seed2/training_log.json",
+      "bytes": 57035,
+      "sha256": "f119a4a61781b0821f97f89519242ce3ab6cab43717fa3f3b2ec14f26812a0f5"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/Ac-Ala3-NHMe_seed0/panel_results.json",
+      "bytes": 284,
+      "sha256": "bad078d6642741e4af6b3975f8c60165283e9765f6d727d575ba34ad7df51a15"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/Ac-Ala3-NHMe_seed0/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/Ac-Ala3-NHMe_seed0/training_log.json",
+      "bytes": 113262,
+      "sha256": "573c98ec40302f830ed38678901ef78f3d485fe206cd79e7ea8f42b0f6772fc1"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/Ac-Ala3-NHMe_seed1/panel_results.json",
+      "bytes": 286,
+      "sha256": "7cc77d04cbf511dfe450e705027598ab49376ceebe3d21c988d0bc8d2e7e1a8d"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/Ac-Ala3-NHMe_seed1/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/Ac-Ala3-NHMe_seed1/training_log.json",
+      "bytes": 113307,
+      "sha256": "acdfc7691f8a80523a509d4d2ac11972d77ef61e5ba67fc3ed691c327dfec090"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/Ac-Ala3-NHMe_seed2/panel_results.json",
+      "bytes": 285,
+      "sha256": "20c62e9fccfd58a8a59cbb3c578fc864b9cef3af318fe321449585a217bdeff3"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/Ac-Ala3-NHMe_seed2/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/Ac-Ala3-NHMe_seed2/training_log.json",
+      "bytes": 113309,
+      "sha256": "703356ecddc65b3b79d3891793ff432d204e8fef88d605ec965cae0fa9ec04dd"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/buckyball-catcher_seed0/panel_results.json",
+      "bytes": 285,
+      "sha256": "946facca16bc4835a4dcfcd4b28f6889811f14af2bad142d784eaa8dc1a8a6e1"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/buckyball-catcher_seed0/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/buckyball-catcher_seed0/training_log.json",
+      "bytes": 754579,
+      "sha256": "1a3527aab4a0afc3f3a06aa960500785098b12179d2753a0d9b01332d6bb3263"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/buckyball-catcher_seed1/panel_results.json",
+      "bytes": 283,
+      "sha256": "6626791ae65f3dafb8b5e69dc15f931b51c2e2d66f3480fb32878616c05b89a0"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/buckyball-catcher_seed1/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/buckyball-catcher_seed1/training_log.json",
+      "bytes": 753743,
+      "sha256": "b90ec153b514d29fdf1f94cf6c2a410f69a78c9907eaf730d17801b937c780a2"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/buckyball-catcher_seed2/panel_results.json",
+      "bytes": 286,
+      "sha256": "a062494284d89d7a5d6ec096294ddacc2502c89cb87cfd4f407e3412906ad567"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/buckyball-catcher_seed2/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/isotropic/buckyball-catcher_seed2/training_log.json",
+      "bytes": 753379,
+      "sha256": "278cd702f2fccbec49cddbb57f4dba4f4c1d56739ffc44b5b4f714c1b56146d9"
+    },
+    {
+      "path": "results/ablations/md22/no_4body_triple/Ac-Ala3-NHMe_seed0/panel_results.json",
+      "bytes": 285,
+      "sha256": "e081eb14b1df0999fc029bcff6c98875cecafc9d01a6306c77a0ffada88205b7"
+    },
+    {
+      "path": "results/ablations/md22/no_4body_triple/Ac-Ala3-NHMe_seed1/panel_results.json",
+      "bytes": 287,
+      "sha256": "a501f42da11b0dd4ebfa6a3dc3b26af5e680b5481c10d4d27425d2b88e27af7f"
+    },
+    {
+      "path": "results/ablations/md22/no_4body_triple/Ac-Ala3-NHMe_seed2/panel_results.json",
+      "bytes": 287,
+      "sha256": "2a922687762c1af0e500cef39acf749330c6cad77ac4620ae3702987d890a48e"
+    },
+    {
+      "path": "results/ablations/md22/no_edge_8shell/Ac-Ala3-NHMe_seed0/panel_results.json",
+      "bytes": 285,
+      "sha256": "7080d82de7667454e4872697b99dd06b15116d8f1d555bdb3d5d4907266fd07c"
+    },
+    {
+      "path": "results/ablations/md22/no_edge_8shell/Ac-Ala3-NHMe_seed1/panel_results.json",
+      "bytes": 285,
+      "sha256": "e401d355393953fc2bada308f166aacaf23bd120e105aa7af99f6a9978ad7131"
+    },
+    {
+      "path": "results/ablations/md22/no_edge_8shell/Ac-Ala3-NHMe_seed2/panel_results.json",
+      "bytes": 287,
+      "sha256": "e2784355159ff459146dcbab9e77d8a779ef7aa1447428f2002f791144733389"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/Ac-Ala3-NHMe_seed0/panel_results.json",
+      "bytes": 287,
+      "sha256": "8408c2848ab007837b7ee83c353c9577b36d560ffa8a22970f27ba111fb619b8"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/Ac-Ala3-NHMe_seed0/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/Ac-Ala3-NHMe_seed0/training_log.json",
+      "bytes": 113433,
+      "sha256": "dcece665cc4c6fada61632db1669bbfe88bb769327ab24bf370fc3dea39e91aa"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/Ac-Ala3-NHMe_seed1/panel_results.json",
+      "bytes": 286,
+      "sha256": "66a285ab73ee00f616ea88d49f6a71fd2522f832ce206f1c147c6ad9955da32b"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/Ac-Ala3-NHMe_seed1/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/Ac-Ala3-NHMe_seed1/training_log.json",
+      "bytes": 113261,
+      "sha256": "e4074b2a5391b70307c713e3e6e5c3f21b2be1b3134c47734c5e2ecb6d2245ec"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/Ac-Ala3-NHMe_seed2/panel_results.json",
+      "bytes": 287,
+      "sha256": "48e01526db52ae264a3b28bb030ac41a2e161989ad0c582ff9a6d5937ee76e3e"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/Ac-Ala3-NHMe_seed2/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/Ac-Ala3-NHMe_seed2/training_log.json",
+      "bytes": 113411,
+      "sha256": "ffdf216716e4216ffb5c8e231392445731b22ebfea2485baccbccf3946bcab15"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/buckyball-catcher_seed0/panel_results.json",
+      "bytes": 286,
+      "sha256": "069ff4185dc04805ecbf570de578000600e7450e7e79deab578b38e9a778cfe5"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/buckyball-catcher_seed0/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/buckyball-catcher_seed0/training_log.json",
+      "bytes": 754128,
+      "sha256": "b26c16cef7740e5adeef25adfbb8855ba820a1485365610d57f3dc4b916a8e77"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/buckyball-catcher_seed1/panel_results.json",
+      "bytes": 285,
+      "sha256": "bc178da87161685fde8b73321f003cf4b0039164df5ae2a21b7519db8a45d60f"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/buckyball-catcher_seed1/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/buckyball-catcher_seed1/training_log.json",
+      "bytes": 753834,
+      "sha256": "0473338a9363b86f4aa579871269d2233a04682256a1e0ffb87dd14c86d52930"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/buckyball-catcher_seed2/panel_results.json",
+      "bytes": 287,
+      "sha256": "45251ca18280e678e31ad54f341057c35aeff745fe17088993fa9b75f3b98153"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/buckyball-catcher_seed2/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/no_long_range/buckyball-catcher_seed2/training_log.json",
+      "bytes": 753761,
+      "sha256": "66a68c1f7d5a152a2983d57496d996864f6ac1d26f08caab02ff928a3d27cf54"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/Ac-Ala3-NHMe_seed0/panel_results.json",
+      "bytes": 287,
+      "sha256": "0cafc3aeb36c97348950c271f718b3222838ea5be84f0087c87b58cdb07689dd"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/Ac-Ala3-NHMe_seed0/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/Ac-Ala3-NHMe_seed0/training_log.json",
+      "bytes": 113396,
+      "sha256": "6c74c65254cddac686cd563b370fbef76bbc598b7973a31723f7b992c85c1923"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/Ac-Ala3-NHMe_seed1/panel_results.json",
+      "bytes": 286,
+      "sha256": "c4c74ed2220ad5f1184adee8290185dd5288935773605291299931fc21d93947"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/Ac-Ala3-NHMe_seed1/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/Ac-Ala3-NHMe_seed1/training_log.json",
+      "bytes": 113389,
+      "sha256": "d425be13e58bddf53c727b5bcbda1056e64984f03dfa2d5fd52c19a2b1e75afa"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/Ac-Ala3-NHMe_seed2/panel_results.json",
+      "bytes": 283,
+      "sha256": "b40a6874507f86a181684eea056e43c9d21569bd735a4a72b7deff651774dd32"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/Ac-Ala3-NHMe_seed2/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/Ac-Ala3-NHMe_seed2/training_log.json",
+      "bytes": 113262,
+      "sha256": "498ad7c823572edd14502b6ec1150cf58b5a829612d003ca71bb098bdda3e2fc"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/buckyball-catcher_seed0/panel_results.json",
+      "bytes": 287,
+      "sha256": "367dab4f8298a05f5ca23dba8d9c94e713ab82c8e1dca9838644dc23f1450339"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/buckyball-catcher_seed0/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/buckyball-catcher_seed0/training_log.json",
+      "bytes": 753634,
+      "sha256": "8bba4a5f5938cc6acb94ea92879f472cb3c28badada6cc11d49f59f55870dc9f"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/buckyball-catcher_seed1/panel_results.json",
+      "bytes": 284,
+      "sha256": "3bcec69925a85acae32167fd4f55c37434dff4c3c293ec5a2c3ae52bf99ab401"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/buckyball-catcher_seed1/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/buckyball-catcher_seed1/training_log.json",
+      "bytes": 754756,
+      "sha256": "0402153dec1a358dff788934dffec54270d65f5086b99a0c56194c5f5a1871b4"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/buckyball-catcher_seed2/panel_results.json",
+      "bytes": 283,
+      "sha256": "763bea8f3527ec05597f172b6bb3a27a5f2d2f5844965895382b1a8e43a6a6ca"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/buckyball-catcher_seed2/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/no_overlap/buckyball-catcher_seed2/training_log.json",
+      "bytes": 753682,
+      "sha256": "9e433bdd55fbc666224629f338d4322f6b33851acecb6ac2e1ec8118afefbd3e"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/Ac-Ala3-NHMe_seed0/panel_results.json",
+      "bytes": 284,
+      "sha256": "1fc11833e681be7fe28b9c477630ca48ec962cc351780427455f8f8f5567424b"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/Ac-Ala3-NHMe_seed0/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/Ac-Ala3-NHMe_seed0/training_log.json",
+      "bytes": 113443,
+      "sha256": "e1dc6b0f8c18ba454669935cbba60e053b94575db1530e3ecf67123c519e2442"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/Ac-Ala3-NHMe_seed1/panel_results.json",
+      "bytes": 287,
+      "sha256": "48a93dd2191c68b8c15ef8ad8a40a6ef6988d2001938f0f5658965288103030d"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/Ac-Ala3-NHMe_seed1/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/Ac-Ala3-NHMe_seed1/training_log.json",
+      "bytes": 113212,
+      "sha256": "a7ccac7aadaaad1c6234a2d1fbcea395cb15a49d0f90327eb0989449c445f8dd"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/Ac-Ala3-NHMe_seed2/panel_results.json",
+      "bytes": 285,
+      "sha256": "9cc1372e2d185819d4ae0bdd68a1d95bcc4a43b233734773c658d5aa26d1445f"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/Ac-Ala3-NHMe_seed2/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/Ac-Ala3-NHMe_seed2/training_log.json",
+      "bytes": 113368,
+      "sha256": "657d5a38cddd51527a4e2e82bc90ce339432c0810fedb5eddbf84a518706c344"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/buckyball-catcher_seed0/panel_results.json",
+      "bytes": 286,
+      "sha256": "cb557fecf975cb32cc46b3c3759eeecd9ae2403c6ef65d2b3ac2f1f03f449e4e"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/buckyball-catcher_seed0/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/buckyball-catcher_seed0/training_log.json",
+      "bytes": 752297,
+      "sha256": "bb44832fd3e848b06fc2e4ac11bc825487d617316e51f80f32cbc409ac6bdb21"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/buckyball-catcher_seed1/panel_results.json",
+      "bytes": 281,
+      "sha256": "be305bd36370dc3627c8ec48ff8fdc6932d7712ae8dd4ad98b74e115ee8c6879"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/buckyball-catcher_seed1/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/buckyball-catcher_seed1/training_log.json",
+      "bytes": 752760,
+      "sha256": "939fba9cf4924079d76e668e2229377620ff04246f7283e470f399e99acb3dc0"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/buckyball-catcher_seed2/panel_results.json",
+      "bytes": 285,
+      "sha256": "2f7021108fc34a53dc224e91b31a447a6a99bba86153750b75142528d5c8430f"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/buckyball-catcher_seed2/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/two_valence/buckyball-catcher_seed2/training_log.json",
+      "bytes": 752894,
+      "sha256": "f64c3fbb877b55e1e7339b74747307c33423a2bd2aa0491ff01f0ff4c630e32d"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/Ac-Ala3-NHMe_seed0/panel_results.json",
+      "bytes": 288,
+      "sha256": "e2cbf932f5e05183f5b060cf73d91525bff353fd5c86cd16870a097fe0d08a76"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/Ac-Ala3-NHMe_seed0/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/Ac-Ala3-NHMe_seed0/training_log.json",
+      "bytes": 113433,
+      "sha256": "24c89d600ab7cec66621036ac6d24d78e86fa968ba620a133e0fa84157fff85c"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/Ac-Ala3-NHMe_seed1/panel_results.json",
+      "bytes": 283,
+      "sha256": "a7b4894ceeebe056d7864f4334960eea90757e671317d647a9882bc06e4b45eb"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/Ac-Ala3-NHMe_seed1/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/Ac-Ala3-NHMe_seed1/training_log.json",
+      "bytes": 113423,
+      "sha256": "55b9a76e7bda64a5b3cc663528fe1c61119711dbe8721911d2bc8442b9ee317d"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/Ac-Ala3-NHMe_seed2/panel_results.json",
+      "bytes": 287,
+      "sha256": "412b074f8b4b0ebe2738f85380a2828b150244fe9f79a64119a7b196c8d541a8"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/Ac-Ala3-NHMe_seed2/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/Ac-Ala3-NHMe_seed2/training_log.json",
+      "bytes": 113330,
+      "sha256": "08bab2f7f678f37dd81ba6342a29dc8244475720ae99fcacb8df8a393d40d113"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/buckyball-catcher_seed0/panel_results.json",
+      "bytes": 285,
+      "sha256": "5a66010809f72e604348c21c395618cd8089198fb18bfb614db79479a8558b69"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/buckyball-catcher_seed0/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/buckyball-catcher_seed0/training_log.json",
+      "bytes": 753851,
+      "sha256": "730a1c4dae64fd1224a84f887414aa15b3ad4759ae6c45b8f9438867a9cde142"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/buckyball-catcher_seed1/panel_results.json",
+      "bytes": 284,
+      "sha256": "a95cee7385df9fa90489be305cbcd6aef854da53ac1ad77a5d58dec4b0402087"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/buckyball-catcher_seed1/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/buckyball-catcher_seed1/training_log.json",
+      "bytes": 753721,
+      "sha256": "507c68f5b2bbcabb6f31f27881cf58bf880df757beb7982ef1f61b4f5a7ec13d"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/buckyball-catcher_seed2/panel_results.json",
+      "bytes": 285,
+      "sha256": "b1a3eca3c56db75dc67570091ea5519fe40b84542a803d57e805f6b7dbe43b40"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/buckyball-catcher_seed2/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/ablations/md22/valence_on_nucleus/buckyball-catcher_seed2/training_log.json",
+      "bytes": 753673,
+      "sha256": "31195cd5192d4979961c6da2c8d76effe6937915b02a0ffbe500686f464c80c3"
+    },
+    {
+      "path": "results/chignolin/chignolin_backbone_contact_bins.json",
+      "bytes": 28340,
+      "sha256": "f3383cbc3019014b85beedd8e66145b70f369cee9dbb39670bbaa2f06f58658c"
+    },
+    {
+      "path": "results/chignolin/chignolin_seed0/panel_results.json",
+      "bytes": 488,
+      "sha256": "410a4f9f5fd76e18ab24477b18b8702ab7a8e9de4c8fb773e9459f0a8a0c3804"
+    },
+    {
+      "path": "results/chignolin/chignolin_seed0/reference_energies.json",
+      "bytes": 223,
+      "sha256": "c56e19328d65a3150700cc277c57376e2453efb6e682b28674d87cddf8723f1a"
+    },
+    {
+      "path": "results/chignolin/chignolin_seed0/training_log.json",
+      "bytes": 64537,
+      "sha256": "969467745675ef8315135910da4649985caecbb4a21685fbe703f53c6e65ec9b"
+    },
+    {
+      "path": "results/chignolin/chignolin_seed1/panel_results.json",
+      "bytes": 490,
+      "sha256": "badb0f68d1dada1b5961ec41ed1878dbbecf020c279f2a43b3404b261b8d21fb"
+    },
+    {
+      "path": "results/chignolin/chignolin_seed1/reference_energies.json",
+      "bytes": 223,
+      "sha256": "c56e19328d65a3150700cc277c57376e2453efb6e682b28674d87cddf8723f1a"
+    },
+    {
+      "path": "results/chignolin/chignolin_seed1/training_log.json",
+      "bytes": 64516,
+      "sha256": "aa63292548f5dcb0b86cb42360bd7de8d4f4127bc00fe1ecfdda17a7504c2322"
+    },
+    {
+      "path": "results/chignolin/chignolin_seed2/panel_results.json",
+      "bytes": 488,
+      "sha256": "98e72392e1e966c8a6b22e90ea5abdc26a9334f3996a94e96a3448737766084b"
+    },
+    {
+      "path": "results/chignolin/chignolin_seed2/reference_energies.json",
+      "bytes": 223,
+      "sha256": "c56e19328d65a3150700cc277c57376e2453efb6e682b28674d87cddf8723f1a"
+    },
+    {
+      "path": "results/chignolin/chignolin_seed2/training_log.json",
+      "bytes": 64535,
+      "sha256": "6cb7d48311dd5470841c34cc02308fc50ffc6778a1253755b6034feb88bed554"
+    },
+    {
+      "path": "results/diagnostics/qm7x_frozen_dipole_probe.json",
+      "bytes": 307923,
+      "sha256": "9a4213e67e12b728128b37eca000752bd5edec50b9d3fdfa3fbbe6a640bb38ba"
+    },
+    {
+      "path": "results/diagnostics/tuci_lr_channel_and_neutrality_audit.json",
+      "bytes": 62220,
+      "sha256": "c276cf90658a8cb2046d9511a81f9c9728f61749bd51ed85bc1656bb34a4cf9c",
+      "source_sha256": "6d32b1bb0a6ead66ecb61b35914fbc353fc751defbbf8ea33ac4156378e65dcb",
+      "source_bytes": 62320,
+      "transformation": "portable paths and public labels"
+    },
+    {
+      "path": "results/diagnostics/tuci_nve_md_conservation.json",
+      "bytes": 3880,
+      "sha256": "ffa8254377c7dc0605e23a8d3fe9c37fbfb759e405ab4f6465480e119c03da2d"
+    },
+    {
+      "path": "results/dynamics/tucip1_ac_ala3_300ps_nvt_hr.json",
+      "bytes": 286855,
+      "sha256": "5ee08351e730ffd1516f55c7d6386ebb4e708677e21f167df0dc254a18dff31e"
+    },
+    {
+      "path": "results/dynamics/tucip_nve_md_k012_10ps_3seeds.json",
+      "bytes": 14786,
+      "sha256": "0d3b2f7588f64c438844c5d3f3200863fb51fe562bd64702bc82ddfe23af971f"
+    },
+    {
+      "path": "results/dynamics/tucip_nve_md_k012_10ps_3seeds_chig_mine.json",
+      "bytes": 6272,
+      "sha256": "f231eef182151152d8b4d5e8f158c7934e71f9b8d971e1c431c158e41a0d6463"
+    },
+    {
+      "path": "results/md22/AT-AT-CG-CG_seed0/panel_results.json",
+      "bytes": 284,
+      "sha256": "b14b0437ad2ccea41999a39255195a563bf060353d79cf3e0eeb84a6d31d4b51"
+    },
+    {
+      "path": "results/md22/AT-AT-CG-CG_seed0/reference_energies.json",
+      "bytes": 223,
+      "sha256": "269e41ba2a8c78c1b32c1955a32e9d8772bc6668541c744443d7e5ce8ab954f4"
+    },
+    {
+      "path": "results/md22/AT-AT-CG-CG_seed0/training_log.json",
+      "bytes": 225588,
+      "sha256": "514d4b4ff2fb77b9f269c1a84fdd7a3a5e79df3e5036216636bda0f5ed51901b"
+    },
+    {
+      "path": "results/md22/AT-AT-CG-CG_seed1/panel_results.json",
+      "bytes": 286,
+      "sha256": "8ccd7cfc9ebf699838ab6b042b22d5ac937db79f79b9d8f717bb84e9044fe134"
+    },
+    {
+      "path": "results/md22/AT-AT-CG-CG_seed1/reference_energies.json",
+      "bytes": 223,
+      "sha256": "269e41ba2a8c78c1b32c1955a32e9d8772bc6668541c744443d7e5ce8ab954f4"
+    },
+    {
+      "path": "results/md22/AT-AT-CG-CG_seed1/training_log.json",
+      "bytes": 225614,
+      "sha256": "902ec3fae2b36acdf8f1dedef5ef6c479ee39adb346b838092a7c73658f1a454"
+    },
+    {
+      "path": "results/md22/AT-AT-CG-CG_seed2/panel_results.json",
+      "bytes": 287,
+      "sha256": "b88bd44ea740fd912218717c7a6547320a220a6e162af86bec695aedbdb4a490"
+    },
+    {
+      "path": "results/md22/AT-AT-CG-CG_seed2/reference_energies.json",
+      "bytes": 223,
+      "sha256": "269e41ba2a8c78c1b32c1955a32e9d8772bc6668541c744443d7e5ce8ab954f4"
+    },
+    {
+      "path": "results/md22/AT-AT-CG-CG_seed2/training_log.json",
+      "bytes": 225649,
+      "sha256": "4cdc855d29de84c03c1aba8eb959a43592ed6d311b6659f5e3be52427df0f1e7"
+    },
+    {
+      "path": "results/md22/AT-AT_seed0/panel_results.json",
+      "bytes": 285,
+      "sha256": "d97444eb5f8e40207bb8160eebe91eb2487f88bcf3a70387fb4feb698a9443d7"
+    },
+    {
+      "path": "results/md22/AT-AT_seed0/reference_energies.json",
+      "bytes": 222,
+      "sha256": "86fd211b73af19b1469cb28f4062706b8f4c3b14d697858e77d7743de8ab0e3a"
+    },
+    {
+      "path": "results/md22/AT-AT_seed0/training_log.json",
+      "bytes": 150521,
+      "sha256": "faacb1885d9ea0716da0c0caf5654e7486c835a2fd803316fa4bb72a71493e71"
+    },
+    {
+      "path": "results/md22/AT-AT_seed1/panel_results.json",
+      "bytes": 287,
+      "sha256": "8d44ef107840942dbdc51388126acfed34e993157b460bb2574e7268badad5ba"
+    },
+    {
+      "path": "results/md22/AT-AT_seed1/reference_energies.json",
+      "bytes": 222,
+      "sha256": "86fd211b73af19b1469cb28f4062706b8f4c3b14d697858e77d7743de8ab0e3a"
+    },
+    {
+      "path": "results/md22/AT-AT_seed1/training_log.json",
+      "bytes": 150645,
+      "sha256": "1fe38b23c26d8f576ee4f2e69bd7e6d5ed38a32bf4f0ed008bcd9809f77edd7e"
+    },
+    {
+      "path": "results/md22/AT-AT_seed2/panel_results.json",
+      "bytes": 286,
+      "sha256": "3de4903773d7ceb8c7574712438f4bb736d001e1307f024886c9fbaaad4f77f8"
+    },
+    {
+      "path": "results/md22/AT-AT_seed2/reference_energies.json",
+      "bytes": 222,
+      "sha256": "86fd211b73af19b1469cb28f4062706b8f4c3b14d697858e77d7743de8ab0e3a"
+    },
+    {
+      "path": "results/md22/AT-AT_seed2/training_log.json",
+      "bytes": 150644,
+      "sha256": "03e6d9f425366e71cc4b8461d974497aff9d24e806d0a456cfa4ff84721aa97a"
+    },
+    {
+      "path": "results/md22/Ac-Ala3-NHMe_seed0/panel_results.json",
+      "bytes": 285,
+      "sha256": "4537548ef4c474cc32cfe034c1943619d1cd92d0f4ee52725b29f5dc942bb5ed"
+    },
+    {
+      "path": "results/md22/Ac-Ala3-NHMe_seed0/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/md22/Ac-Ala3-NHMe_seed0/training_log.json",
+      "bytes": 113199,
+      "sha256": "acf1c528c6357de2e302b80707e272c7a6b4ffbe7bf4ae2e36f2349e53781a85"
+    },
+    {
+      "path": "results/md22/Ac-Ala3-NHMe_seed1/panel_results.json",
+      "bytes": 287,
+      "sha256": "2c82d8686b0d3bb779a1a228e2b5fab6c974591412d9bbeb7e43e943de257eee"
+    },
+    {
+      "path": "results/md22/Ac-Ala3-NHMe_seed1/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/md22/Ac-Ala3-NHMe_seed1/training_log.json",
+      "bytes": 113169,
+      "sha256": "6fd94d03b4e9845dd7ae25f96b55044c4e38f60a13f0dc5bb0dd9cd4b353fddb"
+    },
+    {
+      "path": "results/md22/Ac-Ala3-NHMe_seed2/panel_results.json",
+      "bytes": 287,
+      "sha256": "627dd19e34464e57ae0577185c14a10e918f55c836f309a18c6f611e920cf8eb"
+    },
+    {
+      "path": "results/md22/Ac-Ala3-NHMe_seed2/reference_energies.json",
+      "bytes": 221,
+      "sha256": "86d9584ca761bdbb2dc7642d477c6701b8722927a00edc306b2793d5d9a9c2da"
+    },
+    {
+      "path": "results/md22/Ac-Ala3-NHMe_seed2/training_log.json",
+      "bytes": 113170,
+      "sha256": "5296d67d5055f876d8e6772e9e6db5b43a2b58a3cd14bc296d71944a232721a6"
+    },
+    {
+      "path": "results/md22/DHA_seed0/panel_results.json",
+      "bytes": 288,
+      "sha256": "0e7ca1e7e59dde5f24317a421576cd3f756a8135a5b32b7178e0a6f2b50c17ac"
+    },
+    {
+      "path": "results/md22/DHA_seed0/reference_energies.json",
+      "bytes": 195,
+      "sha256": "7aba61d7f047ed6b5a039f7db48eb51728e46b6ceca025744dd469ee3ef7e3f1"
+    },
+    {
+      "path": "results/md22/DHA_seed0/training_log.json",
+      "bytes": 56802,
+      "sha256": "8eb6a8f6835e2e9f18cbfab946e1fc1e9e92d57be223f48a9260c573fcb671c9"
+    },
+    {
+      "path": "results/md22/DHA_seed1/panel_results.json",
+      "bytes": 289,
+      "sha256": "30e48b174b7bdbcfab19a2d7a0a5cbf64381cee0308d5bde0c4b37a6a90f17bd"
+    },
+    {
+      "path": "results/md22/DHA_seed1/reference_energies.json",
+      "bytes": 195,
+      "sha256": "7aba61d7f047ed6b5a039f7db48eb51728e46b6ceca025744dd469ee3ef7e3f1"
+    },
+    {
+      "path": "results/md22/DHA_seed1/training_log.json",
+      "bytes": 56963,
+      "sha256": "185f5b491c33d365187aad6eb15cc2f895ce28325be1036da7b9fe2a0f35f22f"
+    },
+    {
+      "path": "results/md22/DHA_seed2/panel_results.json",
+      "bytes": 287,
+      "sha256": "c8f4ce3a561bcd0460675d9183cc42193d5091caad9bdd536245a84c9867ffdc"
+    },
+    {
+      "path": "results/md22/DHA_seed2/reference_energies.json",
+      "bytes": 195,
+      "sha256": "7aba61d7f047ed6b5a039f7db48eb51728e46b6ceca025744dd469ee3ef7e3f1"
+    },
+    {
+      "path": "results/md22/DHA_seed2/training_log.json",
+      "bytes": 56985,
+      "sha256": "976a1e5896a5a68d0037e5715d3eca16fadab4796abdb119cfbe890934b84232"
+    },
+    {
+      "path": "results/md22/buckyball-catcher_seed0/panel_results.json",
+      "bytes": 286,
+      "sha256": "822167f985281c5bd83d14811d04068d9c1aff2eb6936ede9c8b38aa084b7047"
+    },
+    {
+      "path": "results/md22/buckyball-catcher_seed0/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/md22/buckyball-catcher_seed0/training_log.json",
+      "bytes": 754037,
+      "sha256": "836fd8d7eb5ad34b5833bb6338961e2da2aa1221bc3e141169a36ae61d57298e"
+    },
+    {
+      "path": "results/md22/buckyball-catcher_seed1/panel_results.json",
+      "bytes": 287,
+      "sha256": "de9bf5f72f99ca7632ad78e051efdb490e18b32a3a423f9887b8f2222b141743"
+    },
+    {
+      "path": "results/md22/buckyball-catcher_seed1/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/md22/buckyball-catcher_seed1/training_log.json",
+      "bytes": 754453,
+      "sha256": "c8e75dadecdbbe43cddf4f65f45233f97a932dc886f0a339c878361edcd44f39"
+    },
+    {
+      "path": "results/md22/buckyball-catcher_seed2/panel_results.json",
+      "bytes": 285,
+      "sha256": "a1135fda3ee03556bd505555c6d6e4d1f0c6c45a34ea1c3eed67638acbaf7d6e"
+    },
+    {
+      "path": "results/md22/buckyball-catcher_seed2/reference_energies.json",
+      "bytes": 164,
+      "sha256": "929caa7fb9597d4d4eda5c1503409650bd145d4d1ad1e4c3360ca8999a7d7fad"
+    },
+    {
+      "path": "results/md22/buckyball-catcher_seed2/training_log.json",
+      "bytes": 753932,
+      "sha256": "999e0b82217d772dceaeb7b258a6a82bd5792d5fc11fcda90f9f176a402e0606"
+    },
+    {
+      "path": "results/md22/double-walled_nanotube_seed0/panel_results.json",
+      "bytes": 285,
+      "sha256": "33f65185377544af01121c4247825a1f8468f1546e1767f43a550ace81d0037a"
+    },
+    {
+      "path": "results/md22/double-walled_nanotube_seed0/reference_energies.json",
+      "bytes": 167,
+      "sha256": "6344b7009d1474c386d57bcd0c11a5b5dbb66708ac4b5c877b1b764de3d77383"
+    },
+    {
+      "path": "results/md22/double-walled_nanotube_seed0/training_log.json",
+      "bytes": 561310,
+      "sha256": "736dd70f2bd1b260966adaaf633fa85d0d047ea37dafaca6a92da749ab4e5c55"
+    },
+    {
+      "path": "results/md22/double-walled_nanotube_seed1/panel_results.json",
+      "bytes": 286,
+      "sha256": "cb35e919e9f79dd38b74d615f8ed17b9df5dc125f4e83420f18b40288d4009d4"
+    },
+    {
+      "path": "results/md22/double-walled_nanotube_seed1/reference_energies.json",
+      "bytes": 167,
+      "sha256": "6344b7009d1474c386d57bcd0c11a5b5dbb66708ac4b5c877b1b764de3d77383"
+    },
+    {
+      "path": "results/md22/double-walled_nanotube_seed1/training_log.json",
+      "bytes": 561389,
+      "sha256": "3353620a3117d0649d9f1dc42072c884874c8d925f1282700cec585564533be2"
+    },
+    {
+      "path": "results/md22/double-walled_nanotube_seed2/panel_results.json",
+      "bytes": 285,
+      "sha256": "f8c3f2bfda48f7c079494e49f5db8f2d9d1924e17ac653d21a92752bd1e2b3f0"
+    },
+    {
+      "path": "results/md22/double-walled_nanotube_seed2/reference_energies.json",
+      "bytes": 167,
+      "sha256": "6344b7009d1474c386d57bcd0c11a5b5dbb66708ac4b5c877b1b764de3d77383"
+    },
+    {
+      "path": "results/md22/double-walled_nanotube_seed2/training_log.json",
+      "bytes": 561538,
+      "sha256": "8594c7732913ab9762930434b8e20c72c8bb6ed9fcd600659e7543164d9f61cd"
+    },
+    {
+      "path": "results/md22/stachyose_seed0/panel_results.json",
+      "bytes": 287,
+      "sha256": "8821be33a56ade8972029c0820cfe205df21deb83aee9cae5f0919b3c2d633db"
+    },
+    {
+      "path": "results/md22/stachyose_seed0/reference_energies.json",
+      "bytes": 192,
+      "sha256": "d2751477b37a1da40e7256c4c273528995527dbcd463a13282892005e98731b7"
+    },
+    {
+      "path": "results/md22/stachyose_seed0/training_log.json",
+      "bytes": 56886,
+      "sha256": "d8d6314d95e40f7525e795e48954fa4adcfe91a6d64410a6a71cb6491b983ce8"
+    },
+    {
+      "path": "results/md22/stachyose_seed1/panel_results.json",
+      "bytes": 286,
+      "sha256": "f6f8d3f32771092ad0f62e3e554257eb893c8f03ac70b429ebe20b4afd54f29f"
+    },
+    {
+      "path": "results/md22/stachyose_seed1/reference_energies.json",
+      "bytes": 192,
+      "sha256": "d2751477b37a1da40e7256c4c273528995527dbcd463a13282892005e98731b7"
+    },
+    {
+      "path": "results/md22/stachyose_seed1/training_log.json",
+      "bytes": 56898,
+      "sha256": "e9a55ba25b80d4ec0dfade655dc047bd37da38c22e76a589102f5dcf95841aaf"
+    },
+    {
+      "path": "results/md22/stachyose_seed2/panel_results.json",
+      "bytes": 287,
+      "sha256": "6c4ecd93ee20dd931b49c94c7b3c591b987a3a7abcfce9fd4e625a9d8c394c09"
+    },
+    {
+      "path": "results/md22/stachyose_seed2/reference_energies.json",
+      "bytes": 192,
+      "sha256": "d2751477b37a1da40e7256c4c273528995527dbcd463a13282892005e98731b7"
+    },
+    {
+      "path": "results/md22/stachyose_seed2/training_log.json",
+      "bytes": 56925,
+      "sha256": "7453456a4311b62c526e788ab774cc675180825a8ec7d69381cc910014018c74"
+    },
+    {
+      "path": "results/pareto/benchmark_structures_8sys.xyz",
+      "bytes": 209021,
+      "sha256": "23f57e2c48e0346cda32e160d0ee043947da31090254d36eed5c97bcc77985a1"
+    },
+    {
+      "path": "results/pareto/optimization_results.json",
+      "bytes": 263685,
+      "sha256": "6350346c1341902204ac23de40bb2be0460cef6a70797f00e8213e3fb34a0ca9",
+      "source_sha256": "b005d9088aeb51ad5290c483ddc1677545d1ef1b12937a5df2f8eb06bebed137",
+      "source_bytes": 264726,
+      "transformation": "portable paths and public labels"
+    },
+    {
+      "path": "results/pareto/pareto_speed_memory_accuracy.json",
+      "bytes": 191599,
+      "sha256": "ae60790d130ed303cd64883859000d6d8b03dc05399e18ff9084869c3bd3e153",
+      "source_sha256": "9a21493c3c530d8724c6574117332aafe5fc337afb5f523fa5a0a3a5ccf6a59f",
+      "source_bytes": 191639,
+      "transformation": "portable paths and public labels"
+    },
+    {
+      "path": "results/pareto/qm7x_timing_manifest_s123.json",
+      "bytes": 25461,
+      "sha256": "8283d610f356488309b93321e482a9840542d16f3048c7cc57a2707efac7e415"
+    },
+    {
+      "path": "results/pareto/tuci_pareto_latency_memory.json",
+      "bytes": 67107,
+      "sha256": "c9df4f5990035ea1031cbe17bb9738506c35f3bda40866838c64e07404a10bc6"
+    },
+    {
+      "path": "results/qm7x/qm7x_full3p6m_v10_qm7x_prod_seed0/panel_results.json",
+      "bytes": 2927,
+      "sha256": "d882229a44e86c977f7a99b0304709f32a2124d18c29df794d504bef4b8b600a",
+      "source_sha256": "9714690b48688566e75875bbe2fd2ba6a659c12a25432a52223bdd5853bda022",
+      "source_bytes": 2932,
+      "transformation": "portable paths and public labels"
+    },
+    {
+      "path": "results/qm7x/qm7x_full3p6m_v10_qm7x_prod_seed0/reference_energies.json",
+      "bytes": 598,
+      "sha256": "7e32d79951289a6518d2625802c17434c0de41c1fdcf2ce37bf887844b64cfd7"
+    },
+    {
+      "path": "results/qm7x/qm7x_full3p6m_v10_qm7x_prod_seed0/split_manifest.json",
+      "bytes": 815,
+      "sha256": "c5bb875a931d26a2d4842358513a18f3cdc53564ae52322f5a36e48c8e960d1a"
+    },
+    {
+      "path": "results/qm7x/qm7x_full3p6m_v10_qm7x_prod_seed0/training_log.json",
+      "bytes": 63487,
+      "sha256": "c6ec9954fecdcd9c979272af170047799512cf6f488d2cb897ae91ce0624d131"
+    },
+    {
+      "path": "results/qm7x/qm7x_full3p6m_v10_qm7x_prod_seed1/panel_results.json",
+      "bytes": 2935,
+      "sha256": "8463235c63ebf822874a6e078c1a47250d840bdb8d3e14e8eeeb1c7f73eb90f6",
+      "source_sha256": "c08a48e497af4a3eb3b3bec579340277a20faf730f1c9476de33bdb6891e2712",
+      "source_bytes": 2940,
+      "transformation": "portable paths and public labels"
+    },
+    {
+      "path": "results/qm7x/qm7x_full3p6m_v10_qm7x_prod_seed1/reference_energies.json",
+      "bytes": 598,
+      "sha256": "7e32d79951289a6518d2625802c17434c0de41c1fdcf2ce37bf887844b64cfd7"
+    },
+    {
+      "path": "results/qm7x/qm7x_full3p6m_v10_qm7x_prod_seed1/split_manifest.json",
+      "bytes": 815,
+      "sha256": "c5bb875a931d26a2d4842358513a18f3cdc53564ae52322f5a36e48c8e960d1a"
+    },
+    {
+      "path": "results/qm7x/qm7x_full3p6m_v10_qm7x_prod_seed1/training_log.json",
+      "bytes": 66255,
+      "sha256": "c7e8c369e87867a9343028ae9a31c0bce840e1e20b03a393cfb9500217ffa18f"
+    },
+    {
+      "path": "results/qm7x/qm7x_full3p6m_v10_qm7x_prod_seed2/panel_results.json",
+      "bytes": 2941,
+      "sha256": "5c6bc1af733f45b6d209f828badccb881f0ff531ca3a29a5d91e07747b9a3d61",
+      "source_sha256": "3f695d6ca7e34735cfade5c42f3a0892d5e14be2645d1d476b1eb4d9a0fc9494",
+      "source_bytes": 2946,
+      "transformation": "portable paths and public labels"
+    },
+    {
+      "path": "results/qm7x/qm7x_full3p6m_v10_qm7x_prod_seed2/reference_energies.json",
+      "bytes": 598,
+      "sha256": "7e32d79951289a6518d2625802c17434c0de41c1fdcf2ce37bf887844b64cfd7"
+    },
+    {
+      "path": "results/qm7x/qm7x_full3p6m_v10_qm7x_prod_seed2/split_manifest.json",
+      "bytes": 815,
+      "sha256": "c5bb875a931d26a2d4842358513a18f3cdc53564ae52322f5a36e48c8e960d1a"
+    },
+    {
+      "path": "results/qm7x/qm7x_full3p6m_v10_qm7x_prod_seed2/training_log.json",
+      "bytes": 66150,
+      "sha256": "a0a7698ce21e8904349906f2813f26011f3c51aa63776751513799cf20b7046a"
+    },
+    {
+      "path": "results/qm7x/qm7x_screen100k_v10_qm7x_adapted_seed0/panel_results.json",
+      "bytes": 3262,
+      "sha256": "2ce18e68dda5d3e6f79f9e7d570475b9756e63eaacb2a6109449c0cf49c9bcae",
+      "source_sha256": "e65828af1d077978a253c7ecdb52d91fcfd055e3fa827b201dcb2609262190d9",
+      "source_bytes": 3300,
+      "transformation": "portable paths and public labels"
+    },
+    {
+      "path": "results/qm7x/qm7x_screen100k_v10_qm7x_adapted_seed0/reference_energies.json",
+      "bytes": 599,
+      "sha256": "5533a2e5a9db760567f3e434aca6cd077e05ed59cb0966570c3eca46f301b37f"
+    },
+    {
+      "path": "results/qm7x/qm7x_screen100k_v10_qm7x_adapted_seed0/split_manifest.json",
+      "bytes": 806,
+      "sha256": "c0c88848a05b78e2d63fae9071e269d3dfa7ce2bec73d9581e76b1b24e034108"
+    },
+    {
+      "path": "results/qm7x/qm7x_screen100k_v10_qm7x_adapted_seed0/training_log.json",
+      "bytes": 32817,
+      "sha256": "2d72f7dc9d4eac10a56e2e504f0ad88983bffbfc4f00d4a003acdf13f7d93ccb"
+    },
+    {
+      "path": "results/spice/k0_ep16/spice_full951k_seed0/panel_results.json",
+      "bytes": 9954,
+      "sha256": "fd6ed0322f43117f251c0a073dadc476e388e8cbf4ac7abe4b650ec293807619"
+    },
+    {
+      "path": "results/spice/k0_ep16/spice_full951k_seed0/training_log.json",
+      "bytes": 45379,
+      "sha256": "f169e25143d1dc62f65aa1d30a1c18e4f6a945529d40f37b09e46ffb4b4be5cf"
+    },
+    {
+      "path": "results/spice/k0_ep32/spice_full951k_seed0/panel_results.json",
+      "bytes": 9954,
+      "sha256": "5bb9abdaba12d1095df8680cfa6c395b51a6eefe93f3192b8d9c9e69fd8ed47e"
+    },
+    {
+      "path": "results/spice/k0_ep32/spice_full951k_seed0/reference_energies.json",
+      "bytes": 388,
+      "sha256": "2911b3f958964e209edaf9d049dd0262af2bec353827418e658e3fb8e6d963ea"
+    },
+    {
+      "path": "results/spice/k0_ep32/spice_full951k_seed0/split_manifest.json",
+      "bytes": 3374,
+      "sha256": "71b90658e4d439d0e6d101644e707c65bb0d39155ceacb9e89d8d40e9502a3ef"
+    },
+    {
+      "path": "results/spice/k0_ep32/spice_full951k_seed0/training_log.json",
+      "bytes": 89328,
+      "sha256": "bf16d0c8b2fe7fb3d2a1da05ccf8e7ebeb28947287c18de69d79de5d4a49b3ed"
+    },
+    {
+      "path": "results/spice/k0_norm_mix_015/spice_full951k_seed0/training_log.json",
+      "bytes": 19000,
+      "sha256": "dd101aec1689ae28a8e6a397ec275699b9e97cf0949591e093dc2d437142e641"
+    },
+    {
+      "path": "results/spice/k1_ep16/spice_full951k_seed0/panel_results.json",
+      "bytes": 9908,
+      "sha256": "6406f60877a0c6c7798bbb82779cd3ea84fdccf82050b5a523eef7bba3a15830"
+    },
+    {
+      "path": "results/spice/k1_ep16/spice_full951k_seed0/training_log.json",
+      "bytes": 45193,
+      "sha256": "d51d72763b3dad79b7c73828ca0129c32899d68bc1161a32ed6278c7b2d3195b"
+    },
+    {
+      "path": "results/spice/k1_ep32/spice_full951k_seed0/panel_results.json",
+      "bytes": 9915,
+      "sha256": "1e79cf2fa135d5660a0ddb359facd03ae2ebf7942ae4f942af4e81c647e699ec"
+    },
+    {
+      "path": "results/spice/k1_ep32/spice_full951k_seed0/reference_energies.json",
+      "bytes": 388,
+      "sha256": "2911b3f958964e209edaf9d049dd0262af2bec353827418e658e3fb8e6d963ea"
+    },
+    {
+      "path": "results/spice/k1_ep32/spice_full951k_seed0/split_manifest.json",
+      "bytes": 3374,
+      "sha256": "71b90658e4d439d0e6d101644e707c65bb0d39155ceacb9e89d8d40e9502a3ef"
+    },
+    {
+      "path": "results/spice/k1_ep32/spice_full951k_seed0/training_log.json",
+      "bytes": 89172,
+      "sha256": "ce7035fc4c403ee1c7a9c057ed9e95e108c019a6f00b90393c1e137b80322d41"
+    },
+    {
+      "path": "results/spice/k1_ep48/spice_full951k_seed0/panel_results.json",
+      "bytes": 9952,
+      "sha256": "7ffec64fcfce62330a1a0ae5e13fd1f2b4a88af9d29a2da7c4490711cf39ffd2"
+    },
+    {
+      "path": "results/spice/k1_ep64/spice_full951k_seed0/panel_results.json",
+      "bytes": 9964,
+      "sha256": "f1c8b15c2dfd0df8012aa27a6b3dd39740c0245b2816b0d3f1507da3b7787368"
+    },
+    {
+      "path": "results/spice/k1_ep64/spice_full951k_seed0/training_log.json",
+      "bytes": 192733,
+      "sha256": "20a8cc3eaffe9170024440d13e9afab424e3ef001ab726185c9b7828d1a89496"
+    },
+    {
+      "path": "results/spice/k2_ep16/spice_full951k_seed0/panel_results.json",
+      "bytes": 9945,
+      "sha256": "ed2cb3bc0ffd7579c06dd339e1052e737e09e37e003e5f6f6c621205bee6cd91"
+    },
+    {
+      "path": "results/spice/k2_ep16/spice_full951k_seed0/training_log.json",
+      "bytes": 45334,
+      "sha256": "7d697d954b58289fe09c7bd696207776f1a88f867a0356194baee82e78d1244d"
+    },
+    {
+      "path": "results/spice/k2_ep32/spice_full951k_seed0/reference_energies.json",
+      "bytes": 388,
+      "sha256": "2911b3f958964e209edaf9d049dd0262af2bec353827418e658e3fb8e6d963ea"
+    },
+    {
+      "path": "results/spice/k2_ep32/spice_full951k_seed0/split_manifest.json",
+      "bytes": 3374,
+      "sha256": "71b90658e4d439d0e6d101644e707c65bb0d39155ceacb9e89d8d40e9502a3ef"
+    },
+    {
+      "path": "results/spice/k2_ep32/spice_full951k_seed0/training_log.json",
+      "bytes": 48064,
+      "sha256": "2654e0a892440e32eb882d819ffa7606712f645ac51a9239711c6d6c953d7890"
+    },
+    {
+      "path": "results/transfer/baselines/mace_off23_l/predictions.json",
+      "bytes": 1173183,
+      "sha256": "e99c3b8245a49285e67a1fe5974b2403c4ce0035e87721f09f67d237c1b6bb79"
+    },
+    {
+      "path": "results/transfer/baselines/mace_off23_l/summary.json",
+      "bytes": 125804,
+      "sha256": "47d65294850e072de7bc85c247a0cee020f8716e30aadb8e8663dd8635e7a1c7",
+      "source_sha256": "0cf6a241d19cb4a2d1d10b0d48ed66f110c87c1f45ccb1a5397114cf34e9c55f",
+      "source_bytes": 125920,
+      "transformation": "portable paths and public labels"
+    },
+    {
+      "path": "results/transfer/baselines/maceles_off/predictions.json",
+      "bytes": 1173098,
+      "sha256": "694d4e69a9a828cea40aee96ed8ca843ac8595a8621ffc3b404aa7c679a10019"
+    },
+    {
+      "path": "results/transfer/baselines/maceles_off/summary.json",
+      "bytes": 125763,
+      "sha256": "3d4d92676550f8931de62db8b7f4d77b2a25c263b8f3bdb2b7aad4f3e0c08fcd",
+      "source_sha256": "65febaacfdaf8a8804e59705fe4fb38e50b64a9d2d0ef6877a266cdd077181e9",
+      "source_bytes": 126001,
+      "transformation": "portable paths and public labels"
+    },
+    {
+      "path": "results/transfer/s66x8_separation_test.json",
+      "bytes": 131770,
+      "sha256": "177b4ffdf204e235ec3818b87b7b7fcfac4539f78ecfa2e1036f6587c40787f8",
+      "source_sha256": "923cb411e3fb891cabea5312256609f726b36a55e67fbcb690c22c9c341fa5ce",
+      "source_bytes": 131780,
+      "transformation": "portable paths and public labels"
+    },
+    {
+      "path": "results/transfer/spice_k_ablation_3b69_s66_summary.json",
+      "bytes": 1003938,
+      "sha256": "dd0ffb937bd0055f401a837e0c55c3cf46a3a2b0f99de99686aef3aced7a763f",
+      "source_sha256": "9168eb2ecf2aa9c2de5d977795b49f21f9e87adc0e063501517571b7579a28f4",
+      "source_bytes": 1003988,
+      "transformation": "portable paths and public labels"
+    },
+    {
+      "path": "results/transfer/spice_tuci_3b69_s66a8_ep48_ep64_summary.json",
+      "bytes": 78388,
+      "sha256": "985f0004458620b4b10fe178502fbd9bd33c062c4b0178171a6222c8a44cc87d"
+    },
+    {
+      "path": "results/transfer/spice_tuci_3b69_s66a8_summary.json",
+      "bytes": 78624,
+      "sha256": "d140507b411735b7e6fbfb108bb90ba7e7d2e6816ad43f640d27966b63832c3d"
+    },
+    {
+      "path": "results/transfer/spice_tuci_s66x8_s66a8_ep32.json",
+      "bytes": 702682,
+      "sha256": "4cfeeebf20bbb78f14e81f11d101b35f4b7ec24fffbc5a2ac801dfd0361c9be3",
+      "source_sha256": "93d1e89e9af62db718440d9e5fbb6998a18d74a5257a8d3d20cc120bee2c3746",
+      "source_bytes": 702692,
+      "transformation": "portable paths and public labels"
+    },
+    {
+      "path": "results/transfer/spice_tuci_s66x8_s66a8_ep48.json",
+      "bytes": 702770,
+      "sha256": "fc7568f64aa1eda61cf569cb97da5858f4498fd1bb2334fe51edb3274a2b1514",
+      "source_sha256": "d473c55032ca74e5ed81df07311a2eb6f668923149b88534d4a53bffa9437ce4",
+      "source_bytes": 702780,
+      "transformation": "portable paths and public labels"
+    },
+    {
+      "path": "results/transfer/spice_tuci_s66x8_s66a8_ep64.json",
+      "bytes": 702809,
+      "sha256": "501cafe77647c1eddb6fd0b80095d34187e4003fbcc8f6d666f687b246415e39",
+      "source_sha256": "52bca74fb476bef7f81858d054f032eacb5f2e6d4f63e116ffd41ff0cee676a9",
+      "source_bytes": 702819,
+      "transformation": "portable paths and public labels"
+    }
+  ]
+}

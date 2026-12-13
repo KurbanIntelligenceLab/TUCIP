@@ -1,0 +1,379 @@
+{
+  "dataset": "spice_full951k",
+  "train_frames": 903166,
+  "val_frames": 47546,
+  "test_frames": 50195,
+  "model_version": "v10",
+  "k_bond_splats": 1,
+  "d_ffn": 201,
+  "seed": 0,
+  "split_seed": 123,
+  "best_epoch": 64,
+  "n_trainable_params": 4994168,
+  "n_allocated_params": 5053668,
+  "eval_seconds": 118.24701274599647,
+  "panels": {
+    "PubChem": {
+      "n_test": 34093,
+      "n_force_components": 3756819,
+      "n_nonfinite": 0,
+      "energy_mae_mev_per_atom": 0.14199316027782372,
+      "energy_rmse_mev_per_atom": 1.671718824374596,
+      "energy_mae_mev": 4.414933249596734,
+      "energy_rmse_mev": 33.397801423384614,
+      "force_mae_mev_per_ang": 4.807870791066051,
+      "force_rmse_mev_per_ang": 110.09626039318837
+    },
+    "DES370K Monomers": {
+      "n_test": 889,
+      "n_force_components": 33636,
+      "n_nonfinite": 0,
+      "energy_mae_mev_per_atom": 0.07720797226503137,
+      "energy_rmse_mev_per_atom": 0.14004821207961043,
+      "energy_mae_mev": 0.8365787912541631,
+      "energy_rmse_mev": 1.1628999260820667,
+      "force_mae_mev_per_ang": 1.6168343231546254,
+      "force_rmse_mev_per_ang": 2.5585035210734377
+    },
+    "DES370K Dimers": {
+      "n_test": 13908,
+      "n_force_components": 684009,
+      "n_nonfinite": 0,
+      "energy_mae_mev_per_atom": 0.07506186103902036,
+      "energy_rmse_mev_per_atom": 0.14408407845759916,
+      "energy_mae_mev": 1.1199551382256605,
+      "energy_rmse_mev": 1.9233130495723332,
+      "force_mae_mev_per_ang": 1.4564879494239646,
+      "force_rmse_mev_per_ang": 6.951142614968418
+    },
+    "Dipeptides": {
+      "n_test": 1025,
+      "n_force_components": 134925,
+      "n_nonfinite": 0,
+      "energy_mae_mev_per_atom": 0.059304059999090476,
+      "energy_rmse_mev_per_atom": 0.08837174911254735,
+      "energy_mae_mev": 2.5764858296567925,
+      "energy_rmse_mev": 3.811942415428656,
+      "force_mae_mev_per_ang": 2.411859576616889,
+      "force_rmse_mev_per_ang": 3.8238272399976676
+    },
+    "Solvated Amino Acids": {
+      "n_test": 52,
+      "n_force_components": 13707,
+      "n_nonfinite": 0,
+      "energy_mae_mev_per_atom": 0.08431817077296884,
+      "energy_rmse_mev_per_atom": 0.10307181766311264,
+      "energy_mae_mev": 7.3564860847128495,
+      "energy_rmse_mev": 8.942201060944987,
+      "force_mae_mev_per_ang": 2.9462772196883544,
+      "force_rmse_mev_per_ang": 4.156228931935224
+    },
+    "water": {
+      "n_test": 84,
+      "n_force_components": 6093,
+      "n_nonfinite": 0,
+      "energy_mae_mev_per_atom": 0.07486445296868804,
+      "energy_rmse_mev_per_atom": 0.09869673936563217,
+      "energy_mae_mev": 1.9557985602152446,
+      "energy_rmse_mev": 3.0083424900401092,
+      "force_mae_mev_per_ang": 1.9036180790878614,
+      "force_rmse_mev_per_ang": 2.797130975317599
+    },
+    "QMugs": {
+      "n_test": 144,
+      "n_force_components": 26229,
+      "n_nonfinite": 0,
+      "energy_mae_mev_per_atom": 0.09001344381741114,
+      "energy_rmse_mev_per_atom": 0.12380290962051552,
+      "energy_mae_mev": 5.472655441396984,
+      "energy_rmse_mev": 7.6385843369776465,
+      "force_mae_mev_per_ang": 4.360504315462394,
+      "force_rmse_mev_per_ang": 7.011757923694073
+    },
+    "overall_all_50k": {
+      "n_test": 50195,
+      "n_force_components": 4655418,
+      "n_nonfinite": 0,
+      "energy_mae_mev_per_atom": 0.12029072258919198,
+      "energy_rmse_mev_per_atom": 1.380030216517746,
+      "energy_mae_mev": 3.4030114274487775,
+      "energy_rmse_mev": 27.553801257126707,
+      "force_mae_mev_per_ang": 4.211160035550961,
+      "force_rmse_mev_per_ang": 98.94158369985092
+    },
+    "macro_7panel_mean": {
+      "n_panels": 7,
+      "n_nonfinite": 0,
+      "energy_mae_mev_per_atom": 0.08610901730571914,
+      "energy_rmse_mev_per_atom": 0.3385420472390876,
+      "energy_mae_mev": 3.3904132992940608,
+      "energy_rmse_mev": 8.555012100347202,
+      "force_mae_mev_per_ang": 2.7862074649285913,
+      "force_rmse_mev_per_ang": 19.62783594288211
+    }
+  },
+  "embedded_mace_off23_951k_reference": {
+    "PubChem": {
+      "n_test": 34093,
+      "n_force_components": 3756819,
+      "energy_mae_mev_per_atom": 0.834957372993693,
+      "energy_rmse_mev_per_atom": 2.20868831627475,
+      "energy_mae_mev": 27.12446748732203,
+      "energy_rmse_mev": 59.257360707951676,
+      "force_mae_mev_per_ang": 17.592294186500578,
+      "force_rmse_mev_per_ang": 113.9184956696644
+    },
+    "DES370K Monomers": {
+      "n_test": 889,
+      "n_force_components": 33636,
+      "energy_mae_mev_per_atom": 0.5239363666706993,
+      "energy_rmse_mev_per_atom": 0.7925272317118152,
+      "energy_mae_mev": 6.1580627887421375,
+      "energy_rmse_mev": 9.406329771944632,
+      "force_mae_mev_per_ang": 7.331082087514332,
+      "force_rmse_mev_per_ang": 11.3409204085484
+    },
+    "DES370K Dimers": {
+      "n_test": 13908,
+      "n_force_components": 684009,
+      "energy_mae_mev_per_atom": 0.5240235156709457,
+      "energy_rmse_mev_per_atom": 0.8993728318383035,
+      "energy_mae_mev": 7.895701711263979,
+      "energy_rmse_mev": 12.72514482545388,
+      "force_mae_mev_per_ang": 7.350217201235527,
+      "force_rmse_mev_per_ang": 14.282001628970981
+    },
+    "Dipeptides": {
+      "n_test": 1025,
+      "n_force_components": 134925,
+      "energy_mae_mev_per_atom": 0.4493993610054291,
+      "energy_rmse_mev_per_atom": 0.846596981128616,
+      "energy_mae_mev": 19.601869309092475,
+      "energy_rmse_mev": 37.5669869153703,
+      "force_mae_mev_per_ang": 11.368784047056419,
+      "force_rmse_mev_per_ang": 18.218000654403873
+    },
+    "Solvated Amino Acids": {
+      "n_test": 52,
+      "n_force_components": 13707,
+      "energy_mae_mev_per_atom": 1.0015809059568745,
+      "energy_rmse_mev_per_atom": 1.356880365347091,
+      "energy_mae_mev": 88.11158303223448,
+      "energy_rmse_mev": 119.57757278617723,
+      "force_mae_mev_per_ang": 20.95257444237425,
+      "force_rmse_mev_per_ang": 28.924839839854133
+    },
+    "water": {
+      "n_test": 84,
+      "n_force_components": 6093,
+      "energy_mae_mev_per_atom": 0.8006366599901595,
+      "energy_rmse_mev_per_atom": 1.017833247428872,
+      "energy_mae_mev": 24.54799412287013,
+      "energy_rmse_mev": 43.911069027283716,
+      "force_mae_mev_per_ang": 14.593140409229282,
+      "force_rmse_mev_per_ang": 20.638851172674947
+    },
+    "QMugs": {
+      "n_test": 144,
+      "n_force_components": 26229,
+      "energy_mae_mev_per_atom": 0.4606083915772035,
+      "energy_rmse_mev_per_atom": 0.5843876640044768,
+      "energy_mae_mev": 27.814913241147426,
+      "energy_rmse_mev": 35.779162144909094,
+      "force_mae_mev_per_ang": 18.594619055283307,
+      "force_rmse_mev_per_ang": 29.74046034964153
+    },
+    "overall_all_50k": {
+      "n_test": 50195,
+      "n_force_components": 4655418,
+      "energy_mae_mev_per_atom": 0.7344635490260453,
+      "energy_rmse_mev_per_atom": 1.88888871280185,
+      "energy_mae_mev": 21.332473446304675,
+      "energy_rmse_mev": 49.81938167149544,
+      "force_mae_mev_per_ang": 15.84455626568347,
+      "force_rmse_mev_per_ang": 102.57199925589967
+    }
+  },
+  "published_mace_off23_951k_table1_mae": {
+    "MACE-OFF23(S) [951k train, ~1M params, 190ep]": {
+      "PubChem": [
+        1.41,
+        35.68
+      ],
+      "DES370K Monomers": [
+        1.04,
+        17.63
+      ],
+      "DES370K Dimers": [
+        0.98,
+        16.31
+      ],
+      "Dipeptides": [
+        0.84,
+        25.07
+      ],
+      "Solvated Amino Acids": [
+        1.6,
+        38.56
+      ],
+      "water": [
+        1.67,
+        28.53
+      ],
+      "QMugs": [
+        1.03,
+        41.45
+      ]
+    },
+    "MACE-OFF23(M) [951k train, ~3M params, 190ep]": {
+      "PubChem": [
+        0.91,
+        20.57
+      ],
+      "DES370K Monomers": [
+        0.63,
+        9.36
+      ],
+      "DES370K Dimers": [
+        0.58,
+        9.02
+      ],
+      "Dipeptides": [
+        0.52,
+        14.27
+      ],
+      "Solvated Amino Acids": [
+        1.21,
+        23.26
+      ],
+      "water": [
+        0.76,
+        15.27
+      ],
+      "QMugs": [
+        0.69,
+        23.58
+      ]
+    },
+    "MACE-OFF23(L) [951k train, ~5M params]": {
+      "PubChem": [
+        0.88,
+        14.75
+      ],
+      "DES370K Monomers": [
+        0.59,
+        6.58
+      ],
+      "DES370K Dimers": [
+        0.54,
+        6.62
+      ],
+      "Dipeptides": [
+        0.42,
+        10.19
+      ],
+      "Solvated Amino Acids": [
+        0.98,
+        19.43
+      ],
+      "water": [
+        0.83,
+        13.57
+      ],
+      "QMugs": [
+        0.45,
+        16.93
+      ]
+    },
+    "EScAIP-45M* [951k train, 45M params, direct]": {
+      "PubChem": [
+        0.53,
+        5.86
+      ],
+      "DES370K Monomers": [
+        0.41,
+        3.48
+      ],
+      "DES370K Dimers": [
+        0.38,
+        2.18
+      ],
+      "Dipeptides": [
+        0.31,
+        5.21
+      ],
+      "Solvated Amino Acids": [
+        0.61,
+        11.52
+      ],
+      "water": [
+        0.72,
+        10.31
+      ],
+      "QMugs": [
+        0.41,
+        8.74
+      ]
+    },
+    "eSEN-3.2M [951k train, 3.2M params, 100ep]": {
+      "PubChem": [
+        0.22,
+        6.1
+      ],
+      "DES370K Monomers": [
+        0.17,
+        1.85
+      ],
+      "DES370K Dimers": [
+        0.2,
+        2.77
+      ],
+      "Dipeptides": [
+        0.1,
+        3.04
+      ],
+      "Solvated Amino Acids": [
+        0.3,
+        5.76
+      ],
+      "water": [
+        0.24,
+        3.88
+      ],
+      "QMugs": [
+        0.16,
+        5.7
+      ]
+    },
+    "eSEN-6.5M [951k train, 6.5M params, 100ep]": {
+      "PubChem": [
+        0.15,
+        4.21
+      ],
+      "DES370K Monomers": [
+        0.13,
+        1.24
+      ],
+      "DES370K Dimers": [
+        0.15,
+        2.12
+      ],
+      "Dipeptides": [
+        0.07,
+        2.0
+      ],
+      "Solvated Amino Acids": [
+        0.25,
+        3.68
+      ],
+      "water": [
+        0.15,
+        2.5
+      ],
+      "QMugs": [
+        0.12,
+        3.78
+      ]
+    }
+  }
+}

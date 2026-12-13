@@ -1,0 +1,3464 @@
+{
+  "model_key": "mace_off23_l",
+  "model_name": "MACE-OFF23(L)",
+  "evaluated_at_austin_time": "2026-12-03T23:41:29.881110-06:00",
+  "checkpoint_provenance": {
+    "model_key": "mace_off23_l",
+    "model_name": "MACE-OFF23(L)",
+    "model_version": "MACE-OFF23_large (ScaleShiftMACE, 2 interaction layers, r_max=5.0 A)",
+    "model_class": "mace.modules.models.ScaleShiftMACE",
+    "checkpoint_source_url": "https://raw.githubusercontent.com/ACEsuit/mace-off/main/mace_off23/MACE-OFF23_large.model",
+    "checkpoint_local_path": "checkpoints/MACE-OFF23_large.model",
+    "checkpoint_file_size_bytes": 55492786,
+    "checkpoint_sha256": "a29e397dbf3e7a24ac50a9b0dfc919bd5a62efa346f5895a6237b0950c1d76f4",
+    "checkpoint_git_blob_sha1": "02a50e3cfad8d263e0501f7fe522062fde9874bd",
+    "official_interface": "mace.calculators.mace_off(model='large', default_dtype=..., device=...)",
+    "training_dataset": "SPICE-MACE-OFF (Kovacs et al., JACS 2025 / arXiv:2312.15211: SPICE v1 + QMugs + water clusters, wB97M-D3(BJ)/def2-TZVPPD, 10 elements)",
+    "supported_elements_z": [
+      1,
+      6,
+      7,
+      8,
+      9,
+      15,
+      16,
+      17,
+      35,
+      53
+    ],
+    "cutoff_r_max_ang": 5.0,
+    "num_interactions": 2,
+    "atomic_energies_ev": {
+      "1": -13.571964772646918,
+      "6": -1030.5671648271828,
+      "7": -1486.3750255780376,
+      "8": -2043.933693071156,
+      "9": -2715.318528602957,
+      "15": -9287.407133426237,
+      "16": -10834.4844708122,
+      "17": -12522.649269035726,
+      "35": -70045.28385080204,
+      "53": -8102.524593409054
+    },
+    "scale_shift": "ScaleShiftBlock(scale=1.0885, shift=0.0000)",
+    "n_parameters_allocated": 4707312,
+    "n_parameters_active_in_energy_forward": 4707312,
+    "n_parameters_requires_grad_in_inference_loader": 0,
+    "checkpoint_native_dtype": "float64",
+    "inference_precision": "float64",
+    "model_parameter_dtypes": [
+      "torch.float64"
+    ],
+    "energy_subtraction_precision": "float64",
+    "allow_tf32": false,
+    "energy_units": "eV (converted to kcal/mol via exact CODATA EV_TO_KCAL_PER_MOL=23.06054783061903)",
+    "normalization_and_atomic_refs": "Handled natively inside ScaleShiftMACE (E_total = E0(Z) + scale * E_inter + shift)"
+  },
+  "package_versions": {
+    "python": "3.12.3",
+    "torch": "2.7.1+cu128",
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "mace_torch": "0.3.16",
+    "e3nn": "0.4.4",
+    "ase": "3.30.0",
+    "numpy": "2.4.6"
+  },
+  "evaluation_settings": {
+    "device": "cuda",
+    "inference_dtype": "float64",
+    "energy_subtraction_dtype": "float64",
+    "allow_tf32": false,
+    "batch_graphs": 32,
+    "constituent_geometries": "identical unrelaxed frozen-coordinate fragments for all complex and sub-cluster evaluations",
+    "ev_to_kcal_per_mol": 23.06054783061903,
+    "radial_zip": "outputs/s66_eval/raw_data/DESS66x8.zip",
+    "angular_zip": "outputs/s66_eval/raw_data/ct200523a_si_003.zip",
+    "begdb_zip": "outputs/s66_eval/raw_data/begdb_S66x8.zip",
+    "raw_3b69_dir": "outputs/3b69_eval/raw_data"
+  },
+  "reference_provenance": {
+    "s66x8_primary_begdb": {
+      "name": "BEGDB S66x8 CCSD(T)/CBS CP (method_id=9815)",
+      "citation": "Rezac, Riley & Hobza, J. Chem. Theory Comput. 2011, 7(8), 2427-2438 (DOI: 10.1021/ct2002946)",
+      "archive_file": "begdb_S66x8.zip::reference.txt",
+      "matched_target": "TUCI ep32 0.2134 kcal/mol BEGDB S66x8 RMSE; published MACE-OFF23(L) 0.357 kcal/mol (FeNNix-Bio1 preprint Table III)",
+      "geometries_source": "DESS66x8.zip::DESS66x8.csv (identical unrelaxed dimer/monomer coordinates used by TUCI ep32)"
+    },
+    "s66x8_secondary_dess66x8": {
+      "name": "DESS66x8 cbs_CCSD(T)_all",
+      "citation": "Donchev et al., Sci. Data 2021, 8, 55 (DOI: 10.1038/s41597-021-00833-x)",
+      "archive_file": "DESS66x8.zip::DESS66x8.csv (column: cbs_CCSD(T)_all)",
+      "matched_target": "evaluate_spice_s66.py saved TUCI ep32 radial evaluation (0.210325 kcal/mol RMSE, 0.148969 kcal/mol MAE)"
+    },
+    "s66x8_sensitivity_brauer2016": {
+      "name": "Revised S66x8 CCSD(T)/CBS (Brauer et al. 2016)",
+      "citation": "Brauer et al., Phys. Chem. Chem. Phys. 2016, 18, 20905-20925 (DOI: 10.1039/C6CP00688D)",
+      "archive_file": "DESS66x8.zip::DESS66x8.csv (column: reference)"
+    },
+    "s66a8_angular": {
+      "name": "S66a8 CCSD(T)/CBS",
+      "citation": "Rezac, Riley & Hobza, J. Chem. Theory Comput. 2011, 7(11), 3466-3470 (DOI: 10.1021/ct200523a)",
+      "archive_file": "ct200523a_si_003.zip::reference.txt (dimers/, monomers_A/, monomers_B/)",
+      "matched_target": "evaluate_spice_s66.py & evaluate_spice_3b69_s66a8.py TUCI ep32 angular evaluation"
+    },
+    "three_body_3b69": {
+      "name": "3B-69 CCSD(T)/CBS three-body interaction energies",
+      "citation": "Rezac, Huang, Hobza & Beran, J. Chem. Theory Comput. 2015, 11(7), 3065-3079 (DOI: 10.1021/acs.jctc.5b00281)",
+      "archive_file": "outputs/3b69_eval/raw_data/3b69_dataset.yaml + 3b69_geoms.yaml + geoms/*.xyz",
+      "matched_target": "evaluate_spice_3b69_s66a8.py TUCI ep32 three-body evaluation"
+    }
+  },
+  "zero_predictor_verification": {
+    "n_radial_geometries": 528,
+    "n_angular_geometries": 528,
+    "radial_all_mae_kcal_mol": 4.036092,
+    "radial_beyond_5p5A_count": 19,
+    "radial_beyond_5p5A_separation_factors": [
+      2.0
+    ],
+    "radial_beyond_5p5A_mae_kcal_mol": 0.207888,
+    "angular_centered_mae_kcal_mol": 0.55268,
+    "angular_uncentered_mae_kcal_mol": 4.087462
+  },
+  "tuci_ep32_reproduction_check": {
+    "tuci_ep32_s66_source": "outputs/s66_eval/spice_tuci_s66x8_s66a8_ep32.json",
+    "tuci_ep32_3b69_source": "outputs/3b69_eval/spice_tuci_3b69_s66a8_summary.json",
+    "tuci_ep32_checkpoint_sha256": "c1a856720c53abb4e8627e040fe9e7d32237b15490e52b992214806ca1c59078",
+    "reproduced_begdb_s66x8_rmse_kcal_mol": 0.21339796613030135,
+    "reproduced_begdb_s66x8_rmse_4dec": 0.2134,
+    "expected_begdb_s66x8_rmse_4dec": 0.2134,
+    "exact_0p2134_match": true,
+    "s66x8_begdb": {
+      "mae_kcal_mol": 0.15084148106060602,
+      "rmse_kcal_mol": 0.21339796613030135,
+      "signed_mean_error_kcal_mol": -0.10053332196969693,
+      "beyond_5p5_ang_19_mae_kcal_mol": 0.08305578947368421,
+      "beyond_5p5_ang_19_rmse_kcal_mol": 0.10209165928043085
+    },
+    "s66x8_dess66x8": {
+      "mae_kcal_mol": 0.14896871212121215,
+      "rmse_kcal_mol": 0.21032547769439394,
+      "signed_mean_error_kcal_mol": -0.09097277272727272,
+      "beyond_5p5_ang_19_mae_kcal_mol": 0.08305,
+      "beyond_5p5_ang_19_rmse_kcal_mol": 0.1021312569243489
+    },
+    "s66a8": {
+      "centered_mae_kcal_mol": 0.057993,
+      "centered_rmse_kcal_mol": 0.080243,
+      "uncentered_mae_kcal_mol": 0.140123,
+      "uncentered_rmse_kcal_mol": 0.172513,
+      "min_orientation_hits_all66": "61/66",
+      "min_orientation_rate_all66": 0.92424,
+      "min_orientation_hits_unique55": "51/55",
+      "pairwise_ordering_hits": "1714/1785",
+      "pairwise_ordering_accuracy": 0.96022,
+      "pairwise_gap_mae_kcal_mol": 0.08586
+    },
+    "three_body_3b69": {
+      "mae_kcal_mol": 0.0845849583926884,
+      "mae_ci95_kcal_mol": [
+        0.07012499283421034,
+        0.10272002797250973
+      ],
+      "rmse_kcal_mol": 0.10587160626606863,
+      "rmse_ci95_kcal_mol": [
+        0.08464860578572035,
+        0.1316808397614304
+      ],
+      "pearson_r": 0.99329,
+      "sign_accuracy_all_69": 0.8841,
+      "sign_accuracy_abs_ref_ge_0p05": {
+        "n": 60,
+        "accuracy": 0.9667
+      }
+    }
+  },
+  "failures_and_nonfinite": {
+    "s66x8_n_failed": 0,
+    "s66x8_n_nonfinite": 0,
+    "s66x8_failures": [],
+    "s66a8_n_failed": 0,
+    "s66a8_n_nonfinite": 0,
+    "s66a8_failures": [],
+    "three_body_3b69_n_failed": 0,
+    "three_body_3b69_n_nonfinite": 0,
+    "three_body_3b69_failed_indices": []
+  },
+  "verification_checks": {
+    "s66x8_batched_vs_single_ase": {
+      "checked_indices": [
+        0,
+        1,
+        2,
+        3,
+        191,
+        368,
+        370,
+        375,
+        503
+      ],
+      "n_checked": 9,
+      "max_abs_diff_E_AB_kcal_mol": 8.38937842877168e-11,
+      "max_abs_diff_E_A_kcal_mol": 0.0,
+      "max_abs_diff_E_B_kcal_mol": 0.0,
+      "max_abs_diff_interaction_kcal_mol": 8.389378081119503e-11,
+      "tolerance_kcal_mol": 0.0001
+    },
+    "s66x8_dess_vs_begdb_xyz_spot_check": {
+      "n_checked": 6,
+      "max_abs_diff_kcal_mol": 9.615444138688645e-06,
+      "samples": [
+        {
+          "index": 0,
+          "begdb_filename": "01_Water-Water_0.90.xyz",
+          "dess66x8_pred_kcal_mol": -4.5240652110583115,
+          "begdb_xyz_pred_kcal_mol": -4.524055595614173,
+          "abs_diff_kcal_mol": 9.615444138688645e-06
+        },
+        {
+          "index": 2,
+          "begdb_filename": "01_Water-Water_1.00.xyz",
+          "dess66x8_pred_kcal_mol": -4.927134553731949,
+          "begdb_xyz_pred_kcal_mol": -4.927128497313821,
+          "abs_diff_kcal_mol": 6.0564181278977e-06
+        },
+        {
+          "index": 370,
+          "begdb_filename": "47_Benzene-Benzene_TS_1.00.xyz",
+          "dess66x8_pred_kcal_mol": -2.8069990849840103,
+          "begdb_xyz_pred_kcal_mol": -2.8069933224667816,
+          "abs_diff_kcal_mol": 5.762517228724562e-06
+        },
+        {
+          "index": 375,
+          "begdb_filename": "47_Benzene-Benzene_TS_2.00.xyz",
+          "dess66x8_pred_kcal_mol": 1.04867230359646e-10,
+          "begdb_xyz_pred_kcal_mol": 2.09734460719292e-11,
+          "abs_diff_kcal_mol": 8.38937842877168e-11
+        },
+        {
+          "index": 191,
+          "begdb_filename": "24_Benzene-Benzene_pi-pi_2.00.xyz",
+          "dess66x8_pred_kcal_mol": 6.29203382157876e-11,
+          "begdb_xyz_pred_kcal_mol": 0.0,
+          "abs_diff_kcal_mol": 6.29203382157876e-11
+        },
+        {
+          "index": 503,
+          "begdb_filename": "63_Benzene-AcOH_2.00.xyz",
+          "dess66x8_pred_kcal_mol": 8.38937842877168e-11,
+          "begdb_xyz_pred_kcal_mol": -6.29203382157876e-11,
+          "abs_diff_kcal_mol": 1.468141225035044e-10
+        }
+      ]
+    },
+    "s66a8_batched_vs_single_ase": {
+      "checked_indices": [
+        0,
+        1,
+        2,
+        3,
+        168,
+        171,
+        175,
+        527
+      ],
+      "n_checked": 8,
+      "max_abs_diff_E_AB_kcal_mol": 8.38937842877168e-11,
+      "max_abs_diff_E_A_kcal_mol": 4.19468921438584e-11,
+      "max_abs_diff_E_B_kcal_mol": 0.0,
+      "max_abs_diff_interaction_kcal_mol": 4.1946890405597514e-11,
+      "tolerance_kcal_mol": 0.0001
+    },
+    "three_body_3b69_batched_vs_single_ase": {
+      "checked_indices": [
+        0,
+        3,
+        20,
+        40,
+        60,
+        68
+      ],
+      "n_checked": 6,
+      "max_abs_diff_E_ABC_kcal_mol": 8.38937842877168e-11,
+      "max_abs_diff_3body_kcal_mol": 1.6778757550017787e-10,
+      "tolerance_kcal_mol": 0.0001
+    },
+    "independent_recomputation_from_saved_json": {
+      "verified": true,
+      "counts": {
+        "s66x8_radial": 528,
+        "s66x8_beyond_5p5_ang": 19,
+        "s66a8_angular": 528,
+        "three_body_3b69": 69
+      },
+      "max_constituent_recomputation_diff_kcal_mol": {
+        "s66x8": 0.0,
+        "s66a8": 0.0,
+        "three_body_3b69": 0.0
+      }
+    }
+  },
+  "runtime_seconds": {
+    "s66x8_radial": 19.066,
+    "s66a8_angular": 16.341,
+    "three_body_3b69": 75.744,
+    "total": 113.213
+  },
+  "s66x8": {
+    "primary_reference_key": "begdb_ccsd_t_cbs_cp",
+    "begdb_ccsd_t_cbs_cp": {
+      "n_geometries": 528,
+      "n_complexes": 66,
+      "overall_mae_kcal_mol": 0.2587619221444936,
+      "overall_rmse_kcal_mol": 0.35659721707033415,
+      "overall_signed_mean_error_kcal_mol": 0.06464417846559538,
+      "beyond_5p5_ang_19": {
+        "n_geometries": 19,
+        "separation_factors": [
+          2.0
+        ],
+        "mae_kcal_mol": 0.20784210530731254,
+        "rmse_kcal_mol": 0.2370033311371273,
+        "signed_mean_error_kcal_mol": 0.20689473688405213,
+        "zero_predictor_mae_kcal_mol": 0.2078421052631579,
+        "zero_predictor_rmse_kcal_mol": 0.237003331089182
+      },
+      "zero_predictor_overall_mae_kcal_mol": 4.026530303030303,
+      "zero_predictor_overall_rmse_kcal_mol": 5.573197514701842,
+      "by_separation_factor": {
+        "0.90": {
+          "n_geometries": 66,
+          "mae_kcal_mol": 0.2827711376918928,
+          "rmse_kcal_mol": 0.36548373399442097,
+          "signed_mean_error_kcal_mol": -0.10165481990107406
+        },
+        "0.95": {
+          "n_geometries": 66,
+          "mae_kcal_mol": 0.24691900922149526,
+          "rmse_kcal_mol": 0.31720923511357857,
+          "signed_mean_error_kcal_mol": -0.11104397392282184
+        },
+        "1.00": {
+          "n_geometries": 66,
+          "mae_kcal_mol": 0.2141952689511994,
+          "rmse_kcal_mol": 0.2833487532076577,
+          "signed_mean_error_kcal_mol": -0.09781085660948162
+        },
+        "1.05": {
+          "n_geometries": 66,
+          "mae_kcal_mol": 0.18823011902290848,
+          "rmse_kcal_mol": 0.25342660996372046,
+          "signed_mean_error_kcal_mol": -0.06434156392884267
+        },
+        "1.10": {
+          "n_geometries": 66,
+          "mae_kcal_mol": 0.16944825182672474,
+          "rmse_kcal_mol": 0.23111354272113427,
+          "signed_mean_error_kcal_mol": -0.016131197879999504
+        },
+        "1.25": {
+          "n_geometries": 66,
+          "mae_kcal_mol": 0.24540791313316127,
+          "rmse_kcal_mol": 0.34042658518501123,
+          "signed_mean_error_kcal_mol": 0.19324728323275836
+        },
+        "1.50": {
+          "n_geometries": 66,
+          "mae_kcal_mol": 0.3881082815666255,
+          "rmse_kcal_mol": 0.5489443281995536,
+          "signed_mean_error_kcal_mol": 0.38014588826564566
+        },
+        "2.00": {
+          "n_geometries": 66,
+          "mae_kcal_mol": 0.3350153957419416,
+          "rmse_kcal_mol": 0.4098016295090486,
+          "signed_mean_error_kcal_mol": 0.3347426684685788
+        }
+      },
+      "per_complex": [
+        {
+          "complex_idx": 1,
+          "complex_code": "01",
+          "system_name": "1_WaterWater",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.042290504159550504,
+          "rmse_kcal_mol": 0.05396477592868392,
+          "signed_mean_error_kcal_mol": 0.008784420971477816,
+          "max_abs_error_kcal_mol": 0.12367377698405513
+        },
+        {
+          "complex_idx": 2,
+          "complex_code": "02",
+          "system_name": "2_WaterMeOH",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.05673741719026966,
+          "rmse_kcal_mol": 0.07832168907668564,
+          "signed_mean_error_kcal_mol": 0.04908302413050898,
+          "max_abs_error_kcal_mol": 0.16781299471965883
+        },
+        {
+          "complex_idx": 3,
+          "complex_code": "03",
+          "system_name": "3_WaterMeNH2",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.17021732828939734,
+          "rmse_kcal_mol": 0.18358060246331084,
+          "signed_mean_error_kcal_mol": -0.11717434097889105,
+          "max_abs_error_kcal_mol": 0.23446377809822927
+        },
+        {
+          "complex_idx": 4,
+          "complex_code": "04",
+          "system_name": "4_WaterPeptide",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.23751752491476574,
+          "rmse_kcal_mol": 0.24163527459895023,
+          "signed_mean_error_kcal_mol": 0.23751752491476574,
+          "max_abs_error_kcal_mol": 0.31290992475412116
+        },
+        {
+          "complex_idx": 5,
+          "complex_code": "05",
+          "system_name": "5_MeOHMeOH",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.06914866217936595,
+          "rmse_kcal_mol": 0.08648451603514808,
+          "signed_mean_error_kcal_mol": 0.06914866217936595,
+          "max_abs_error_kcal_mol": 0.2007596124975094
+        },
+        {
+          "complex_idx": 6,
+          "complex_code": "06",
+          "system_name": "6_MeOHMeNH2",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.28920060945432235,
+          "rmse_kcal_mol": 0.31952607792130017,
+          "signed_mean_error_kcal_mol": -0.2278934700581922,
+          "max_abs_error_kcal_mol": 0.445094062646854
+        },
+        {
+          "complex_idx": 7,
+          "complex_code": "07",
+          "system_name": "7_MeOHPeptide",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.12598448524016834,
+          "rmse_kcal_mol": 0.18093699594169466,
+          "signed_mean_error_kcal_mol": 0.07476044870703055,
+          "max_abs_error_kcal_mol": 0.4424683594427872
+        },
+        {
+          "complex_idx": 8,
+          "complex_code": "08",
+          "system_name": "8_MeOHWater",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.05109503326215824,
+          "rmse_kcal_mol": 0.06271948729610706,
+          "signed_mean_error_kcal_mol": 0.012226603991303583,
+          "max_abs_error_kcal_mol": 0.13254709362041373
+        },
+        {
+          "complex_idx": 9,
+          "complex_code": "09",
+          "system_name": "9_MeNH2MeOH",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.12552778804239173,
+          "rmse_kcal_mol": 0.1473329791335772,
+          "signed_mean_error_kcal_mol": -0.0426969311273835,
+          "max_abs_error_kcal_mol": 0.28492607375012347
+        },
+        {
+          "complex_idx": 10,
+          "complex_code": "10",
+          "system_name": "10_MeNH2MeNH2",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.12765436020752308,
+          "rmse_kcal_mol": 0.1626568652544206,
+          "signed_mean_error_kcal_mol": -0.03334698462528009,
+          "max_abs_error_kcal_mol": 0.36865572116912404
+        },
+        {
+          "complex_idx": 11,
+          "complex_code": "11",
+          "system_name": "11_MeNH2Peptide",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.18567211349726684,
+          "rmse_kcal_mol": 0.21380794453672386,
+          "signed_mean_error_kcal_mol": 0.009013339540596549,
+          "max_abs_error_kcal_mol": 0.42949503412702567
+        },
+        {
+          "complex_idx": 12,
+          "complex_code": "12",
+          "system_name": "12_MeNH2Water",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.18156099424362945,
+          "rmse_kcal_mol": 0.20788521840259416,
+          "signed_mean_error_kcal_mol": -0.13890536365779596,
+          "max_abs_error_kcal_mol": 0.29864764673908173
+        },
+        {
+          "complex_idx": 13,
+          "complex_code": "13",
+          "system_name": "13_PeptideMeOH",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.2027836711285913,
+          "rmse_kcal_mol": 0.22809162284239765,
+          "signed_mean_error_kcal_mol": 0.2027836711285913,
+          "max_abs_error_kcal_mol": 0.45398868269318315
+        },
+        {
+          "complex_idx": 14,
+          "complex_code": "14",
+          "system_name": "14_PeptideMeNH2",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.1520520225573978,
+          "rmse_kcal_mol": 0.2634700125257146,
+          "signed_mean_error_kcal_mol": 0.14808639428211356,
+          "max_abs_error_kcal_mol": 0.6885637723001814
+        },
+        {
+          "complex_idx": 15,
+          "complex_code": "15",
+          "system_name": "15_PeptidePeptide",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.22441586765546423,
+          "rmse_kcal_mol": 0.31785524842583707,
+          "signed_mean_error_kcal_mol": 0.22441586765546423,
+          "max_abs_error_kcal_mol": 0.7867755830574965
+        },
+        {
+          "complex_idx": 16,
+          "complex_code": "16",
+          "system_name": "16_PeptideWater",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.13410208592404882,
+          "rmse_kcal_mol": 0.1926391565820013,
+          "signed_mean_error_kcal_mol": 0.13410208592404882,
+          "max_abs_error_kcal_mol": 0.4681374011328834
+        },
+        {
+          "complex_idx": 17,
+          "complex_code": "17",
+          "system_name": "17_UracilUracilBP",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.5648985533614034,
+          "rmse_kcal_mol": 0.5803102724659933,
+          "signed_mean_error_kcal_mol": 0.5648985533614034,
+          "max_abs_error_kcal_mol": 0.7037861852585943
+        },
+        {
+          "complex_idx": 18,
+          "complex_code": "18",
+          "system_name": "18_WaterPyridine",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.10958423959626909,
+          "rmse_kcal_mol": 0.12797367817329494,
+          "signed_mean_error_kcal_mol": 0.10958423959626909,
+          "max_abs_error_kcal_mol": 0.23170436743225342
+        },
+        {
+          "complex_idx": 19,
+          "complex_code": "19",
+          "system_name": "19_MeOHPyridine",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.0959335375554283,
+          "rmse_kcal_mol": 0.13026746127011532,
+          "signed_mean_error_kcal_mol": 0.07343992164075472,
+          "max_abs_error_kcal_mol": 0.28933670657722943
+        },
+        {
+          "complex_idx": 20,
+          "complex_code": "20",
+          "system_name": "20_AcOHAcOH",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.347385525070852,
+          "rmse_kcal_mol": 0.3761010038404017,
+          "signed_mean_error_kcal_mol": -0.32151900836236863,
+          "max_abs_error_kcal_mol": 0.4684624322868096
+        },
+        {
+          "complex_idx": 21,
+          "complex_code": "21",
+          "system_name": "21_AcNH2AcNH2",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.2990332889775751,
+          "rmse_kcal_mol": 0.3946301551941165,
+          "signed_mean_error_kcal_mol": 0.2990332889775751,
+          "max_abs_error_kcal_mol": 0.9130411496769693
+        },
+        {
+          "complex_idx": 22,
+          "complex_code": "22",
+          "system_name": "22_AcOHUracil",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.2488267083017589,
+          "rmse_kcal_mol": 0.35584348586360304,
+          "signed_mean_error_kcal_mol": 0.22236399592540856,
+          "max_abs_error_kcal_mol": 0.7411596561811953
+        },
+        {
+          "complex_idx": 23,
+          "complex_code": "23",
+          "system_name": "23_AcNH2Uracil",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.6908027405070647,
+          "rmse_kcal_mol": 0.7553270741475451,
+          "signed_mean_error_kcal_mol": 0.6908027405070647,
+          "max_abs_error_kcal_mol": 1.3192924131916892
+        },
+        {
+          "complex_idx": 24,
+          "complex_code": "24",
+          "system_name": "24_BenzeneBenzenepipi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.24019078410173206,
+          "rmse_kcal_mol": 0.3368206035525274,
+          "signed_mean_error_kcal_mol": 0.11930738053526597,
+          "max_abs_error_kcal_mol": 0.7460225434097062
+        },
+        {
+          "complex_idx": 25,
+          "complex_code": "25",
+          "system_name": "25_PyridinePyridinepipi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.27423911104467835,
+          "rmse_kcal_mol": 0.4397910570596775,
+          "signed_mean_error_kcal_mol": 0.2667105596962204,
+          "max_abs_error_kcal_mol": 0.9598942494939324
+        },
+        {
+          "complex_idx": 26,
+          "complex_code": "26",
+          "system_name": "26_UracilUracilpipi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.639744130053772,
+          "rmse_kcal_mol": 0.9215620180469872,
+          "signed_mean_error_kcal_mol": 0.36834606900630973,
+          "max_abs_error_kcal_mol": 2.2061213784779623
+        },
+        {
+          "complex_idx": 27,
+          "complex_code": "27",
+          "system_name": "27_BenzenePyridinepipi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.2473604138842519,
+          "rmse_kcal_mol": 0.38291738984957646,
+          "signed_mean_error_kcal_mol": 0.22663908738049643,
+          "max_abs_error_kcal_mol": 0.7711851059826635
+        },
+        {
+          "complex_idx": 28,
+          "complex_code": "28",
+          "system_name": "28_BenzeneUracilpipi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.31162230656651646,
+          "rmse_kcal_mol": 0.5363065508726956,
+          "signed_mean_error_kcal_mol": 0.29657183322115843,
+          "max_abs_error_kcal_mol": 1.33282189700063
+        },
+        {
+          "complex_idx": 29,
+          "complex_code": "29",
+          "system_name": "29_PyridineUracilpipi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.6374603405419607,
+          "rmse_kcal_mol": 0.8389828255616979,
+          "signed_mean_error_kcal_mol": 0.6374603405419607,
+          "max_abs_error_kcal_mol": 1.766993860287457
+        },
+        {
+          "complex_idx": 30,
+          "complex_code": "30",
+          "system_name": "30_BenzeneEthene",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.1598338405781291,
+          "rmse_kcal_mol": 0.19089729389455581,
+          "signed_mean_error_kcal_mol": 0.15758384057288574,
+          "max_abs_error_kcal_mol": 0.4048115452839499
+        },
+        {
+          "complex_idx": 31,
+          "complex_code": "31",
+          "system_name": "31_UracilEthene",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.32020699196537056,
+          "rmse_kcal_mol": 0.3593500341979542,
+          "signed_mean_error_kcal_mol": -0.015051480821445307,
+          "max_abs_error_kcal_mol": 0.7386369769243878
+        },
+        {
+          "complex_idx": 32,
+          "complex_code": "32",
+          "system_name": "32_UracilEthyne",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.42100440137912376,
+          "rmse_kcal_mol": 0.4674756979319519,
+          "signed_mean_error_kcal_mol": -0.02838175529073328,
+          "max_abs_error_kcal_mol": 0.821451442396157
+        },
+        {
+          "complex_idx": 33,
+          "complex_code": "33",
+          "system_name": "33_PyridineEthene",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.23493380991591858,
+          "rmse_kcal_mol": 0.26501124606277054,
+          "signed_mean_error_kcal_mol": 0.23493380991591858,
+          "max_abs_error_kcal_mol": 0.4310841438138897
+        },
+        {
+          "complex_idx": 34,
+          "complex_code": "34",
+          "system_name": "34_PentanePentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.4097755931790882,
+          "rmse_kcal_mol": 0.45482666849457093,
+          "signed_mean_error_kcal_mol": -0.16895290146788555,
+          "max_abs_error_kcal_mol": 0.7611140289489002
+        },
+        {
+          "complex_idx": 35,
+          "complex_code": "35",
+          "system_name": "35_NeopentanePentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.21189441804514664,
+          "rmse_kcal_mol": 0.24346996321387135,
+          "signed_mean_error_kcal_mol": 0.0013707695453624574,
+          "max_abs_error_kcal_mol": 0.44184958390918067
+        },
+        {
+          "complex_idx": 36,
+          "complex_code": "36",
+          "system_name": "36_NeopentaneNeopentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.29116981097252814,
+          "rmse_kcal_mol": 0.3179493057321319,
+          "signed_mean_error_kcal_mol": -0.09908320221889008,
+          "max_abs_error_kcal_mol": 0.4802208632368834
+        },
+        {
+          "complex_idx": 37,
+          "complex_code": "37",
+          "system_name": "37_CyclopentaneNeopentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.2181008068382166,
+          "rmse_kcal_mol": 0.24356581331075416,
+          "signed_mean_error_kcal_mol": -0.030685269006130278,
+          "max_abs_error_kcal_mol": 0.3938240998330328
+        },
+        {
+          "complex_idx": 38,
+          "complex_code": "38",
+          "system_name": "38_CyclopentaneCyclopentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.25850471171196127,
+          "rmse_kcal_mol": 0.2916379647306379,
+          "signed_mean_error_kcal_mol": -0.03783976051147449,
+          "max_abs_error_kcal_mol": 0.4873122752944817
+        },
+        {
+          "complex_idx": 39,
+          "complex_code": "39",
+          "system_name": "39_BenzeneCyclopentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.19956458798460752,
+          "rmse_kcal_mol": 0.2475704732352496,
+          "signed_mean_error_kcal_mol": 0.03989008104813907,
+          "max_abs_error_kcal_mol": 0.5068993233412822
+        },
+        {
+          "complex_idx": 40,
+          "complex_code": "40",
+          "system_name": "40_BenzeneNeopentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.2523081042038141,
+          "rmse_kcal_mol": 0.30362973979975244,
+          "signed_mean_error_kcal_mol": 0.01114188504446767,
+          "max_abs_error_kcal_mol": 0.5249255096407148
+        },
+        {
+          "complex_idx": 41,
+          "complex_code": "41",
+          "system_name": "41_UracilPentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.4183284881793494,
+          "rmse_kcal_mol": 0.44495394192028154,
+          "signed_mean_error_kcal_mol": -0.1834040236231229,
+          "max_abs_error_kcal_mol": 0.591230485255855
+        },
+        {
+          "complex_idx": 42,
+          "complex_code": "42",
+          "system_name": "42_UracilCyclopentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.4508574300243412,
+          "rmse_kcal_mol": 0.48145108949723775,
+          "signed_mean_error_kcal_mol": -0.29434364188602646,
+          "max_abs_error_kcal_mol": 0.586768467263517
+        },
+        {
+          "complex_idx": 43,
+          "complex_code": "43",
+          "system_name": "43_UracilNeopentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.32231682874782974,
+          "rmse_kcal_mol": 0.35523696435968144,
+          "signed_mean_error_kcal_mol": -0.08158179488304193,
+          "max_abs_error_kcal_mol": 0.5399196397787277
+        },
+        {
+          "complex_idx": 44,
+          "complex_code": "44",
+          "system_name": "44_EthenePentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.16825670964712186,
+          "rmse_kcal_mol": 0.1924998859363438,
+          "signed_mean_error_kcal_mol": -0.05535557311089091,
+          "max_abs_error_kcal_mol": 0.28955604127829604
+        },
+        {
+          "complex_idx": 45,
+          "complex_code": "45",
+          "system_name": "45_EthynePentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.25578167690473375,
+          "rmse_kcal_mol": 0.3064173807330341,
+          "signed_mean_error_kcal_mol": -0.11341402982146628,
+          "max_abs_error_kcal_mol": 0.5789642218962234
+        },
+        {
+          "complex_idx": 46,
+          "complex_code": "46",
+          "system_name": "46_PeptidePentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.15501396909412637,
+          "rmse_kcal_mol": 0.20105959602456974,
+          "signed_mean_error_kcal_mol": 0.15501396909412637,
+          "max_abs_error_kcal_mol": 0.42774870975749535
+        },
+        {
+          "complex_idx": 47,
+          "complex_code": "47",
+          "system_name": "47_BenzeneBenzeneTS",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.17504262704266213,
+          "rmse_kcal_mol": 0.20333990606457125,
+          "signed_mean_error_kcal_mol": 0.17504262704266213,
+          "max_abs_error_kcal_mol": 0.3653000853990607
+        },
+        {
+          "complex_idx": 48,
+          "complex_code": "48",
+          "system_name": "48_PyridinePyridineTS",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.2548729201696842,
+          "rmse_kcal_mol": 0.28998333527653825,
+          "signed_mean_error_kcal_mol": 0.2548729201696842,
+          "max_abs_error_kcal_mol": 0.4948880496174719
+        },
+        {
+          "complex_idx": 49,
+          "complex_code": "49",
+          "system_name": "49_BenzenePyridineTS",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.21785085786356875,
+          "rmse_kcal_mol": 0.25721587342955105,
+          "signed_mean_error_kcal_mol": 0.21785085786356875,
+          "max_abs_error_kcal_mol": 0.46966562847626425
+        },
+        {
+          "complex_idx": 50,
+          "complex_code": "50",
+          "system_name": "50_BenzeneEthyneCHpi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.3712650130472108,
+          "rmse_kcal_mol": 0.4326682591507763,
+          "signed_mean_error_kcal_mol": -0.2519778520441237,
+          "max_abs_error_kcal_mol": 0.6915077371081415
+        },
+        {
+          "complex_idx": 51,
+          "complex_code": "51",
+          "system_name": "51_EthyneEthyneTS",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.11893008452712436,
+          "rmse_kcal_mol": 0.16214173348546054,
+          "signed_mean_error_kcal_mol": -0.035332370757748234,
+          "max_abs_error_kcal_mol": 0.3652246412526461
+        },
+        {
+          "complex_idx": 52,
+          "complex_code": "52",
+          "system_name": "52_BenzeneAcOHOHpi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.25161554493427185,
+          "rmse_kcal_mol": 0.2959054308637886,
+          "signed_mean_error_kcal_mol": 0.008978304818137356,
+          "max_abs_error_kcal_mol": 0.5539453886070473
+        },
+        {
+          "complex_idx": 53,
+          "complex_code": "53",
+          "system_name": "53_BenzeneAcNH2NHpi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.19111541103068364,
+          "rmse_kcal_mol": 0.27049791106903454,
+          "signed_mean_error_kcal_mol": 0.16850558782421887,
+          "max_abs_error_kcal_mol": 0.4843887158197311
+        },
+        {
+          "complex_idx": 54,
+          "complex_code": "54",
+          "system_name": "54_BenzeneWaterOHpi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.38418298951368673,
+          "rmse_kcal_mol": 0.41983821696605433,
+          "signed_mean_error_kcal_mol": -0.24628436532179826,
+          "max_abs_error_kcal_mol": 0.6092941570993067
+        },
+        {
+          "complex_idx": 55,
+          "complex_code": "55",
+          "system_name": "55_BenzeneMeOHOHpi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.35109393805921824,
+          "rmse_kcal_mol": 0.37408070419011397,
+          "signed_mean_error_kcal_mol": -0.17677691448152094,
+          "max_abs_error_kcal_mol": 0.5169999999580531
+        },
+        {
+          "complex_idx": 56,
+          "complex_code": "56",
+          "system_name": "56_BenzeneMeNH2NHpi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.28543277457461524,
+          "rmse_kcal_mol": 0.31462066892673474,
+          "signed_mean_error_kcal_mol": -0.17278488651044996,
+          "max_abs_error_kcal_mol": 0.4406745629148854
+        },
+        {
+          "complex_idx": 57,
+          "complex_code": "57",
+          "system_name": "57_BenzenePeptideNHpi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.4212993788822915,
+          "rmse_kcal_mol": 0.4547991118308868,
+          "signed_mean_error_kcal_mol": -0.10738404990425487,
+          "max_abs_error_kcal_mol": 0.6180000001048672
+        },
+        {
+          "complex_idx": 58,
+          "complex_code": "58",
+          "system_name": "58_PyridinePyridineCHN",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.5855858278684751,
+          "rmse_kcal_mol": 0.6422393610994653,
+          "signed_mean_error_kcal_mol": 0.5855858278684751,
+          "max_abs_error_kcal_mol": 1.0560834126477678
+        },
+        {
+          "complex_idx": 59,
+          "complex_code": "59",
+          "system_name": "59_EthyneWaterCHO",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.07469971645630523,
+          "rmse_kcal_mol": 0.10307882623933835,
+          "signed_mean_error_kcal_mol": -0.009816250618511782,
+          "max_abs_error_kcal_mol": 0.2595338633511738
+        },
+        {
+          "complex_idx": 60,
+          "complex_code": "60",
+          "system_name": "60_EthyneAcOHOHpi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.5425712274999132,
+          "rmse_kcal_mol": 0.5997058483478398,
+          "signed_mean_error_kcal_mol": -0.39813202980187656,
+          "max_abs_error_kcal_mol": 0.7877542534649287
+        },
+        {
+          "complex_idx": 61,
+          "complex_code": "61",
+          "system_name": "61_PentaneAcOH",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.106001070634641,
+          "rmse_kcal_mol": 0.12200928043099551,
+          "signed_mean_error_kcal_mol": -0.0054994176519151255,
+          "max_abs_error_kcal_mol": 0.22260878923866978
+        },
+        {
+          "complex_idx": 62,
+          "complex_code": "62",
+          "system_name": "62_PentaneAcNH2",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.21279531032840637,
+          "rmse_kcal_mol": 0.21863577618763905,
+          "signed_mean_error_kcal_mol": 0.21279531032840637,
+          "max_abs_error_kcal_mol": 0.3110084622256648
+        },
+        {
+          "complex_idx": 63,
+          "complex_code": "63",
+          "system_name": "63_BenzeneAcOH",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.26827707750217306,
+          "rmse_kcal_mol": 0.3298534557969658,
+          "signed_mean_error_kcal_mol": 0.26733720682663814,
+          "max_abs_error_kcal_mol": 0.6650472364768822
+        },
+        {
+          "complex_idx": 64,
+          "complex_code": "64",
+          "system_name": "64_PeptideEthene",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.15623162259178883,
+          "rmse_kcal_mol": 0.17295669825080293,
+          "signed_mean_error_kcal_mol": 0.004124246390598968,
+          "max_abs_error_kcal_mol": 0.23900857732493008
+        },
+        {
+          "complex_idx": 65,
+          "complex_code": "65",
+          "system_name": "65_PyridineEthyne",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.11813538979696947,
+          "rmse_kcal_mol": 0.16929247103777756,
+          "signed_mean_error_kcal_mol": 0.11794836122197827,
+          "max_abs_error_kcal_mol": 0.4222371240685648
+        },
+        {
+          "complex_idx": 66,
+          "complex_code": "66",
+          "system_name": "66_MeNH2Pyridine",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.160393752331909,
+          "rmse_kcal_mol": 0.2060252826695868,
+          "signed_mean_error_kcal_mol": 0.002077787882091786,
+          "max_abs_error_kcal_mol": 0.4706439404412983
+        }
+      ]
+    },
+    "dess66x8_cbs_ccsd_t_all": {
+      "n_geometries": 528,
+      "n_complexes": 66,
+      "overall_mae_kcal_mol": 0.2564892108408248,
+      "overall_rmse_kcal_mol": 0.3540366957966148,
+      "overall_signed_mean_error_kcal_mol": 0.07420472770801963,
+      "beyond_5p5_ang_19": {
+        "n_geometries": 19,
+        "separation_factors": [
+          2.0
+        ],
+        "mae_kcal_mol": 0.2078878947809967,
+        "rmse_kcal_mol": 0.23704791029527453,
+        "signed_mean_error_kcal_mol": 0.20691526319984163,
+        "zero_predictor_mae_kcal_mol": 0.2078878947368421,
+        "zero_predictor_rmse_kcal_mol": 0.23704791024734131
+      },
+      "zero_predictor_overall_mae_kcal_mol": 4.036091761363636,
+      "zero_predictor_overall_rmse_kcal_mol": 5.581788633738982,
+      "by_separation_factor": {
+        "0.90": {
+          "n_geometries": 66,
+          "mae_kcal_mol": 0.2834526046718104,
+          "rmse_kcal_mol": 0.3624474764368587,
+          "signed_mean_error_kcal_mol": -0.08197421384046803
+        },
+        "0.95": {
+          "n_geometries": 66,
+          "mae_kcal_mol": 0.2431152710855889,
+          "rmse_kcal_mol": 0.3114275627412858,
+          "signed_mean_error_kcal_mol": -0.09492654968039763
+        },
+        "1.00": {
+          "n_geometries": 66,
+          "mae_kcal_mol": 0.20864822984290235,
+          "rmse_kcal_mol": 0.27619733778018213,
+          "signed_mean_error_kcal_mol": -0.08468418994281511
+        },
+        "1.05": {
+          "n_geometries": 66,
+          "mae_kcal_mol": 0.18264154985263567,
+          "rmse_kcal_mol": 0.24683803206116786,
+          "signed_mean_error_kcal_mol": -0.05363292756520634
+        },
+        "1.10": {
+          "n_geometries": 66,
+          "mae_kcal_mol": 0.16492875065969656,
+          "rmse_kcal_mol": 0.2260272806193822,
+          "signed_mean_error_kcal_mol": -0.007360591819393344
+        },
+        "1.25": {
+          "n_geometries": 66,
+          "mae_kcal_mol": 0.24418966391145785,
+          "rmse_kcal_mol": 0.3403015749580222,
+          "signed_mean_error_kcal_mol": 0.19826864686912196
+        },
+        "1.50": {
+          "n_geometries": 66,
+          "mae_kcal_mol": 0.389093433081777,
+          "rmse_kcal_mol": 0.5494395970723205,
+          "signed_mean_error_kcal_mol": 0.3823834640232215
+        },
+        "2.00": {
+          "n_geometries": 66,
+          "mae_kcal_mol": 0.33584418362072954,
+          "rmse_kcal_mol": 0.41035254105642593,
+          "signed_mean_error_kcal_mol": 0.335564183620094
+        }
+      },
+      "per_complex": [
+        {
+          "complex_idx": 1,
+          "complex_code": "01",
+          "system_name": "1_WaterWater",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.06405442097147794,
+          "rmse_kcal_mol": 0.08374884235071815,
+          "signed_mean_error_kcal_mol": 0.06405442097147794,
+          "max_abs_error_kcal_mol": 0.16164478894168877
+        },
+        {
+          "complex_idx": 2,
+          "complex_code": "02",
+          "system_name": "2_WaterMeOH",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.10611052413050934,
+          "rmse_kcal_mol": 0.12641828969639926,
+          "signed_mean_error_kcal_mol": 0.10611052413050934,
+          "max_abs_error_kcal_mol": 0.2264290804767466
+        },
+        {
+          "complex_idx": 3,
+          "complex_code": "03",
+          "system_name": "3_WaterMeNH2",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.1218705072704132,
+          "rmse_kcal_mol": 0.13963507998919056,
+          "signed_mean_error_kcal_mol": -0.053041840978891155,
+          "max_abs_error_kcal_mol": 0.2167619492420253
+        },
+        {
+          "complex_idx": 4,
+          "complex_code": "04",
+          "system_name": "4_WaterPeptide",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.23852627491476594,
+          "rmse_kcal_mol": 0.2425773818493971,
+          "signed_mean_error_kcal_mol": 0.23852627491476594,
+          "max_abs_error_kcal_mol": 0.3131499247541212
+        },
+        {
+          "complex_idx": 5,
+          "complex_code": "05",
+          "system_name": "5_MeOHMeOH",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.11882241217936586,
+          "rmse_kcal_mol": 0.12843051762723984,
+          "signed_mean_error_kcal_mol": 0.11882241217936586,
+          "max_abs_error_kcal_mol": 0.20491961249750956
+        },
+        {
+          "complex_idx": 6,
+          "complex_code": "06",
+          "system_name": "6_MeOHMeNH2",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.23379310945432247,
+          "rmse_kcal_mol": 0.26340906197196085,
+          "signed_mean_error_kcal_mol": -0.17042847005819234,
+          "max_abs_error_kcal_mol": 0.3797040626468542
+        },
+        {
+          "complex_idx": 7,
+          "complex_code": "07",
+          "system_name": "7_MeOHPeptide",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.12600448524016852,
+          "rmse_kcal_mol": 0.1813894445577176,
+          "signed_mean_error_kcal_mol": 0.07589294870703037,
+          "max_abs_error_kcal_mol": 0.4435383594427871
+        },
+        {
+          "complex_idx": 8,
+          "complex_code": "08",
+          "system_name": "8_MeOHWater",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.058002103326721385,
+          "rmse_kcal_mol": 0.08332311582842196,
+          "signed_mean_error_kcal_mol": 0.05402910399130366,
+          "max_abs_error_kcal_mol": 0.16697697209258244
+        },
+        {
+          "complex_idx": 9,
+          "complex_code": "09",
+          "system_name": "9_MeNH2MeOH",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.10069622055110422,
+          "rmse_kcal_mol": 0.12730759834798963,
+          "signed_mean_error_kcal_mol": -0.015095681127383409,
+          "max_abs_error_kcal_mol": 0.28654607375012353
+        },
+        {
+          "complex_idx": 10,
+          "complex_code": "10",
+          "system_name": "10_MeNH2MeNH2",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.09391936020752308,
+          "rmse_kcal_mol": 0.14307869013905372,
+          "signed_mean_error_kcal_mol": 0.0017705153747199082,
+          "max_abs_error_kcal_mol": 0.369905721169124
+        },
+        {
+          "complex_idx": 11,
+          "complex_code": "11",
+          "system_name": "11_MeNH2Peptide",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.18501586349726648,
+          "rmse_kcal_mol": 0.21344194963252489,
+          "signed_mean_error_kcal_mol": 0.010079589540596928,
+          "max_abs_error_kcal_mol": 0.43005503412702567
+        },
+        {
+          "complex_idx": 12,
+          "complex_code": "12",
+          "system_name": "12_MeNH2Water",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.1405159509758503,
+          "rmse_kcal_mol": 0.15894601782354315,
+          "signed_mean_error_kcal_mol": -0.06802911365779613,
+          "max_abs_error_kcal_mol": 0.22123704855197524
+        },
+        {
+          "complex_idx": 13,
+          "complex_code": "13",
+          "system_name": "13_PeptideMeOH",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.2042349211285914,
+          "rmse_kcal_mol": 0.22924988069174834,
+          "signed_mean_error_kcal_mol": 0.2042349211285914,
+          "max_abs_error_kcal_mol": 0.4547086826931832
+        },
+        {
+          "complex_idx": 14,
+          "complex_code": "14",
+          "system_name": "14_PeptideMeNH2",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.15218577255739751,
+          "rmse_kcal_mol": 0.2636237244206521,
+          "signed_mean_error_kcal_mol": 0.14855264428211334,
+          "max_abs_error_kcal_mol": 0.6887437723001812
+        },
+        {
+          "complex_idx": 15,
+          "complex_code": "15",
+          "system_name": "15_PeptidePeptide",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.22535336765546385,
+          "rmse_kcal_mol": 0.31849410554720703,
+          "signed_mean_error_kcal_mol": 0.22535336765546385,
+          "max_abs_error_kcal_mol": 0.7875855830574963
+        },
+        {
+          "complex_idx": 16,
+          "complex_code": "16",
+          "system_name": "16_PeptideWater",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.1346433359240487,
+          "rmse_kcal_mol": 0.19290753754608536,
+          "signed_mean_error_kcal_mol": 0.1346433359240487,
+          "max_abs_error_kcal_mol": 0.46833740113288336
+        },
+        {
+          "complex_idx": 17,
+          "complex_code": "17",
+          "system_name": "17_UracilUracilBP",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.5659035533614025,
+          "rmse_kcal_mol": 0.5812794057004486,
+          "signed_mean_error_kcal_mol": 0.5659035533614025,
+          "max_abs_error_kcal_mol": 0.7049061852585945
+        },
+        {
+          "complex_idx": 18,
+          "complex_code": "18",
+          "system_name": "18_WaterPyridine",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.10969798959626939,
+          "rmse_kcal_mol": 0.12810109667730604,
+          "signed_mean_error_kcal_mol": 0.10969798959626939,
+          "max_abs_error_kcal_mol": 0.23186436743225358
+        },
+        {
+          "complex_idx": 19,
+          "complex_code": "19",
+          "system_name": "19_MeOHPyridine",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.09601478755542772,
+          "rmse_kcal_mol": 0.1304893724544495,
+          "signed_mean_error_kcal_mol": 0.07403867164075476,
+          "max_abs_error_kcal_mol": 0.2900067065772294
+        },
+        {
+          "complex_idx": 20,
+          "complex_code": "20",
+          "system_name": "20_AcOHAcOH",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.34743552507085196,
+          "rmse_kcal_mol": 0.376206591932579,
+          "signed_mean_error_kcal_mol": -0.3216965083623685,
+          "max_abs_error_kcal_mol": 0.46868243228681195
+        },
+        {
+          "complex_idx": 21,
+          "complex_code": "21",
+          "system_name": "21_AcNH2AcNH2",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.2999757889775737,
+          "rmse_kcal_mol": 0.3952964558066828,
+          "signed_mean_error_kcal_mol": 0.2999757889775737,
+          "max_abs_error_kcal_mol": 0.9138611496769693
+        },
+        {
+          "complex_idx": 22,
+          "complex_code": "22",
+          "system_name": "22_AcOHUracil",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.24905545830175857,
+          "rmse_kcal_mol": 0.3562346173398741,
+          "signed_mean_error_kcal_mol": 0.2231202459254087,
+          "max_abs_error_kcal_mol": 0.7416896561811956
+        },
+        {
+          "complex_idx": 23,
+          "complex_code": "23",
+          "system_name": "23_AcNH2Uracil",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.6916527405070647,
+          "rmse_kcal_mol": 0.7561148158568664,
+          "signed_mean_error_kcal_mol": 0.6916527405070647,
+          "max_abs_error_kcal_mol": 1.32014241319169
+        },
+        {
+          "complex_idx": 24,
+          "complex_code": "24",
+          "system_name": "24_BenzeneBenzenepipi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.24035578410173208,
+          "rmse_kcal_mol": 0.33725876998957305,
+          "signed_mean_error_kcal_mol": 0.12093738053526604,
+          "max_abs_error_kcal_mol": 0.7478425434097061
+        },
+        {
+          "complex_idx": 25,
+          "complex_code": "25",
+          "system_name": "25_PyridinePyridinepipi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.27530161104467843,
+          "rmse_kcal_mol": 0.44033424514198893,
+          "signed_mean_error_kcal_mol": 0.26851805969622045,
+          "max_abs_error_kcal_mol": 0.9600942494939325
+        },
+        {
+          "complex_idx": 26,
+          "complex_code": "26",
+          "system_name": "26_UracilUracilpipi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.6368253800537721,
+          "rmse_kcal_mol": 0.9214673297176905,
+          "signed_mean_error_kcal_mol": 0.3723148190063095,
+          "max_abs_error_kcal_mol": 2.207381378477962
+        },
+        {
+          "complex_idx": 27,
+          "complex_code": "27",
+          "system_name": "27_BenzenePyridinepipi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.2477504138842519,
+          "rmse_kcal_mol": 0.38363242555112337,
+          "signed_mean_error_kcal_mol": 0.2283565873804964,
+          "max_abs_error_kcal_mol": 0.7727551059826636
+        },
+        {
+          "complex_idx": 28,
+          "complex_code": "28",
+          "system_name": "28_BenzeneUracilpipi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.3123535565665164,
+          "rmse_kcal_mol": 0.5370339707755238,
+          "signed_mean_error_kcal_mol": 0.2993380832211584,
+          "max_abs_error_kcal_mol": 1.3337118970006299
+        },
+        {
+          "complex_idx": 29,
+          "complex_code": "29",
+          "system_name": "29_PyridineUracilpipi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.6403915905419604,
+          "rmse_kcal_mol": 0.8406567166257515,
+          "signed_mean_error_kcal_mol": 0.6403915905419604,
+          "max_abs_error_kcal_mol": 1.7677638602874572
+        },
+        {
+          "complex_idx": 30,
+          "complex_code": "30",
+          "system_name": "30_BenzeneEthene",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.1612363405781291,
+          "rmse_kcal_mol": 0.19223262517488546,
+          "signed_mean_error_kcal_mol": 0.15892634057288574,
+          "max_abs_error_kcal_mol": 0.40659154528395003
+        },
+        {
+          "complex_idx": 31,
+          "complex_code": "31",
+          "system_name": "31_UracilEthene",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.31909699196537056,
+          "rmse_kcal_mol": 0.35862647887474186,
+          "signed_mean_error_kcal_mol": -0.013376480821445352,
+          "max_abs_error_kcal_mol": 0.7394469769243878
+        },
+        {
+          "complex_idx": 32,
+          "complex_code": "32",
+          "system_name": "32_UracilEthyne",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.4194881513791238,
+          "rmse_kcal_mol": 0.46640092203957223,
+          "signed_mean_error_kcal_mol": -0.026230505290733286,
+          "max_abs_error_kcal_mol": 0.822501442396157
+        },
+        {
+          "complex_idx": 33,
+          "complex_code": "33",
+          "system_name": "33_PyridineEthene",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.2364313099159186,
+          "rmse_kcal_mol": 0.2665488750882784,
+          "signed_mean_error_kcal_mol": 0.2364313099159186,
+          "max_abs_error_kcal_mol": 0.4336941438138897
+        },
+        {
+          "complex_idx": 34,
+          "complex_code": "34",
+          "system_name": "34_PentanePentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.4095280931790881,
+          "rmse_kcal_mol": 0.4544454620903362,
+          "signed_mean_error_kcal_mol": -0.1679804014678855,
+          "max_abs_error_kcal_mol": 0.7603240289488999
+        },
+        {
+          "complex_idx": 35,
+          "complex_code": "35",
+          "system_name": "35_NeopentanePentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.21173316804514664,
+          "rmse_kcal_mol": 0.24344553436528918,
+          "signed_mean_error_kcal_mol": 0.001919519545362458,
+          "max_abs_error_kcal_mol": 0.4424495839091807
+        },
+        {
+          "complex_idx": 36,
+          "complex_code": "36",
+          "system_name": "36_NeopentaneNeopentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.29138106097252814,
+          "rmse_kcal_mol": 0.31800781080249074,
+          "signed_mean_error_kcal_mol": -0.09874195221889007,
+          "max_abs_error_kcal_mol": 0.47977086323688334
+        },
+        {
+          "complex_idx": 37,
+          "complex_code": "37",
+          "system_name": "37_CyclopentaneNeopentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.2181595568382165,
+          "rmse_kcal_mol": 0.24372546561189617,
+          "signed_mean_error_kcal_mol": -0.030491519006130258,
+          "max_abs_error_kcal_mol": 0.3945540998330328
+        },
+        {
+          "complex_idx": 38,
+          "complex_code": "38",
+          "system_name": "38_CyclopentaneCyclopentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.25813971171196126,
+          "rmse_kcal_mol": 0.2913430609679357,
+          "signed_mean_error_kcal_mol": -0.03727476051147449,
+          "max_abs_error_kcal_mol": 0.4871422752944817
+        },
+        {
+          "complex_idx": 39,
+          "complex_code": "39",
+          "system_name": "39_BenzeneCyclopentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.19922583798460758,
+          "rmse_kcal_mol": 0.24731501148241491,
+          "signed_mean_error_kcal_mol": 0.04115633104813911,
+          "max_abs_error_kcal_mol": 0.5072893233412821
+        },
+        {
+          "complex_idx": 40,
+          "complex_code": "40",
+          "system_name": "40_BenzeneNeopentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.25201060420381416,
+          "rmse_kcal_mol": 0.3033617580246737,
+          "signed_mean_error_kcal_mol": 0.012044385044467781,
+          "max_abs_error_kcal_mol": 0.5252355096407149
+        },
+        {
+          "complex_idx": 41,
+          "complex_code": "41",
+          "system_name": "41_UracilPentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.4170659881793495,
+          "rmse_kcal_mol": 0.4433772666167486,
+          "signed_mean_error_kcal_mol": -0.18159402362312296,
+          "max_abs_error_kcal_mol": 0.591170485255855
+        },
+        {
+          "complex_idx": 42,
+          "complex_code": "42",
+          "system_name": "42_UracilCyclopentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.4491811800243411,
+          "rmse_kcal_mol": 0.4796496093061136,
+          "signed_mean_error_kcal_mol": -0.2926723918860263,
+          "max_abs_error_kcal_mol": 0.5841484672635167
+        },
+        {
+          "complex_idx": 43,
+          "complex_code": "43",
+          "system_name": "43_UracilNeopentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.3214055787478297,
+          "rmse_kcal_mol": 0.35428041880017924,
+          "signed_mean_error_kcal_mol": -0.08037304488304185,
+          "max_abs_error_kcal_mol": 0.5400196397787277
+        },
+        {
+          "complex_idx": 44,
+          "complex_code": "44",
+          "system_name": "44_EthenePentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.16778045964712185,
+          "rmse_kcal_mol": 0.19197658804820136,
+          "signed_mean_error_kcal_mol": -0.05457932311089093,
+          "max_abs_error_kcal_mol": 0.2895443235847344
+        },
+        {
+          "complex_idx": 45,
+          "complex_code": "45",
+          "system_name": "45_EthynePentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.2549304269047337,
+          "rmse_kcal_mol": 0.30552533491277956,
+          "signed_mean_error_kcal_mol": -0.11230277982146619,
+          "max_abs_error_kcal_mol": 0.5774442218962232
+        },
+        {
+          "complex_idx": 46,
+          "complex_code": "46",
+          "system_name": "46_PeptidePentane",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.15647146909412646,
+          "rmse_kcal_mol": 0.20175751713202997,
+          "signed_mean_error_kcal_mol": 0.15647146909412646,
+          "max_abs_error_kcal_mol": 0.4284987097574954
+        },
+        {
+          "complex_idx": 47,
+          "complex_code": "47",
+          "system_name": "47_BenzeneBenzeneTS",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.1758676270426622,
+          "rmse_kcal_mol": 0.20392423773311955,
+          "signed_mean_error_kcal_mol": 0.1758676270426622,
+          "max_abs_error_kcal_mol": 0.36568008539906066
+        },
+        {
+          "complex_idx": 48,
+          "complex_code": "48",
+          "system_name": "48_PyridinePyridineTS",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.2557566701696843,
+          "rmse_kcal_mol": 0.29077755341692696,
+          "signed_mean_error_kcal_mol": 0.2557566701696843,
+          "max_abs_error_kcal_mol": 0.49668804961747215
+        },
+        {
+          "complex_idx": 49,
+          "complex_code": "49",
+          "system_name": "49_BenzenePyridineTS",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.21867210786356872,
+          "rmse_kcal_mol": 0.25780028396842064,
+          "signed_mean_error_kcal_mol": 0.21867210786356872,
+          "max_abs_error_kcal_mol": 0.4701156284762643
+        },
+        {
+          "complex_idx": 50,
+          "complex_code": "50",
+          "system_name": "50_BenzeneEthyneCHpi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.37100626304721074,
+          "rmse_kcal_mol": 0.4321708958708099,
+          "signed_mean_error_kcal_mol": -0.2513391020441237,
+          "max_abs_error_kcal_mol": 0.6908177371081414
+        },
+        {
+          "complex_idx": 51,
+          "complex_code": "51",
+          "system_name": "51_EthyneEthyneTS",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.11207826475343194,
+          "rmse_kcal_mol": 0.15141491870921106,
+          "signed_mean_error_kcal_mol": -0.024442370757748272,
+          "max_abs_error_kcal_mol": 0.3371746412526462
+        },
+        {
+          "complex_idx": 52,
+          "complex_code": "52",
+          "system_name": "52_BenzeneAcOHOHpi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.25063554493427176,
+          "rmse_kcal_mol": 0.2948532913303139,
+          "signed_mean_error_kcal_mol": 0.01081080481813737,
+          "max_abs_error_kcal_mol": 0.5535953886070473
+        },
+        {
+          "complex_idx": 53,
+          "complex_code": "53",
+          "system_name": "53_BenzeneAcNH2NHpi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.19092166103068361,
+          "rmse_kcal_mol": 0.2707918641877518,
+          "signed_mean_error_kcal_mol": 0.1698918378242191,
+          "max_abs_error_kcal_mol": 0.4843587158197311
+        },
+        {
+          "complex_idx": 54,
+          "complex_code": "54",
+          "system_name": "54_BenzeneWaterOHpi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.3831104895136867,
+          "rmse_kcal_mol": 0.41860605124164046,
+          "signed_mean_error_kcal_mol": -0.2451568653217982,
+          "max_abs_error_kcal_mol": 0.6073141570993066
+        },
+        {
+          "complex_idx": 55,
+          "complex_code": "55",
+          "system_name": "55_BenzeneMeOHOHpi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.350140188059218,
+          "rmse_kcal_mol": 0.3731373515894413,
+          "signed_mean_error_kcal_mol": -0.17564566448152064,
+          "max_abs_error_kcal_mol": 0.5175399999580531
+        },
+        {
+          "complex_idx": 56,
+          "complex_code": "56",
+          "system_name": "56_BenzeneMeNH2NHpi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.2846302745746153,
+          "rmse_kcal_mol": 0.31374229202615084,
+          "signed_mean_error_kcal_mol": -0.17187488651045002,
+          "max_abs_error_kcal_mol": 0.43912456291488544
+        },
+        {
+          "complex_idx": 57,
+          "complex_code": "57",
+          "system_name": "57_BenzenePeptideNHpi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.42070687888229186,
+          "rmse_kcal_mol": 0.45414971194841264,
+          "signed_mean_error_kcal_mol": -0.1061240499042552,
+          "max_abs_error_kcal_mol": 0.6181600001048673
+        },
+        {
+          "complex_idx": 58,
+          "complex_code": "58",
+          "system_name": "58_PyridinePyridineCHN",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.585627077868475,
+          "rmse_kcal_mol": 0.64237877968958,
+          "signed_mean_error_kcal_mol": 0.585627077868475,
+          "max_abs_error_kcal_mol": 1.0562934126477679
+        },
+        {
+          "complex_idx": 59,
+          "complex_code": "59",
+          "system_name": "59_EthyneWaterCHO",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.05527192814917807,
+          "rmse_kcal_mol": 0.09783048884567166,
+          "signed_mean_error_kcal_mol": 0.03570749938148819,
+          "max_abs_error_kcal_mol": 0.26425386335117385
+        },
+        {
+          "complex_idx": 60,
+          "complex_code": "60",
+          "system_name": "60_EthyneAcOHOHpi",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.4927412274999129,
+          "rmse_kcal_mol": 0.540286361284373,
+          "signed_mean_error_kcal_mol": -0.3455695298018764,
+          "max_abs_error_kcal_mol": 0.6942142534649278
+        },
+        {
+          "complex_idx": 61,
+          "complex_code": "61",
+          "system_name": "61_PentaneAcOH",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.10510857063464098,
+          "rmse_kcal_mol": 0.12135744971490324,
+          "signed_mean_error_kcal_mol": -0.0038269176519151044,
+          "max_abs_error_kcal_mol": 0.22351878923866975
+        },
+        {
+          "complex_idx": 62,
+          "complex_code": "62",
+          "system_name": "62_PentaneAcNH2",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.2140490603284064,
+          "rmse_kcal_mol": 0.2197276878520418,
+          "signed_mean_error_kcal_mol": 0.2140490603284064,
+          "max_abs_error_kcal_mol": 0.3111584622256649
+        },
+        {
+          "complex_idx": 63,
+          "complex_code": "63",
+          "system_name": "63_BenzeneAcOH",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.26921082750217307,
+          "rmse_kcal_mol": 0.3308382452187948,
+          "signed_mean_error_kcal_mol": 0.2689584568266381,
+          "max_abs_error_kcal_mol": 0.6659072364768823
+        },
+        {
+          "complex_idx": 64,
+          "complex_code": "64",
+          "system_name": "64_PeptideEthene",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.15530537259178873,
+          "rmse_kcal_mol": 0.17235115243993557,
+          "signed_mean_error_kcal_mol": 0.005362996390599076,
+          "max_abs_error_kcal_mol": 0.23932857732493018
+        },
+        {
+          "complex_idx": 65,
+          "complex_code": "65",
+          "system_name": "65_PyridineEthyne",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.11825288979696949,
+          "rmse_kcal_mol": 0.16924857322130377,
+          "signed_mean_error_kcal_mol": 0.11819336122197824,
+          "max_abs_error_kcal_mol": 0.4216671240685648
+        },
+        {
+          "complex_idx": 66,
+          "complex_code": "66",
+          "system_name": "66_MeNH2Pyridine",
+          "n_geometries": 8,
+          "mae_kcal_mol": 0.15946625233190903,
+          "rmse_kcal_mol": 0.205664220978412,
+          "signed_mean_error_kcal_mol": 0.003237787882091822,
+          "max_abs_error_kcal_mol": 0.47083394044129834
+        }
+      ]
+    },
+    "brauer2016_sensitivity": {
+      "overall_mae_kcal_mol": 0.2802741112811728,
+      "overall_rmse_kcal_mol": 0.3816872613463769,
+      "overall_signed_mean_error_kcal_mol": 0.05933546634438329
+    }
+  },
+  "s66a8": {
+    "n_geometries": 528,
+    "n_complexes": 66,
+    "s66a8_centered_mae_kcal_mol": 0.09736980050963773,
+    "s66a8_centered_rmse_kcal_mol": 0.13950233805704515,
+    "s66a8_uncentered_mae_kcal_mol": 0.19478702854486424,
+    "s66a8_uncentered_rmse_kcal_mol": 0.2781992475734763,
+    "s66a8_min_orientation_hits_all66": "55/66",
+    "s66a8_min_orientation_rate_all66": 0.8333333333333334,
+    "s66a8_min_orientation_ci95_dimer_boot": [
+      0.7424242424242424,
+      0.9090909090909091
+    ],
+    "s66a8_min_orientation_hits_unique55": "44/55",
+    "s66a8_min_orientation_rate_unique55": 0.8,
+    "s66a8_pairwise_ordering_hits": "1679/1785",
+    "s66a8_pairwise_ordering_accuracy": 0.9406162464985994,
+    "s66a8_pairwise_ordering_ci95_dimer_boot": [
+      0.9263840156756824,
+      0.9554348768515435
+    ],
+    "s66a8_pairwise_gap_mae_kcal_mol": 0.14449330239360758,
+    "tie_rules": {
+      "min_orientation_ref_tie_tol_kcal_mol": 1e-09,
+      "pairwise_unequal_ref_tol_kcal_mol": 1e-09,
+      "bootstrap_draws": 4000,
+      "bootstrap_seed": 0
+    },
+    "per_complex": [
+      {
+        "complex_idx": 1,
+        "complex_code": "01",
+        "system_name": "01_Water-Water",
+        "centered_mae_kcal_mol": 0.029740847879915933,
+        "centered_rmse_kcal_mol": 0.041070846462866094,
+        "uncentered_mae_kcal_mol": 0.0343533656114523,
+        "uncentered_rmse_kcal_mol": 0.04273102951194502,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_+30"
+        ],
+        "pred_min_orientation": "2_z_+30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 26,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.0511593495392475
+      },
+      {
+        "complex_idx": 2,
+        "complex_code": "02",
+        "system_name": "02_Water-MeOH",
+        "centered_mae_kcal_mol": 0.07978900858485516,
+        "centered_rmse_kcal_mol": 0.08676612779371885,
+        "uncentered_mae_kcal_mol": 0.08473837387881233,
+        "uncentered_rmse_kcal_mol": 0.09074769121931293,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_+30"
+        ],
+        "pred_min_orientation": "2_z_+30",
+        "pairwise_ordering_correct": 24,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.8571428571428571,
+        "pairwise_gap_mae_kcal_mol": 0.10902083392139492
+      },
+      {
+        "complex_idx": 3,
+        "complex_code": "03",
+        "system_name": "03_Water-MeNH2",
+        "centered_mae_kcal_mol": 0.044345203775625563,
+        "centered_rmse_kcal_mol": 0.05083351656074017,
+        "uncentered_mae_kcal_mol": 0.23758657040662046,
+        "uncentered_rmse_kcal_mol": 0.2429638344353148,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_z_-30"
+        ],
+        "pred_min_orientation": "1_z_-30",
+        "pairwise_ordering_correct": 24,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 0.8888888888888888,
+        "pairwise_gap_mae_kcal_mol": 0.066131745027996
+      },
+      {
+        "complex_idx": 4,
+        "complex_code": "04",
+        "system_name": "04_Water-Peptide",
+        "centered_mae_kcal_mol": 0.07023720434435798,
+        "centered_rmse_kcal_mol": 0.12211856263752546,
+        "uncentered_mae_kcal_mol": 0.20171403487610307,
+        "uncentered_rmse_kcal_mol": 0.219063598309349,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_y_-30"
+        ],
+        "pred_min_orientation": "2_y_-30",
+        "pairwise_ordering_correct": 25,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 0.9259259259259259,
+        "pairwise_gap_mae_kcal_mol": 0.1322416472200236
+      },
+      {
+        "complex_idx": 5,
+        "complex_code": "05",
+        "system_name": "05_MeOH-MeOH",
+        "centered_mae_kcal_mol": 0.054707371800155336,
+        "centered_rmse_kcal_mol": 0.062126377424708876,
+        "uncentered_mae_kcal_mol": 0.0635293080104678,
+        "uncentered_rmse_kcal_mol": 0.07646167795210693,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_+30"
+        ],
+        "pred_min_orientation": "2_z_+30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.9285714285714286,
+        "pairwise_gap_mae_kcal_mol": 0.0805143548030849
+      },
+      {
+        "complex_idx": 6,
+        "complex_code": "06",
+        "system_name": "06_MeOH-MeNH2",
+        "centered_mae_kcal_mol": 0.06534339212041973,
+        "centered_rmse_kcal_mol": 0.08480372742953857,
+        "uncentered_mae_kcal_mol": 0.3059049805433963,
+        "uncentered_rmse_kcal_mol": 0.3174421668701232,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_z_+30"
+        ],
+        "pred_min_orientation": "1_z_+30",
+        "pairwise_ordering_correct": 25,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 0.9259259259259259,
+        "pairwise_gap_mae_kcal_mol": 0.10562995940324968
+      },
+      {
+        "complex_idx": 7,
+        "complex_code": "07",
+        "system_name": "07_MeOH-Peptide",
+        "centered_mae_kcal_mol": 0.09606174720898342,
+        "centered_rmse_kcal_mol": 0.12652691130341182,
+        "uncentered_mae_kcal_mol": 0.10033725322276583,
+        "uncentered_rmse_kcal_mol": 0.12777613818897443,
+        "min_orientation_hit": false,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_y_+30"
+        ],
+        "pred_min_orientation": "1_y_-30",
+        "pairwise_ordering_correct": 25,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 0.9259259259259259,
+        "pairwise_gap_mae_kcal_mol": 0.1558977622352063
+      },
+      {
+        "complex_idx": 8,
+        "complex_code": "08",
+        "system_name": "08_MeOH-Water",
+        "centered_mae_kcal_mol": 0.03504165017554206,
+        "centered_rmse_kcal_mol": 0.03788751019613567,
+        "uncentered_mae_kcal_mol": 0.03504165017554206,
+        "uncentered_rmse_kcal_mol": 0.03820993153853174,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_+30"
+        ],
+        "pred_min_orientation": "2_z_+30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 0.9629629629629629,
+        "pairwise_gap_mae_kcal_mol": 0.04799568372430506
+      },
+      {
+        "complex_idx": 9,
+        "complex_code": "09",
+        "system_name": "09_MeNH2-MeOH",
+        "centered_mae_kcal_mol": 0.03148792557853819,
+        "centered_rmse_kcal_mol": 0.04188165040537458,
+        "uncentered_mae_kcal_mol": 0.10487486704975868,
+        "uncentered_rmse_kcal_mol": 0.11292834178974989,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_y_-30"
+        ],
+        "pred_min_orientation": "2_y_-30",
+        "pairwise_ordering_correct": 23,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.8214285714285714,
+        "pairwise_gap_mae_kcal_mol": 0.051335691692024996
+      },
+      {
+        "complex_idx": 10,
+        "complex_code": "10",
+        "system_name": "10_MeNH2-MeNH2",
+        "centered_mae_kcal_mol": 0.07226159557144402,
+        "centered_rmse_kcal_mol": 0.09240448322458268,
+        "uncentered_mae_kcal_mol": 0.07500900927812443,
+        "uncentered_rmse_kcal_mol": 0.11250279167231703,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_y_+30"
+        ],
+        "pred_min_orientation": "1_y_+30",
+        "pairwise_ordering_correct": 27,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.9642857142857143,
+        "pairwise_gap_mae_kcal_mol": 0.11099057208005476
+      },
+      {
+        "complex_idx": 11,
+        "complex_code": "11",
+        "system_name": "11_MeNH2-Peptide",
+        "centered_mae_kcal_mol": 0.09027473248198029,
+        "centered_rmse_kcal_mol": 0.1222573384804407,
+        "uncentered_mae_kcal_mol": 0.13929696610884126,
+        "uncentered_rmse_kcal_mol": 0.15187620830451257,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_z_+30"
+        ],
+        "pred_min_orientation": "1_z_+30",
+        "pairwise_ordering_correct": 27,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.9642857142857143,
+        "pairwise_gap_mae_kcal_mol": 0.14123065624226544
+      },
+      {
+        "complex_idx": 12,
+        "complex_code": "12",
+        "system_name": "12_MeNH2-Water",
+        "centered_mae_kcal_mol": 0.06273884830935772,
+        "centered_rmse_kcal_mol": 0.08781659051883761,
+        "uncentered_mae_kcal_mol": 0.2723502521819833,
+        "uncentered_rmse_kcal_mol": 0.2861580217885619,
+        "min_orientation_hit": false,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_y_-30"
+        ],
+        "pred_min_orientation": "2_z_-30",
+        "pairwise_ordering_correct": 23,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.8214285714285714,
+        "pairwise_gap_mae_kcal_mol": 0.1074575706033417
+      },
+      {
+        "complex_idx": 13,
+        "complex_code": "13",
+        "system_name": "13_Peptide-MeOH",
+        "centered_mae_kcal_mol": 0.06828405619861544,
+        "centered_rmse_kcal_mol": 0.07768619992700782,
+        "uncentered_mae_kcal_mol": 0.10207970791573884,
+        "uncentered_rmse_kcal_mol": 0.11519437822302263,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_-30"
+        ],
+        "pred_min_orientation": "2_z_-30",
+        "pairwise_ordering_correct": 24,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.8571428571428571,
+        "pairwise_gap_mae_kcal_mol": 0.09682119639271579
+      },
+      {
+        "complex_idx": 14,
+        "complex_code": "14",
+        "system_name": "14_Peptide-MeNH2",
+        "centered_mae_kcal_mol": 0.10092878655029225,
+        "centered_rmse_kcal_mol": 0.13777293745622693,
+        "uncentered_mae_kcal_mol": 0.0976601883495013,
+        "uncentered_rmse_kcal_mol": 0.1404551321694403,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_y_-30"
+        ],
+        "pred_min_orientation": "1_y_-30",
+        "pairwise_ordering_correct": 27,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.9642857142857143,
+        "pairwise_gap_mae_kcal_mol": 0.1665145015288883
+      },
+      {
+        "complex_idx": 15,
+        "complex_code": "15",
+        "system_name": "15_Peptide-Peptide",
+        "centered_mae_kcal_mol": 0.08887867857382492,
+        "centered_rmse_kcal_mol": 0.11743948597100984,
+        "uncentered_mae_kcal_mol": 0.11655369795772508,
+        "uncentered_rmse_kcal_mol": 0.12982934821038014,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_-30"
+        ],
+        "pred_min_orientation": "2_z_-30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.9285714285714286,
+        "pairwise_gap_mae_kcal_mol": 0.13972817515004188
+      },
+      {
+        "complex_idx": 16,
+        "complex_code": "16",
+        "system_name": "16_Peptide-Water",
+        "centered_mae_kcal_mol": 0.04113983470670873,
+        "centered_rmse_kcal_mol": 0.046996942748566604,
+        "uncentered_mae_kcal_mol": 0.07807170301467287,
+        "uncentered_rmse_kcal_mol": 0.09112575617970656,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_+30"
+        ],
+        "pred_min_orientation": "2_z_+30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.9285714285714286,
+        "pairwise_gap_mae_kcal_mol": 0.06021310189935847
+      },
+      {
+        "complex_idx": 17,
+        "complex_code": "17",
+        "system_name": "17_Uracil-Uracil_BP",
+        "centered_mae_kcal_mol": 0.23764492947375282,
+        "centered_rmse_kcal_mol": 0.29450192731942626,
+        "uncentered_mae_kcal_mol": 0.7713164326497626,
+        "uncentered_rmse_kcal_mol": 0.8256272915004763,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": false,
+        "ref_min_orientations": [
+          "1_y_-30",
+          "1_y_+30"
+        ],
+        "pred_min_orientation": "1_y_-30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 26,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.3502885804858911
+      },
+      {
+        "complex_idx": 18,
+        "complex_code": "18",
+        "system_name": "18_Water-Pyridine",
+        "centered_mae_kcal_mol": 0.0620229623074392,
+        "centered_rmse_kcal_mol": 0.06740595875302897,
+        "uncentered_mae_kcal_mol": 0.06532022957044259,
+        "uncentered_rmse_kcal_mol": 0.07215873658356117,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_y_+30"
+        ],
+        "pred_min_orientation": "2_y_+30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 26,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.08344209044628077
+      },
+      {
+        "complex_idx": 19,
+        "complex_code": "19",
+        "system_name": "19_MeOH-Pyridine",
+        "centered_mae_kcal_mol": 0.06493585933773316,
+        "centered_rmse_kcal_mol": 0.09125499753733307,
+        "uncentered_mae_kcal_mol": 0.07609442260095278,
+        "uncentered_rmse_kcal_mol": 0.09461295052892008,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_+30"
+        ],
+        "pred_min_orientation": "2_z_+30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 0.9629629629629629,
+        "pairwise_gap_mae_kcal_mol": 0.11078999301726888
+      },
+      {
+        "complex_idx": 20,
+        "complex_code": "20",
+        "system_name": "20_AcOH-AcOH",
+        "centered_mae_kcal_mol": 0.18261874758551822,
+        "centered_rmse_kcal_mol": 0.20995384626908287,
+        "uncentered_mae_kcal_mol": 0.23436484620335574,
+        "uncentered_rmse_kcal_mol": 0.25679650118218167,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": false,
+        "ref_min_orientations": [
+          "1_y_-30",
+          "1_y_+30"
+        ],
+        "pred_min_orientation": "1_y_-30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 26,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.2583723104988987
+      },
+      {
+        "complex_idx": 21,
+        "complex_code": "21",
+        "system_name": "21_AcNH2-AcNH2",
+        "centered_mae_kcal_mol": 0.06196606807964633,
+        "centered_rmse_kcal_mol": 0.07385529467713864,
+        "uncentered_mae_kcal_mol": 0.3286450739379001,
+        "uncentered_rmse_kcal_mol": 0.3368414896883916,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_y_+30"
+        ],
+        "pred_min_orientation": "1_y_+30",
+        "pairwise_ordering_correct": 28,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.08321311862571346
+      },
+      {
+        "complex_idx": 22,
+        "complex_code": "22",
+        "system_name": "22_AcOH-Uracil",
+        "centered_mae_kcal_mol": 0.16984472979407417,
+        "centered_rmse_kcal_mol": 0.19018034787822127,
+        "uncentered_mae_kcal_mol": 0.3810448877210175,
+        "uncentered_rmse_kcal_mol": 0.42586825565825415,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": false,
+        "ref_min_orientations": [
+          "2_y_-30",
+          "2_y_+30"
+        ],
+        "pred_min_orientation": "2_y_-30",
+        "pairwise_ordering_correct": 27,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.23190070932547416
+      },
+      {
+        "complex_idx": 23,
+        "complex_code": "23",
+        "system_name": "23_AcNH2-Uracil",
+        "centered_mae_kcal_mol": 0.15050725107591423,
+        "centered_rmse_kcal_mol": 0.18273725843171246,
+        "uncentered_mae_kcal_mol": 0.8079979580797978,
+        "uncentered_rmse_kcal_mol": 0.8284042526932495,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_y_-30"
+        ],
+        "pred_min_orientation": "1_y_-30",
+        "pairwise_ordering_correct": 27,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.9642857142857143,
+        "pairwise_gap_mae_kcal_mol": 0.21857069861961057
+      },
+      {
+        "complex_idx": 24,
+        "complex_code": "24",
+        "system_name": "24_Benzene-Benzene_pi-pi",
+        "centered_mae_kcal_mol": 0.07168823539483521,
+        "centered_rmse_kcal_mol": 0.08603043109119071,
+        "uncentered_mae_kcal_mol": 0.07066785074717824,
+        "uncentered_rmse_kcal_mol": 0.09258184483285403,
+        "min_orientation_hit": false,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_z_-30"
+        ],
+        "pred_min_orientation": "2_z_-30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 0.9629629629629629,
+        "pairwise_gap_mae_kcal_mol": 0.10691792471899166
+      },
+      {
+        "complex_idx": 25,
+        "complex_code": "25",
+        "system_name": "25_Pyridine-Pyridine_pi-pi",
+        "centered_mae_kcal_mol": 0.10830245222606705,
+        "centered_rmse_kcal_mol": 0.13809657882647644,
+        "uncentered_mae_kcal_mol": 0.12329671301517753,
+        "uncentered_rmse_kcal_mol": 0.14459754057809937,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_z_+30"
+        ],
+        "pred_min_orientation": "1_z_+30",
+        "pairwise_ordering_correct": 23,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 0.8518518518518519,
+        "pairwise_gap_mae_kcal_mol": 0.16006002710480688
+      },
+      {
+        "complex_idx": 26,
+        "complex_code": "26",
+        "system_name": "26_Uracil-Uracil_pi-pi",
+        "centered_mae_kcal_mol": 0.3911946836023372,
+        "centered_rmse_kcal_mol": 0.4659664811518586,
+        "uncentered_mae_kcal_mol": 0.5671255107346578,
+        "uncentered_rmse_kcal_mol": 0.6507658717654393,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_y_-30"
+        ],
+        "pred_min_orientation": "1_y_-30",
+        "pairwise_ordering_correct": 27,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.9642857142857143,
+        "pairwise_gap_mae_kcal_mol": 0.598614916265637
+      },
+      {
+        "complex_idx": 27,
+        "complex_code": "27",
+        "system_name": "27_Benzene-Pyridine_pi-pi",
+        "centered_mae_kcal_mol": 0.08677115287353007,
+        "centered_rmse_kcal_mol": 0.10257479391774621,
+        "uncentered_mae_kcal_mol": 0.09246001923626343,
+        "uncentered_rmse_kcal_mol": 0.10506854693559216,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_+30"
+        ],
+        "pred_min_orientation": "2_z_+30",
+        "pairwise_ordering_correct": 25,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.8928571428571429,
+        "pairwise_gap_mae_kcal_mol": 0.12824450963511605
+      },
+      {
+        "complex_idx": 28,
+        "complex_code": "28",
+        "system_name": "28_Benzene-Uracil_pi-pi",
+        "centered_mae_kcal_mol": 0.19898105199520166,
+        "centered_rmse_kcal_mol": 0.2338416582988892,
+        "uncentered_mae_kcal_mol": 0.20494497466690775,
+        "uncentered_rmse_kcal_mol": 0.28085399869532324,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_+30"
+        ],
+        "pred_min_orientation": "2_z_+30",
+        "pairwise_ordering_correct": 28,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.28619552657779745
+      },
+      {
+        "complex_idx": 29,
+        "complex_code": "29",
+        "system_name": "29_Pyridine-Uracil_pi-pi",
+        "centered_mae_kcal_mol": 0.20730028884574436,
+        "centered_rmse_kcal_mol": 0.24502638105321048,
+        "uncentered_mae_kcal_mol": 0.362900393420719,
+        "uncentered_rmse_kcal_mol": 0.43787512256001226,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_z_+30"
+        ],
+        "pred_min_orientation": "1_z_+30",
+        "pairwise_ordering_correct": 25,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.8928571428571429,
+        "pairwise_gap_mae_kcal_mol": 0.3045688389844602
+      },
+      {
+        "complex_idx": 30,
+        "complex_code": "30",
+        "system_name": "30_Benzene-Ethene",
+        "centered_mae_kcal_mol": 0.06521676805829438,
+        "centered_rmse_kcal_mol": 0.0803240375701854,
+        "uncentered_mae_kcal_mol": 0.10811936422868476,
+        "uncentered_rmse_kcal_mol": 0.12679392249617116,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": false,
+        "ref_min_orientations": [
+          "2_y_-30",
+          "2_y_+30"
+        ],
+        "pred_min_orientation": "2_y_-30",
+        "pairwise_ordering_correct": 24,
+        "pairwise_ordering_total": 24,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.10107221741845676
+      },
+      {
+        "complex_idx": 31,
+        "complex_code": "31",
+        "system_name": "31_Uracil-Ethene",
+        "centered_mae_kcal_mol": 0.13550917373619847,
+        "centered_rmse_kcal_mol": 0.19665881892121467,
+        "uncentered_mae_kcal_mol": 0.21614453558708752,
+        "uncentered_rmse_kcal_mol": 0.27056463695030436,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_-30"
+        ],
+        "pred_min_orientation": "2_z_-30",
+        "pairwise_ordering_correct": 25,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.8928571428571429,
+        "pairwise_gap_mae_kcal_mol": 0.2280638873471467
+      },
+      {
+        "complex_idx": 32,
+        "complex_code": "32",
+        "system_name": "32_Uracil-Ethyne",
+        "centered_mae_kcal_mol": 0.1828730991354499,
+        "centered_rmse_kcal_mol": 0.20655318470133374,
+        "uncentered_mae_kcal_mol": 0.23247601104509996,
+        "uncentered_rmse_kcal_mol": 0.29390360973750795,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": false,
+        "ref_min_orientations": [
+          "2_y_-30",
+          "2_y_+30"
+        ],
+        "pred_min_orientation": "2_y_+30",
+        "pairwise_ordering_correct": 25,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 0.9259259259259259,
+        "pairwise_gap_mae_kcal_mol": 0.26584680571694713
+      },
+      {
+        "complex_idx": 33,
+        "complex_code": "33",
+        "system_name": "33_Pyridine-Ethene",
+        "centered_mae_kcal_mol": 0.08069332012294596,
+        "centered_rmse_kcal_mol": 0.08619199679608952,
+        "uncentered_mae_kcal_mol": 0.09055320693062759,
+        "uncentered_rmse_kcal_mol": 0.1097862706730483,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_-30"
+        ],
+        "pred_min_orientation": "2_z_-30",
+        "pairwise_ordering_correct": 24,
+        "pairwise_ordering_total": 26,
+        "pairwise_ordering_accuracy": 0.9230769230769231,
+        "pairwise_gap_mae_kcal_mol": 0.10943993386011971
+      },
+      {
+        "complex_idx": 34,
+        "complex_code": "34",
+        "system_name": "34_Pentane-Pentane",
+        "centered_mae_kcal_mol": 0.19536241587763195,
+        "centered_rmse_kcal_mol": 0.21618941229462188,
+        "uncentered_mae_kcal_mol": 0.19536241587763195,
+        "uncentered_rmse_kcal_mol": 0.219160793932355,
+        "min_orientation_hit": false,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_z_-30"
+        ],
+        "pred_min_orientation": "2_z_+30",
+        "pairwise_ordering_correct": 23,
+        "pairwise_ordering_total": 26,
+        "pairwise_ordering_accuracy": 0.8846153846153846,
+        "pairwise_gap_mae_kcal_mol": 0.2644059497579985
+      },
+      {
+        "complex_idx": 35,
+        "complex_code": "35",
+        "system_name": "35_Neopentane-Pentane",
+        "centered_mae_kcal_mol": 0.09632503923992496,
+        "centered_rmse_kcal_mol": 0.11363131132628654,
+        "uncentered_mae_kcal_mol": 0.1431331858460259,
+        "uncentered_rmse_kcal_mol": 0.16241144973334845,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_+30"
+        ],
+        "pred_min_orientation": "2_z_+30",
+        "pairwise_ordering_correct": 22,
+        "pairwise_ordering_total": 25,
+        "pairwise_ordering_accuracy": 0.88,
+        "pairwise_gap_mae_kcal_mol": 0.14245398878626123
+      },
+      {
+        "complex_idx": 36,
+        "complex_code": "36",
+        "system_name": "36_Neopentane-Neopentane",
+        "centered_mae_kcal_mol": 0.05624777412331905,
+        "centered_rmse_kcal_mol": 0.06606201797960724,
+        "uncentered_mae_kcal_mol": 0.10175709917308329,
+        "uncentered_rmse_kcal_mol": 0.1124659276646858,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_z_+30"
+        ],
+        "pred_min_orientation": "1_z_+30",
+        "pairwise_ordering_correct": 24,
+        "pairwise_ordering_total": 24,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.07427553721841197
+      },
+      {
+        "complex_idx": 37,
+        "complex_code": "37",
+        "system_name": "37_Cyclopentane-Neopentane",
+        "centered_mae_kcal_mol": 0.06420574670296661,
+        "centered_rmse_kcal_mol": 0.07127639617088778,
+        "uncentered_mae_kcal_mol": 0.08668613885228224,
+        "uncentered_rmse_kcal_mol": 0.10217937969504558,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_y_+30"
+        ],
+        "pred_min_orientation": "1_y_+30",
+        "pairwise_ordering_correct": 27,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.9642857142857143,
+        "pairwise_gap_mae_kcal_mol": 0.09165264091068938
+      },
+      {
+        "complex_idx": 38,
+        "complex_code": "38",
+        "system_name": "38_Cyclopentane-Cyclopentane",
+        "centered_mae_kcal_mol": 0.04316382516140074,
+        "centered_rmse_kcal_mol": 0.05268372061624747,
+        "uncentered_mae_kcal_mol": 0.07187014056599186,
+        "uncentered_rmse_kcal_mol": 0.0860354279313717,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_-30"
+        ],
+        "pred_min_orientation": "2_z_-30",
+        "pairwise_ordering_correct": 25,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 0.9259259259259259,
+        "pairwise_gap_mae_kcal_mol": 0.0660479369344698
+      },
+      {
+        "complex_idx": 39,
+        "complex_code": "39",
+        "system_name": "39_Benzene-Cyclopentane",
+        "centered_mae_kcal_mol": 0.056884014043658226,
+        "centered_rmse_kcal_mol": 0.06594349862822407,
+        "uncentered_mae_kcal_mol": 0.058779768652992004,
+        "uncentered_rmse_kcal_mol": 0.06702816560924603,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_y_-30"
+        ],
+        "pred_min_orientation": "1_y_-30",
+        "pairwise_ordering_correct": 27,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.9642857142857143,
+        "pairwise_gap_mae_kcal_mol": 0.08564410304803018
+      },
+      {
+        "complex_idx": 40,
+        "complex_code": "40",
+        "system_name": "40_Benzene-Neopentane",
+        "centered_mae_kcal_mol": 0.06413001920406997,
+        "centered_rmse_kcal_mol": 0.08388108545162955,
+        "uncentered_mae_kcal_mol": 0.07389710431410906,
+        "uncentered_rmse_kcal_mol": 0.08612560770601602,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": false,
+        "ref_min_orientations": [
+          "2_y_-30",
+          "2_y_+30"
+        ],
+        "pred_min_orientation": "2_y_-30",
+        "pairwise_ordering_correct": 24,
+        "pairwise_ordering_total": 26,
+        "pairwise_ordering_accuracy": 0.9230769230769231,
+        "pairwise_gap_mae_kcal_mol": 0.09521472740109116
+      },
+      {
+        "complex_idx": 41,
+        "complex_code": "41",
+        "system_name": "41_Uracil-Pentane",
+        "centered_mae_kcal_mol": 0.15800978852636,
+        "centered_rmse_kcal_mol": 0.2119866235149968,
+        "uncentered_mae_kcal_mol": 0.22123865830947947,
+        "uncentered_rmse_kcal_mol": 0.25229357469345076,
+        "min_orientation_hit": false,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_y_+30"
+        ],
+        "pred_min_orientation": "1_y_-30",
+        "pairwise_ordering_correct": 19,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.6785714285714286,
+        "pairwise_gap_mae_kcal_mol": 0.2610255340674663
+      },
+      {
+        "complex_idx": 42,
+        "complex_code": "42",
+        "system_name": "42_Uracil-Cyclopentane",
+        "centered_mae_kcal_mol": 0.17707412479965856,
+        "centered_rmse_kcal_mol": 0.21729563222363085,
+        "uncentered_mae_kcal_mol": 0.29690744724278473,
+        "uncentered_rmse_kcal_mol": 0.36180788669617153,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_z_+30"
+        ],
+        "pred_min_orientation": "1_z_+30",
+        "pairwise_ordering_correct": 24,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.8571428571428571,
+        "pairwise_gap_mae_kcal_mol": 0.2803978330067932
+      },
+      {
+        "complex_idx": 43,
+        "complex_code": "43",
+        "system_name": "43_Uracil-Neopentane",
+        "centered_mae_kcal_mol": 0.1292828044797675,
+        "centered_rmse_kcal_mol": 0.1505811874541725,
+        "uncentered_mae_kcal_mol": 0.15100126818803186,
+        "uncentered_rmse_kcal_mol": 0.17989439869479215,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_z_+30"
+        ],
+        "pred_min_orientation": "1_z_+30",
+        "pairwise_ordering_correct": 25,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 0.9259259259259259,
+        "pairwise_gap_mae_kcal_mol": 0.19369489934142647
+      },
+      {
+        "complex_idx": 44,
+        "complex_code": "44",
+        "system_name": "44_Ethene-Pentane",
+        "centered_mae_kcal_mol": 0.08035500506090315,
+        "centered_rmse_kcal_mol": 0.11950779602882482,
+        "uncentered_mae_kcal_mol": 0.0964147670045224,
+        "uncentered_rmse_kcal_mol": 0.13708299491808082,
+        "min_orientation_hit": false,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_y_+30"
+        ],
+        "pred_min_orientation": "1_y_-30",
+        "pairwise_ordering_correct": 25,
+        "pairwise_ordering_total": 26,
+        "pairwise_ordering_accuracy": 0.9615384615384616,
+        "pairwise_gap_mae_kcal_mol": 0.1375734619414717
+      },
+      {
+        "complex_idx": 45,
+        "complex_code": "45",
+        "system_name": "45_Ethyne-Pentane",
+        "centered_mae_kcal_mol": 0.0948830423542188,
+        "centered_rmse_kcal_mol": 0.11115667461279642,
+        "uncentered_mae_kcal_mol": 0.09647956380965395,
+        "uncentered_rmse_kcal_mol": 0.1344273296662252,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": false,
+        "ref_min_orientations": [
+          "1_y_-30",
+          "1_y_+30"
+        ],
+        "pred_min_orientation": "1_y_+30",
+        "pairwise_ordering_correct": 25,
+        "pairwise_ordering_total": 25,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.13839426951912182
+      },
+      {
+        "complex_idx": 46,
+        "complex_code": "46",
+        "system_name": "46_Peptide-Pentane",
+        "centered_mae_kcal_mol": 0.09975147540199572,
+        "centered_rmse_kcal_mol": 0.13678019863425936,
+        "uncentered_mae_kcal_mol": 0.20303498284433033,
+        "uncentered_rmse_kcal_mol": 0.21793459272915247,
+        "min_orientation_hit": false,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_z_+30"
+        ],
+        "pred_min_orientation": "1_z_-30",
+        "pairwise_ordering_correct": 27,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.9642857142857143,
+        "pairwise_gap_mae_kcal_mol": 0.1642681288912098
+      },
+      {
+        "complex_idx": 47,
+        "complex_code": "47",
+        "system_name": "47_Benzene-Benzene_TS",
+        "centered_mae_kcal_mol": 0.05180102330448011,
+        "centered_rmse_kcal_mol": 0.061448831687655345,
+        "uncentered_mae_kcal_mol": 0.07202141871581152,
+        "uncentered_rmse_kcal_mol": 0.09256159272975824,
+        "min_orientation_hit": false,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_y_-30"
+        ],
+        "pred_min_orientation": "2_y_+30",
+        "pairwise_ordering_correct": 25,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.8928571428571429,
+        "pairwise_gap_mae_kcal_mol": 0.07949028983922195
+      },
+      {
+        "complex_idx": 48,
+        "complex_code": "48",
+        "system_name": "48_Pyridine-Pyridine_TS",
+        "centered_mae_kcal_mol": 0.12154709734989791,
+        "centered_rmse_kcal_mol": 0.14034778507378207,
+        "uncentered_mae_kcal_mol": 0.153514341172497,
+        "uncentered_rmse_kcal_mol": 0.1898630443686512,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_y_-30"
+        ],
+        "pred_min_orientation": "2_y_-30",
+        "pairwise_ordering_correct": 28,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.17932988543816636
+      },
+      {
+        "complex_idx": 49,
+        "complex_code": "49",
+        "system_name": "49_Benzene-Pyridine_TS",
+        "centered_mae_kcal_mol": 0.05665641003254873,
+        "centered_rmse_kcal_mol": 0.06759915732775935,
+        "uncentered_mae_kcal_mol": 0.08442022868726684,
+        "uncentered_rmse_kcal_mol": 0.10814999344906866,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": false,
+        "ref_min_orientations": [
+          "2_y_-30",
+          "2_y_+30"
+        ],
+        "pred_min_orientation": "2_y_+30",
+        "pairwise_ordering_correct": 27,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.0788531720481108
+      },
+      {
+        "complex_idx": 50,
+        "complex_code": "50",
+        "system_name": "50_Benzene-Ethyne_CH-pi",
+        "centered_mae_kcal_mol": 0.02730853681385076,
+        "centered_rmse_kcal_mol": 0.02759902442897777,
+        "uncentered_mae_kcal_mol": 0.35342014656407467,
+        "uncentered_rmse_kcal_mol": 0.354496129946158,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": false,
+        "ref_min_orientations": [
+          "2_y_+30",
+          "2_z_-30",
+          "2_z_+30"
+        ],
+        "pred_min_orientation": "2_y_+30",
+        "pairwise_ordering_correct": 22,
+        "pairwise_ordering_total": 22,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.033521265848853586
+      },
+      {
+        "complex_idx": 51,
+        "complex_code": "51",
+        "system_name": "51_Ethyne-Ethyne_TS",
+        "centered_mae_kcal_mol": 0.016012563177766115,
+        "centered_rmse_kcal_mol": 0.019789501641400784,
+        "uncentered_mae_kcal_mol": 0.0658630065130612,
+        "uncentered_rmse_kcal_mol": 0.06877179656046908,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": false,
+        "ref_min_orientations": [
+          "1_y_-30",
+          "1_y_+30"
+        ],
+        "pred_min_orientation": "1_y_-30",
+        "pairwise_ordering_correct": 24,
+        "pairwise_ordering_total": 24,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.02408454328730761
+      },
+      {
+        "complex_idx": 52,
+        "complex_code": "52",
+        "system_name": "52_Benzene-AcOH_OH-pi",
+        "centered_mae_kcal_mol": 0.13829789393747943,
+        "centered_rmse_kcal_mol": 0.17472329392487634,
+        "uncentered_mae_kcal_mol": 0.16476748520775913,
+        "uncentered_rmse_kcal_mol": 0.19443929355432166,
+        "min_orientation_hit": false,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_y_+30"
+        ],
+        "pred_min_orientation": "1_z_+30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.9285714285714286,
+        "pairwise_gap_mae_kcal_mol": 0.21501717762004327
+      },
+      {
+        "complex_idx": 53,
+        "complex_code": "53",
+        "system_name": "53_Benzene-AcNH2_NH-pi",
+        "centered_mae_kcal_mol": 0.1493688322195039,
+        "centered_rmse_kcal_mol": 0.17375122721413871,
+        "uncentered_mae_kcal_mol": 0.15086574277274686,
+        "uncentered_rmse_kcal_mol": 0.21020911006187162,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_z_-30"
+        ],
+        "pred_min_orientation": "1_z_-30",
+        "pairwise_ordering_correct": 27,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.21368612367099862
+      },
+      {
+        "complex_idx": 54,
+        "complex_code": "54",
+        "system_name": "54_Benzene-Water_OH-pi",
+        "centered_mae_kcal_mol": 0.04179922283532411,
+        "centered_rmse_kcal_mol": 0.05808509922215125,
+        "uncentered_mae_kcal_mol": 0.43040880770199474,
+        "uncentered_rmse_kcal_mol": 0.4343105116147891,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_+30"
+        ],
+        "pred_min_orientation": "2_z_+30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 26,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.06711192520296734
+      },
+      {
+        "complex_idx": 55,
+        "complex_code": "55",
+        "system_name": "55_Benzene-MeOH_OH-pi",
+        "centered_mae_kcal_mol": 0.07899561258275933,
+        "centered_rmse_kcal_mol": 0.09386436896555451,
+        "uncentered_mae_kcal_mol": 0.35107725160411474,
+        "uncentered_rmse_kcal_mol": 0.3634085254299913,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_y_+30"
+        ],
+        "pred_min_orientation": "2_y_+30",
+        "pairwise_ordering_correct": 27,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.11376657916319337
+      },
+      {
+        "complex_idx": 56,
+        "complex_code": "56",
+        "system_name": "56_Benzene-MeNH2_NH-pi",
+        "centered_mae_kcal_mol": 0.0743180940529081,
+        "centered_rmse_kcal_mol": 0.09404018176191209,
+        "uncentered_mae_kcal_mol": 0.3073335744493697,
+        "uncentered_rmse_kcal_mol": 0.3213992560191136,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_y_+30"
+        ],
+        "pred_min_orientation": "2_y_+30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.9285714285714286,
+        "pairwise_gap_mae_kcal_mol": 0.11603769789122333
+      },
+      {
+        "complex_idx": 57,
+        "complex_code": "57",
+        "system_name": "57_Benzene-Peptide_NH-pi",
+        "centered_mae_kcal_mol": 0.11545453696677249,
+        "centered_rmse_kcal_mol": 0.13130468873801213,
+        "uncentered_mae_kcal_mol": 0.24400358166126274,
+        "uncentered_rmse_kcal_mol": 0.2770896409974771,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_y_-30"
+        ],
+        "pred_min_orientation": "2_y_-30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 0.9629629629629629,
+        "pairwise_gap_mae_kcal_mol": 0.16329919007519036
+      },
+      {
+        "complex_idx": 58,
+        "complex_code": "58",
+        "system_name": "58_Pyridine-Pyridine_CH-N",
+        "centered_mae_kcal_mol": 0.05310259455860006,
+        "centered_rmse_kcal_mol": 0.06238015611445346,
+        "uncentered_mae_kcal_mol": 0.5798892434011307,
+        "uncentered_rmse_kcal_mol": 0.5832347884764757,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_y_-30"
+        ],
+        "pred_min_orientation": "1_y_-30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 27,
+        "pairwise_ordering_accuracy": 0.9629629629629629,
+        "pairwise_gap_mae_kcal_mol": 0.06857715177794095
+      },
+      {
+        "complex_idx": 59,
+        "complex_code": "59",
+        "system_name": "59_Ethyne-Water_CH-O",
+        "centered_mae_kcal_mol": 0.03910610118986385,
+        "centered_rmse_kcal_mol": 0.04865136579611391,
+        "uncentered_mae_kcal_mol": 0.04484643360451296,
+        "uncentered_rmse_kcal_mol": 0.06616765071295241,
+        "min_orientation_hit": false,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_y_+30"
+        ],
+        "pred_min_orientation": "2_y_-30",
+        "pairwise_ordering_correct": 23,
+        "pairwise_ordering_total": 26,
+        "pairwise_ordering_accuracy": 0.8846153846153846,
+        "pairwise_gap_mae_kcal_mol": 0.054110985580210894
+      },
+      {
+        "complex_idx": 60,
+        "complex_code": "60",
+        "system_name": "60_Ethyne-AcOH_OH-pi",
+        "centered_mae_kcal_mol": 0.20603799522687183,
+        "centered_rmse_kcal_mol": 0.21365073511747337,
+        "uncentered_mae_kcal_mol": 0.5501365444929204,
+        "uncentered_rmse_kcal_mol": 0.590166802016894,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": false,
+        "ref_min_orientations": [
+          "1_y_-30",
+          "1_y_+30"
+        ],
+        "pred_min_orientation": "1_y_-30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 26,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.24705997168333743
+      },
+      {
+        "complex_idx": 61,
+        "complex_code": "61",
+        "system_name": "61_Pentane-AcOH",
+        "centered_mae_kcal_mol": 0.050100663430219045,
+        "centered_rmse_kcal_mol": 0.05937606892723636,
+        "uncentered_mae_kcal_mol": 0.053340860615412794,
+        "uncentered_rmse_kcal_mol": 0.060774168904518366,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_y_+30"
+        ],
+        "pred_min_orientation": "2_y_+30",
+        "pairwise_ordering_correct": 27,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.9642857142857143,
+        "pairwise_gap_mae_kcal_mol": 0.07526607470859596
+      },
+      {
+        "complex_idx": 62,
+        "complex_code": "62",
+        "system_name": "62_Pentane-AcNH2",
+        "centered_mae_kcal_mol": 0.07140178831681554,
+        "centered_rmse_kcal_mol": 0.08869601438773893,
+        "uncentered_mae_kcal_mol": 0.1461516161348465,
+        "uncentered_rmse_kcal_mol": 0.1606626228787087,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_+30"
+        ],
+        "pred_min_orientation": "2_z_+30",
+        "pairwise_ordering_correct": 28,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.11148994156814666
+      },
+      {
+        "complex_idx": 63,
+        "complex_code": "63",
+        "system_name": "63_Benzene-AcOH",
+        "centered_mae_kcal_mol": 0.07400477438620964,
+        "centered_rmse_kcal_mol": 0.09352452853333564,
+        "uncentered_mae_kcal_mol": 0.1489359515533378,
+        "uncentered_rmse_kcal_mol": 0.1594156610537397,
+        "min_orientation_hit": false,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_y_+30"
+        ],
+        "pred_min_orientation": "1_y_-30",
+        "pairwise_ordering_correct": 27,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.9642857142857143,
+        "pairwise_gap_mae_kcal_mol": 0.107502386762929
+      },
+      {
+        "complex_idx": 64,
+        "complex_code": "64",
+        "system_name": "64_Peptide-Ethene",
+        "centered_mae_kcal_mol": 0.10845962222718797,
+        "centered_rmse_kcal_mol": 0.11264459240192445,
+        "uncentered_mae_kcal_mol": 0.10845962222718797,
+        "uncentered_rmse_kcal_mol": 0.11743008692384022,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_z_-30"
+        ],
+        "pred_min_orientation": "2_z_-30",
+        "pairwise_ordering_correct": 26,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.9285714285714286,
+        "pairwise_gap_mae_kcal_mol": 0.14033665526503825
+      },
+      {
+        "complex_idx": 65,
+        "complex_code": "65",
+        "system_name": "65_Pyridine-Ethyne",
+        "centered_mae_kcal_mol": 0.038429611360967286,
+        "centered_rmse_kcal_mol": 0.04148366969122221,
+        "uncentered_mae_kcal_mol": 0.10127834437694155,
+        "uncentered_rmse_kcal_mol": 0.10944495370178013,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "1_y_-30"
+        ],
+        "pred_min_orientation": "1_y_-30",
+        "pairwise_ordering_correct": 28,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 1.0,
+        "pairwise_gap_mae_kcal_mol": 0.05145283102823068
+      },
+      {
+        "complex_idx": 66,
+        "complex_code": "66",
+        "system_name": "66_MeNH2-Pyridine",
+        "centered_mae_kcal_mol": 0.10919712718488883,
+        "centered_rmse_kcal_mol": 0.12007130953595613,
+        "uncentered_mae_kcal_mol": 0.16607278286673144,
+        "uncentered_rmse_kcal_mol": 0.20441278109318795,
+        "min_orientation_hit": true,
+        "has_unique_ref_min": true,
+        "ref_min_orientations": [
+          "2_y_-30"
+        ],
+        "pred_min_orientation": "2_y_-30",
+        "pairwise_ordering_correct": 25,
+        "pairwise_ordering_total": 28,
+        "pairwise_ordering_accuracy": 0.8928571428571429,
+        "pairwise_gap_mae_kcal_mol": 0.15303020858213537
+      }
+    ]
+  },
+  "three_body_3b69": {
+    "n_trimers": 69,
+    "n_crystals": 23,
+    "n_failed": 0,
+    "n_nonfinite": 0,
+    "failed_indices": [],
+    "zero_pairwise_baseline": {
+      "mae": 0.45997101449275374,
+      "mae_se": 0.08116815476320773,
+      "mae_ci95": [
+        0.317965579710145,
+        0.6315478260869567
+      ],
+      "rmse": 0.686841373581825,
+      "rmse_se": 0.1053098820854605,
+      "rmse_ci95": [
+        0.48019785830903594,
+        0.8843267002412623
+      ]
+    },
+    "three_body_kcal_mol": {
+      "mae": 0.22764777772841183,
+      "mae_se": 0.028100522555034597,
+      "mae_ci95": [
+        0.17878892782284217,
+        0.28751817983578104
+      ],
+      "rmse": 0.3141228384489746,
+      "rmse_se": 0.041247358591111116,
+      "rmse_ci95": [
+        0.23516716622298403,
+        0.39484756934027726
+      ],
+      "signed_mean_error": -0.08998802595809215
+    },
+    "non_water_66_trimers_kcal_mol": {
+      "n_trimers": 66,
+      "n_crystals": 22,
+      "zero_pairwise_mae": 0.4068484848484849,
+      "zero_pairwise_rmse": 0.5982007872095972,
+      "three_body": {
+        "mae": 0.23305026164696444,
+        "mae_se": 0.028514722814047943,
+        "mae_ci95": [
+          0.1803255679943708,
+          0.2909892168476125
+        ],
+        "rmse": 0.31984234961815683,
+        "rmse_se": 0.04214889329357038,
+        "rmse_ci95": [
+          0.235220439647858,
+          0.39791474213210365
+        ]
+      },
+      "pearson_r": 0.861645788164349
+    },
+    "three_body_mev": {
+      "mae_mev": 9.87174196382918,
+      "rmse_mev": 13.62165551123173
+    },
+    "error_reduction_vs_pairwise_zero_pct": {
+      "mae_reduction_pct": 50.50823409395547,
+      "rmse_reduction_pct": 54.26559165898115
+    },
+    "pearson_r": 0.8972443721694902,
+    "sign_accuracy_all_69": 0.7536231884057971,
+    "sign_accuracy_abs_ref_ge_0p05": {
+      "n": 60,
+      "accuracy": 0.7833333333333333
+    },
+    "asymptotic_100A_separation_check_kcal_mol": {
+      "mean_abs": 1.042593043865466e-10,
+      "max_abs": 5.872564900140176e-10
+    },
+    "batched_vs_single_check": {
+      "checked_indices": [
+        0,
+        3,
+        20,
+        40,
+        60,
+        68
+      ],
+      "n_checked": 6,
+      "max_abs_diff_E_ABC_kcal_mol": 8.38937842877168e-11,
+      "max_abs_diff_3body_kcal_mol": 1.6778757550017787e-10,
+      "tolerance_kcal_mol": 0.0001
+    },
+    "by_dispersion_group": {
+      "L": {
+        "n_trimers": 27,
+        "zero_mae_kcal_mol": 0.846851851851852,
+        "zero_rmse_kcal_mol": 1.0202847278705713,
+        "pred_mae_kcal_mol": 0.24143308717507336,
+        "pred_rmse_kcal_mol": 0.36040333294155724,
+        "signed_mean_error_kcal_mol": 0.023103139008979,
+        "sign_accuracy": 0.9259259259259259
+      },
+      "M": {
+        "n_trimers": 21,
+        "zero_mae_kcal_mol": 0.2883809523809524,
+        "zero_rmse_kcal_mol": 0.4180467050690002,
+        "pred_mae_kcal_mol": 0.20081420611716644,
+        "pred_rmse_kcal_mol": 0.25095905533551327,
+        "signed_mean_error_kcal_mol": -0.1388536672548498,
+        "sign_accuracy": 0.7619047619047619
+      },
+      "H": {
+        "n_trimers": 21,
+        "zero_mae_kcal_mol": 0.13414285714285712,
+        "zero_rmse_kcal_mol": 0.1920212041862639,
+        "pred_mae_kcal_mol": 0.2367573800510924,
+        "pred_rmse_kcal_mol": 0.30696775816451427,
+        "signed_mean_error_kcal_mol": -0.1865253110475688,
+        "sign_accuracy": 0.5238095238095238
+      }
+    },
+    "per_crystal": [
+      {
+        "crystal_id": 1,
+        "crystal_name": "water",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.10879313152025512,
+        "rmse_kcal_mol": 0.13748380343422714,
+        "signed_mean_error_kcal_mol": 0.03507810064594774
+      },
+      {
+        "crystal_id": 2,
+        "crystal_name": "formaldehyde",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.07058365788301917,
+        "rmse_kcal_mol": 0.08658585202331848,
+        "signed_mean_error_kcal_mol": -0.07058365788301917
+      },
+      {
+        "crystal_id": 3,
+        "crystal_name": "methanol-ethyne",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.08153127630943637,
+        "rmse_kcal_mol": 0.11947751842237969,
+        "signed_mean_error_kcal_mol": -0.08132344155865244
+      },
+      {
+        "crystal_id": 4,
+        "crystal_name": "acetonitrile",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.2501349496865285,
+        "rmse_kcal_mol": 0.28290366132622313,
+        "signed_mean_error_kcal_mol": -0.2501349496865285
+      },
+      {
+        "crystal_id": 5,
+        "crystal_name": "nitromethane",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.3396816229306041,
+        "rmse_kcal_mol": 0.503625923054866,
+        "signed_mean_error_kcal_mol": 0.232139648731972
+      },
+      {
+        "crystal_id": 6,
+        "crystal_name": "acetic_acid",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.10620112187192687,
+        "rmse_kcal_mol": 0.1300124530923675,
+        "signed_mean_error_kcal_mol": -0.08388219681962346
+      },
+      {
+        "crystal_id": 7,
+        "crystal_name": "oxalic_acid",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.12899941000135226,
+        "rmse_kcal_mol": 0.13759678866884206,
+        "signed_mean_error_kcal_mol": -0.12899941000135226
+      },
+      {
+        "crystal_id": 8,
+        "crystal_name": "vinylene_carbonate",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.22689681398785919,
+        "rmse_kcal_mol": 0.3060537270771734,
+        "signed_mean_error_kcal_mol": 0.19401903027723813
+      },
+      {
+        "crystal_id": 9,
+        "crystal_name": "acetamide",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.3424393695733525,
+        "rmse_kcal_mol": 0.4180236574249358,
+        "signed_mean_error_kcal_mol": -0.3265040321015751
+      },
+      {
+        "crystal_id": 10,
+        "crystal_name": "imidazole",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.19297245893239393,
+        "rmse_kcal_mol": 0.20359189244950288,
+        "signed_mean_error_kcal_mol": 0.013869973359000124
+      },
+      {
+        "crystal_id": 11,
+        "crystal_name": "isoxazole",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.22814859916460792,
+        "rmse_kcal_mol": 0.2713942600532722,
+        "signed_mean_error_kcal_mol": -0.21327907693478865
+      },
+      {
+        "crystal_id": 12,
+        "crystal_name": "pyrazole",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.22236278213319002,
+        "rmse_kcal_mol": 0.2312630442455447,
+        "signed_mean_error_kcal_mol": 0.10659909238424271
+      },
+      {
+        "crystal_id": 13,
+        "crystal_name": "triazine",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.14376647603515616,
+        "rmse_kcal_mol": 0.17754429250541826,
+        "signed_mean_error_kcal_mol": -0.14376647603515616
+      },
+      {
+        "crystal_id": 14,
+        "crystal_name": "cyanoacetamide",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.583276679443331,
+        "rmse_kcal_mol": 0.6050931307881272,
+        "signed_mean_error_kcal_mol": -0.583276679443331
+      },
+      {
+        "crystal_id": 15,
+        "crystal_name": "cyanoguanidine",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.28480999281643765,
+        "rmse_kcal_mol": 0.35087363399241883,
+        "signed_mean_error_kcal_mol": -0.28480999281643765
+      },
+      {
+        "crystal_id": 16,
+        "crystal_name": "triazolidinedione",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.2495678726099392,
+        "rmse_kcal_mol": 0.2601539999721582,
+        "signed_mean_error_kcal_mol": -0.2495678726099392
+      },
+      {
+        "crystal_id": 17,
+        "crystal_name": "oxazolidinone",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.17467669681502962,
+        "rmse_kcal_mol": 0.21516173759757165,
+        "signed_mean_error_kcal_mol": -0.13155373238285809
+      },
+      {
+        "crystal_id": 18,
+        "crystal_name": "succinic_anhydride",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.17346130910975424,
+        "rmse_kcal_mol": 0.206946046629788,
+        "signed_mean_error_kcal_mol": -0.15920867154726911
+      },
+      {
+        "crystal_id": 19,
+        "crystal_name": "benzene",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.12129003223124367,
+        "rmse_kcal_mol": 0.13401318713954588,
+        "signed_mean_error_kcal_mol": -0.12129003223124367
+      },
+      {
+        "crystal_id": 20,
+        "crystal_name": "maleic_acid",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.5828446833156242,
+        "rmse_kcal_mol": 0.7260114846897286,
+        "signed_mean_error_kcal_mol": 0.4627823102065891
+      },
+      {
+        "crystal_id": 21,
+        "crystal_name": "p-benzoquinone",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.2865945308567019,
+        "rmse_kcal_mol": 0.3580273408052373,
+        "signed_mean_error_kcal_mol": -0.10559711644614067
+      },
+      {
+        "crystal_id": 22,
+        "crystal_name": "uracil",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.15542412450492762,
+        "rmse_kcal_mol": 0.1903246425809955,
+        "signed_mean_error_kcal_mol": 0.001005881877607288
+      },
+      {
+        "crystal_id": 23,
+        "crystal_name": "cyclobutylfuran",
+        "n_trimers": 3,
+        "mae_kcal_mol": 0.18144129602080125,
+        "rmse_kcal_mol": 0.18779466382400314,
+        "signed_mean_error_kcal_mol": -0.18144129602080125
+      }
+    ]
+  },
+  "matched_local_comparison_vs_tuci_ep32": {
+    "note": "Locally measured on identical geometries and references; TUCI ep32 values reproduced directly from saved ep32 JSON artifacts without rerunning TUCI.",
+    "s66x8_begdb_rmse_kcal_mol": {
+      "mace_off23_l_local": 0.35659721707033415,
+      "tuci_ep32_local": 0.21339796613030135
+    },
+    "s66x8_begdb_mae_kcal_mol": {
+      "mace_off23_l_local": 0.2587619221444936,
+      "tuci_ep32_local": 0.15084148106060602
+    },
+    "s66x8_begdb_beyond_5p5A_19_mae_kcal_mol": {
+      "mace_off23_l_local": 0.20784210530731254,
+      "tuci_ep32_local": 0.08305578947368421
+    },
+    "s66x8_dess66x8_rmse_kcal_mol": {
+      "mace_off23_l_local": 0.3540366957966148,
+      "tuci_ep32_local": 0.21032547769439394
+    },
+    "s66x8_dess66x8_mae_kcal_mol": {
+      "mace_off23_l_local": 0.2564892108408248,
+      "tuci_ep32_local": 0.14896871212121215
+    },
+    "s66x8_dess66x8_beyond_5p5A_19_mae_kcal_mol": {
+      "mace_off23_l_local": 0.2078878947809967,
+      "tuci_ep32_local": 0.08305
+    },
+    "s66a8_centered_mae_kcal_mol": {
+      "mace_off23_l_local": 0.09736980050963773,
+      "tuci_ep32_local": 0.057993
+    },
+    "s66a8_centered_rmse_kcal_mol": {
+      "mace_off23_l_local": 0.13950233805704515,
+      "tuci_ep32_local": 0.080243
+    },
+    "s66a8_pairwise_ordering_accuracy": {
+      "mace_off23_l_local": 0.9406162464985994,
+      "mace_off23_l_hits": "1679/1785",
+      "tuci_ep32_local": 0.96022,
+      "tuci_ep32_hits": "1714/1785"
+    },
+    "s66a8_min_orientation_rate_all66": {
+      "mace_off23_l_local": 0.8333333333333334,
+      "mace_off23_l_hits": "55/66",
+      "tuci_ep32_local": 0.92424,
+      "tuci_ep32_hits": "61/66"
+    },
+    "three_body_3b69_mae_kcal_mol": {
+      "mace_off23_l_local": 0.22764777772841183,
+      "mace_off23_l_ci95": [
+        0.17878892782284217,
+        0.28751817983578104
+      ],
+      "tuci_ep32_local": 0.0845849583926884,
+      "tuci_ep32_ci95": [
+        0.07012499283421034,
+        0.10272002797250973
+      ]
+    },
+    "three_body_3b69_rmse_kcal_mol": {
+      "mace_off23_l_local": 0.3141228384489746,
+      "mace_off23_l_ci95": [
+        0.23516716622298403,
+        0.39484756934027726
+      ],
+      "tuci_ep32_local": 0.10587160626606863,
+      "tuci_ep32_ci95": [
+        0.08464860578572035,
+        0.1316808397614304
+      ]
+    }
+  },
+  "published_reference_scores_separate": {
+    "note": "Published numbers from external literature; kept strictly separate from locally measured scores.",
+    "mace_off23_l_begdb_s66x8_rmse_kcal_mol": {
+      "value": 0.357,
+      "source": "Ple et al., FeNNix-Bio1 preprint (arXiv:2504.07948), Table III (BEGDB S66x8 CCSD(T)/CBS)"
+    },
+    "fennix_bio1_m_preprint_begdb_s66x8_rmse_kcal_mol": {
+      "value": 0.292,
+      "source": "Ple et al., FeNNix-Bio1 preprint (arXiv:2504.07948), Table III (BEGDB S66x8 CCSD(T)/CBS)"
+    }
+  }
+}

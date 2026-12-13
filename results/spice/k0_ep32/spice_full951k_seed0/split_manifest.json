@@ -1,0 +1,133 @@
+{
+  "dataset": "spice_full951k",
+  "source_manifest": {
+    "train": {
+      "path": "train_large_neut_no_bad_clean.xyz",
+      "sha256": "a51e4980b4996d26b4470739ea03938a0498a814975021450b703d51e1c3bc08",
+      "bytes": 4959843849
+    },
+    "test": {
+      "path": "test_large_neut_all.xyz",
+      "sha256": "c65a7fcf9140fb127ccc6cc7fce243ab5052665a8741516cde143592a319745e",
+      "bytes": 261583315
+    }
+  },
+  "split_seed": 123,
+  "n_train": 903166,
+  "n_val": 47546,
+  "n_val_fast": 10000,
+  "n_test": 50195,
+  "mean_train_atoms": 30.94925739011433,
+  "max_single_molecule_atoms": 150,
+  "min_single_molecule_atoms": 3,
+  "excluded_test_geometry_overlaps": 25,
+  "excluded_duplicate_geometries": 267,
+  "subset_counts": {
+    "PubChem": {
+      "train": 613621,
+      "val": 32397
+    },
+    "DES370K Monomers": {
+      "train": 15957,
+      "val": 904
+    },
+    "DES370K Dimers": {
+      "train": 249715,
+      "val": 13056
+    },
+    "Dipeptides": {
+      "train": 18816,
+      "val": 953
+    },
+    "Solvated Amino Acids": {
+      "train": 916,
+      "val": 32
+    },
+    "water": {
+      "train": 1516,
+      "val": 81
+    },
+    "QMugs": {
+      "train": 2625,
+      "val": 123
+    }
+  },
+  "train_element_frame_counts": {
+    "H": 892927,
+    "C": 874889,
+    "N": 627433,
+    "O": 732241,
+    "F": 116614,
+    "P": 27767,
+    "S": 303394,
+    "Cl": 122533,
+    "Br": 50702,
+    "I": 12477
+  },
+  "val_element_frame_counts": {
+    "H": 46960,
+    "C": 46104,
+    "N": 32896,
+    "O": 38520,
+    "F": 6132,
+    "P": 1483,
+    "S": 15939,
+    "Cl": 6509,
+    "Br": 2676,
+    "I": 664
+  },
+  "references": {
+    "per_element": {
+      "1": -16.394782137837293,
+      "6": -1037.6039602555338,
+      "7": -1490.5616974828165,
+      "8": -2048.0765433336783,
+      "9": -2718.314276246099,
+      "15": -9290.635934815706,
+      "16": -10836.850982094558,
+      "17": -12524.247374502862,
+      "35": -70046.27928932686,
+      "53": -8102.751175214012
+    },
+    "residual_mean": 0.0,
+    "residual_std": 1.0758435908632034
+  },
+  "shards": {
+    "full951k_s123_ptr.npy": {
+      "sha256": "ccf9480b6a1ca4e2bd9759552bf2ad48d85378e069274b34a64a505e45b50803",
+      "bytes": 7605832
+    },
+    "full951k_s123_Z.npy": {
+      "sha256": "4be15b14494130e789a56e66c690e9a6423532055e4eb4df554ce742d09506f6",
+      "bytes": 29420012
+    },
+    "full951k_s123_R.npy": {
+      "sha256": "14011170fb21c50bcdf1122a20a792850e2d5e970afa831b96fcdcedd5d46c53",
+      "bytes": 353038736
+    },
+    "full951k_s123_F.npy": {
+      "sha256": "793816460be5b45ca094fe695cfa3e3f6a0d440f703c814c7ebf202e1db618c9",
+      "bytes": 353038736
+    },
+    "full951k_s123_E.npy": {
+      "sha256": "3b44e3e8ff10786eff1d0d1701195eaa621412e16bfcdedc4631ef962570f0ad",
+      "bytes": 7605824
+    },
+    "full951k_s123_elem_counts.npy": {
+      "sha256": "6631d77a18ab3a2d17ba883ad6983ada68ac5cb11fe6d6728ab8682a7257f0c0",
+      "bytes": 9507248
+    },
+    "full951k_s123_subset_id.npy": {
+      "sha256": "96d7fe757a7b90af02e5ac01072997787edbfcc1404e368997a07c1b25791721",
+      "bytes": 950840
+    },
+    "full951k_s123_split_mask.npy": {
+      "sha256": "c478e4fab7a9050b9d1ba71825bd2d98ed6851761b58040c13cf1f1ea5d46914",
+      "bytes": 950840
+    },
+    "spice_test_all.npz": {
+      "sha256": "477a3efc872d498efe54f1e170e9eaa9450276617aa8abb3d9bf14036f7468b1",
+      "bytes": 58874723
+    }
+  }
+}
