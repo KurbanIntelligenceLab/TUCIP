@@ -1,7 +1,7 @@
 """
 test_asgf_v10.py: Mathematical, symmetry, per-irrep normalization, bond-vector HTR,
 float64 reference precision, O(3)-invariant Charbonnier loss, and trainer verification
-suite for Cloud-IP / ASGF v10.
+suite for TUCIP / ASGF v10.
 
 Verifies:
   1. Exact 5M parameter budget (4,994,168 participating trainable / 5,053,668 allocated),
@@ -328,7 +328,13 @@ def test_vec_charbonnier_o3_loss_and_trainers_smoke(device: torch.device) -> Non
             lambda_f=200.0,
         )
         g2 = torch.autograd.grad(l2, f2)[0]
-        assert abs(float((l1 - l2).item())) < 1e-14, f"vec_charbonnier not O(3) invariant: {abs(float((l1 - l2).item()))}"
+        # A QR rotation and reduction can differ by a few ulps at this loss scale.
+        # Compare both weighted losses with a separate vector-norm calculation.
+        ref_norm = torch.linalg.vector_norm(f_pred - f_ref, dim=-1)
+        expected = 100 * (torch.hypot(ref_norm, torch.full_like(ref_norm, 0.003)) - 0.003).mean()
+        torch.testing.assert_close(l1, l2, atol=0, rtol=4 * torch.finfo(l1.dtype).eps)
+        for loss in (l1, l2):
+            torch.testing.assert_close(loss, expected, atol=0, rtol=4 * torch.finfo(loss.dtype).eps)
         assert float(((g1 @ M_op.T) - g2).abs().max().item()) < 1e-13, "vec_charbonnier grad not O(3) equivariant"
 
     # Verify near-zero quadratic curvature and large-error spherical expectation match smooth_l1
@@ -342,7 +348,7 @@ def test_vec_charbonnier_o3_loss_and_trainers_smoke(device: torch.device) -> Non
     rel_curv = abs(float(l_vc_small.item() - l_sl1_small.item())) / float(l_sl1_small.item())
     assert rel_curv < 1e-3, f"Expected near-zero curvature match to smooth_l1, got rel_diff={rel_curv}"
 
-    # Verify trainer_v7 and trainer_md22 v10 + v10_mae save/resume smoke tests
+    # Run the MD22 trainer when the raw trajectory is available.
     smoke_arch = dict(
         hidden_dim=32,
         num_vec_channels=8,
@@ -370,10 +376,7 @@ def test_vec_charbonnier_o3_loss_and_trainers_smoke(device: torch.device) -> Non
         )
         assert len(hist_md22) == 1 and math.isfinite(hist_md22[0]["val_force_mae_mev"])
 
-    print(
-        f"[PASS 5] vec_charbonnier exact O(3) invariance (<1e-14, curvature diff={rel_curv:.2e}) + "
-        f"rMD17 (save/resume) & MD22 v10 trainer smoke tests passed."
-    )
+    print(f"[PASS 5] O(3) loss and gradient checks passed (curvature difference {rel_curv:.2e}).")
 
 
 @pytest.mark.skipif(not (DEFAULT_CHIGNOLIN_DATA_ROOT / "chignolin.npz").exists(), reason="Chignolin dataset not present locally")

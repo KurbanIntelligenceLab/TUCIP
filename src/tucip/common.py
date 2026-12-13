@@ -50,11 +50,14 @@ class SplitArtifact:
         return asdict(self)
 
     @classmethod
-    def from_dict(cls, data: dict) -> SharedForceReferences:
+    def from_dict(cls, data: dict) -> SplitArtifact:
         return cls(
-            per_element={int(k): float(v) for k, v in data["per_element"].items()},
-            residual_mean=float(data["residual_mean"]),
-            residual_std=float(data["residual_std"]),
+            train_idx=tuple(map(int, data["train_idx"])),
+            val_idx=tuple(map(int, data["val_idx"])),
+            test_idx=tuple(map(int, data["test_idx"])),
+            seed=int(data["seed"]),
+            method=str(data["method"]),
+            n_total=int(data["n_total"]),
         )
 
 

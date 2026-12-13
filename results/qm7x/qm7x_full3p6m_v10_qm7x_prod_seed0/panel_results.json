@@ -85,7 +85,7 @@
         24.236
       ]
     },
-    "PaiNN [ICML 2021, E+F only]": {
+    "PaiNN [2021, E+F only]": {
       "supervision": "E + F only",
       "test_known": [
         15.691,

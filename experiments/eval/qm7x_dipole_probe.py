@@ -58,8 +58,7 @@ from tucip.data.qm7x import (
     build_or_load_qm7x_splits,
     ensure_qm7x_zenodo_downloads,
 )
-from tucip.common import EV_TO_MEV, SharedForceReferences
-import sys
+from tucip.common import EV_TO_MEV, SharedForceReferences, get_output_dir
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'train'))
 from train_qm7x import resolve_variant_config
 
@@ -585,7 +584,7 @@ def main():
     parser = argparse.ArgumentParser(description="Frozen QM7-X 16-channel latent dipole readout evaluation")
     parser.add_argument("--raw-dir", type=Path, default=DEFAULT_QM7X_RAW_DIR)
     parser.add_argument("--cache-dir", type=Path, default=DEFAULT_QM7X_CACHE_DIR)
-    parser.add_argument("--output", type=Path, default=REPO_ROOT / "outputs" / "qm7x_dipole_probe" / "qm7x_frozen_dipole_probe.json")
+    parser.add_argument("--output", type=Path, default=get_output_dir("qm7x_dipole_probe") / "qm7x_frozen_dipole_probe.json")
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     parser.add_argument("--batch-graphs", type=int, default=96)
     args = parser.parse_args()
@@ -652,7 +651,7 @@ def main():
 
     for seed in args.seeds:
         t_s0 = time.perf_counter()
-        run_dir = REPO_ROOT / "outputs" / "qm7x" / f"qm7x_full3p6m_v10_qm7x_prod_seed{seed}"
+        run_dir = get_output_dir("qm7x") / f"qm7x_full3p6m_v10_qm7x_prod_seed{seed}"
         ckpt_path = run_dir / "checkpoints" / "best.pt"
         pr_json = json.loads((run_dir / "panel_results.json").read_text())
         model, ck, refs = load_qm7x_prod_checkpoint(ckpt_path, device=device)
@@ -773,7 +772,7 @@ def main():
         corr_gain_vs_spread = float(np.corrcoef(gains_ea, spreads_25)[0, 1])
 
         per_seed_results[str(seed)] = {
-            "checkpoint": str(ckpt_path.relative_to(REPO_ROOT)),
+            "checkpoint": str(ckpt_path.relative_to(get_output_dir())),
             "sha256": sha256_path(ckpt_path),
             "epoch": str(ck["epoch"]),
             "verified_10100frame_unknown_energy_mae_mev": round(unk_e_mae, 4),

@@ -1,6 +1,6 @@
 {
   "id": "F",
-  "description": "Two mobile valence clouds per atom (--k-bond-splats 2 --d-ffn 198, PR #4 a8aa7d2)",
+  "description": "Two mobile valence clouds per atom (--k-bond-splats 2 --d-ffn 198)",
   "expected_trainable_params": 4995069,
   "completed_seeds": 3,
   "three_seed_summary": {

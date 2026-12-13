@@ -224,6 +224,8 @@ def resolve_ablation_variant_label(
     overlap_features: bool = True,
     anisotropic: bool = True,
     variant: str | None = None,
+    use_edge_8shell: bool = True,
+    use_4body_triple: bool = True,
 ) -> str:
     """Resolves canonical ablation variant label for logging and audit metadata."""
     if variant:
@@ -239,6 +241,10 @@ def resolve_ablation_variant_label(
         active.append("no_overlap")
     if not bool(anisotropic):
         active.append("isotropic")
+    if not use_edge_8shell:
+        active.append("no_edge_8shell")
+    if not use_4body_triple:
+        active.append("no_4body_triple")
     if not active:
         return "reference"
     return "+".join(active)

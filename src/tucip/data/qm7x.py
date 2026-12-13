@@ -1,6 +1,6 @@
 """
 Self-contained QM7-X (PBE0+MBD equilibrium + 1500 K normal-mode) benchmark protocol
-for Cloud-IP (ASGF v10):
+for TUCIP (ASGF v10):
   - Official Zenodo v2.0 archive verification (doi:10.5281/zenodo.4288677, 4,195,237 structures,
     70,675,659 atoms across 6,950 molecular graphs spanning H, C, N, O, S, Cl up to 7 heavy atoms)
   - Exact SpookyNet (Nat. Commun. 2021) & SO3krates (Nat. Commun. 2024, Appendix A.5 & Table 7)
@@ -106,7 +106,7 @@ PUBLISHED_QM7X_SOTA_MAE: dict[str, dict[str, tuple[float, float] | str]] = {
         "test_known": (16.176, 19.879),
         "test_unknown": (20.071, 24.236),
     },
-    "PaiNN [ICML 2021, E+F only]": {
+    "PaiNN [2021, E+F only]": {
         "supervision": "E + F only",
         "test_known": (15.691, 20.301),
         "test_unknown": (17.594, 24.161),
@@ -692,7 +692,7 @@ def _leaky_soft_ceil(x: torch.Tensor, cap: float, beta: float = 4.0, leak: float
 
 class TUCIPQM7X(TUCIPMultiMol):
     """
-    QM7-X packed multi-molecule Cloud-IP model extending ASGFMultiMolV10 with:
+    QM7-X packed multi-molecule TUCIP model extending ASGFMultiMolV10 with:
       1. Exact per-molecule blockwise pair indexing (0.0 graph difference vs dense all-pairs,
          eliminating >98% cross-molecule boolean-mask memory waste for B=64..128).
       2. Optional QM7-X 1500 K adaptations while preserving exact O(3) equivariance:
@@ -773,8 +773,43 @@ class TUCIPQM7X(TUCIPMultiMol):
     ) -> tuple[torch.Tensor, torch.Tensor]:
         use_direct = self.direct_forces if direct_forces is None else bool(direct_forces)
         need_autograd = compute_forces and (not use_direct)
+        can_single_bwd = (
+            n_graphs == 1 and self.hidden_dim == 196 and self.d_edge == 64 and self.d_bond_vec == 16
+            and len(self.blocks) > 0 and self.blocks[0].d_v == 72 and self.blocks[0].d_q == 32
+        )
+        eval_single_bwd = can_single_bwd and need_autograd and (not self.training) and torch.is_grad_enabled()
         if need_autograd and not R_flat.requires_grad:
             R_flat = R_flat.requires_grad_(True)
+
+        from ..kernels import is_single_bwd_eval, set_single_bwd_eval
+        prev_single_flag = is_single_bwd_eval()
+        if eval_single_bwd:
+            set_single_bwd_eval(True)
+            self._freeze_eval_params()
+
+        try:
+            return self._forward_packed_impl(
+                R_flat, Z_flat, atom_batch, n_graphs, n_atoms, compute_forces,
+                use_direct, return_standardized, dense_all_pairs, atoms_are_contiguous, max_atoms_in_batch,
+            )
+        finally:
+            if eval_single_bwd:
+                set_single_bwd_eval(prev_single_flag)
+
+    def _forward_packed_impl(
+        self,
+        R_flat: torch.Tensor,
+        Z_flat: torch.Tensor,
+        atom_batch: torch.Tensor,
+        n_graphs: int | None,
+        n_atoms: torch.Tensor | None,
+        compute_forces: bool,
+        use_direct: bool,
+        return_standardized: bool,
+        dense_all_pairs: bool,
+        atoms_are_contiguous: bool,
+        max_atoms_in_batch: int | None,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
 
         dev, dt = R_flat.device, R_flat.dtype
         N_tot = R_flat.size(0)
@@ -842,7 +877,7 @@ class TUCIPQM7X(TUCIPMultiMol):
         d_soft_len0 = torch.sqrt(d_sq0 + r0_sq0)
         u0 = d_mu0 * (1.0 / d_soft_len0).unsqueeze(-1)
         rbf0, env0 = self.edge_init_rbf(d_sq0)
-        edge_raw0 = self.edge_init(fast_cat([csr_gather_src(h0, graph), csr_gather_dst(h0, graph), rbf0])) * env0.unsqueeze(-1)
+        edge_raw0 = self._project_edge_init(h0, rbf0, graph, env0)
         w_edge, b_raw = torch.split(edge_raw0, [self.d_edge, self.d_bond_vec], dim=-1)
         B_edge = u0.unsqueeze(-1) * b_raw.unsqueeze(-2)
 

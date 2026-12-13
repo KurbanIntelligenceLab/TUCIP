@@ -1,6 +1,6 @@
 {
   "id": "A",
-  "description": "Atoms only (--k-bond-splats 0 --d-ffn 204, PR #4 a8aa7d2)",
+  "description": "Atoms only (--k-bond-splats 0 --d-ffn 204)",
   "expected_trainable_params": 4993267,
   "completed_seeds": 3,
   "three_seed_summary": {

@@ -1,5 +1,5 @@
 """
-Self-contained Chignolin (166-atom mini-protein) benchmark protocol for Cloud-IP (ASGF v10):
+Self-contained Chignolin (166-atom mini-protein) benchmark protocol for TUCIP (ASGF v10):
   - Official 9,543-conformation REMD DFT chignolin.npz loading & SHA-256 verification
     (Wang et al., ViSNet, Nat. Commun. 2024; Li et al., LSR-MP / LSRM, ICLR 2024)
   - Exact physical unit conversions verified against official microsoft/AI2BMD (ViSNet branch):
@@ -80,7 +80,7 @@ SOTA_CHIGNOLIN_LSRM712_KCAL: dict[str, tuple[float, float]] = {
     "ViSNet (Nat. Commun. 2024)": (2.4355, 0.3717),
     "Allegro (Nat. Commun. 2023)": (3.5130, 0.3820),
     "TorchMD-Net (ICLR 2022)": (2.5298, 0.6519),
-    "PaiNN (ICML 2021)": (2.4491, 0.6826),
+    "PaiNN (2021)": (2.4491, 0.6826),
 }
 
 SOTA_CHIGNOLIN_LSRM712_MEV: dict[str, tuple[float, float]] = {
@@ -223,7 +223,8 @@ def load_chignolin_official_split(
 
     train_e = energies_ev[list(split.train_idx)]
     coeffs, *_ = np.linalg.lstsq(count_mat, train_e, rcond=None)
-    residual = train_e - count_mat @ coeffs
+    # Every frame has the same composition, so evaluate its reference energy once.
+    residual = train_e - np.sum(count_mat[0] * coeffs)
     per_element = {z: float(c) for z, c in zip(elements, coeffs, strict=True)}
 
     train_f = forces_ev[list(split.train_idx)].reshape(-1)

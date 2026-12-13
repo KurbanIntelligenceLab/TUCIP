@@ -1,16 +1,8 @@
 #!/usr/bin/env python3
-"""
-run_ablation_v10.py: Sequential seed-by-seed ablation runner for Cloud-IP (ASGF v10).
+"""Queue MD22 ablations. The two backbone controls use reconstructed widths.
 
-Executes variants A-F (atoms_only, no_long_range, valence_on_nucleus, no_overlap, isotropic, two_valence)
-in round/seed order (Seed 0 A->F, Seed 1 A->F, Seed 2 A->F) on either:
-  - MD22 Ac-Ala3-NHMe / buckyball-catcher (split_seed=123, md22_mace)
-  - rMD17 aspirin (1,000 epochs, split_id=1, split_seed=3)
-
-Rules enforced:
-  - Parameter-matched within 0.05% (<< 0.5% cap) of 4,994,168 via --d-ffn.
-  - Skips any (variant, seed) whose panel_results.json already exists so held-out test is scored once.
-  - Passes --resume so interrupted runs continue seamlessly from checkpoints/last.pt.
+Their archived panels contain metrics only. The default queue preserves the
+six original variants. Request the backbone controls explicitly with --variants.
 """
 
 from __future__ import annotations
@@ -21,6 +13,8 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+
+from tucip.common import get_output_dir
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -60,6 +54,18 @@ ABLATION_VARIANTS: dict[str, dict] = {
         "description": "Two mobile valence clouds per atom (--k-bond-splats 2)",
         "flags": ["--k-bond-splats", "2", "--d-ffn", "198", "--variant", "two_valence"],
         "expected_trainable_params": 4_995_069,
+    },
+    "no_edge_8shell": {
+        "id": "H",
+        "description": "Remove eight-shell basis (reconstructed width)",
+        "flags": ["--no-edge-8shell", "--d-ffn", "214", "--variant", "no_edge_8shell"],
+        "expected_trainable_params": 4_996_028,
+    },
+    "no_4body_triple": {
+        "id": "I",
+        "description": "Remove four-body triple product (reconstructed width)",
+        "flags": ["--no-4body-triple", "--d-ffn", "209", "--variant", "no_4body_triple"],
+        "expected_trainable_params": 4_991_000,
     },
     "isotropic_atoms_only": {
         "id": "G",
@@ -225,9 +231,9 @@ def run_single(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Sequential Cloud-IP v10 ablation queue runner")
+    parser = argparse.ArgumentParser(description="Sequential TUCIP v10 ablation queue runner")
     parser.add_argument("--dataset", type=str, required=True, choices=["md22"])
-    parser.add_argument("--molecule", type=str, default="md22")
+    parser.add_argument("--molecule", type=str, default="Ac-Ala3-NHMe")
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--output-root", type=Path, default=None)
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
@@ -245,7 +251,7 @@ def main() -> None:
 
     mol = args.molecule or "Ac-Ala3-NHMe"
     out_root = args.output_root or (
-        REPO_ROOT / "outputs" / f"asgf_v10_ablation_{args.dataset}"
+        get_output_dir(f"ablations/{args.dataset}")
     )
 
     print(
@@ -274,7 +280,7 @@ def main() -> None:
                 out_root,
                 mol,
                 sorted(set([0, 1, 2, *args.seeds])),
-                DEFAULT_VARIANT_ORDER,
+                list(dict.fromkeys([*DEFAULT_VARIANT_ORDER, *args.variants])),
             )
             if rc != 0:
                 sys.exit(rc)

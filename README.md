@@ -1,89 +1,68 @@
-# TUCIP: Tunable Unbound Clouds for Interatomic Potentials
+# Tunable Unbound Clouds for Interatomic Potentials
 
-**Can Polat**<sup>a</sup>, **Mustafa Kurban**<sup>b,c</sup>, **Erchin Serpedin**<sup>a</sup>, and **Hasan Kurban**<sup>d</sup>
+**Can Polat**<sup>a</sup>, **Mustafa Kurban**<sup>b,c</sup>, **Erchin Serpedin**<sup>a</sup>, and **Hasan Kurban**<sup>d,b</sup>
 
 <sup>a</sup> Department of Electrical and Computer Engineering, Texas A&M University, College Station, Texas, USA.<br>
 <sup>b</sup> Department of Electrical and Computer Engineering, Texas A&M University at Qatar, Doha, Qatar.<br>
 <sup>c</sup> Department of Prosthetics and Orthotics, Ankara University, Ankara, Turkey.<br>
 <sup>d</sup> College of Science and Engineering, Hamad Bin Khalifa University, Doha, Qatar.
 
-## Abstract
+**TUCIP** is a conservative $O(3)$-equivariant interatomic potential trained on energies and forces. Each atom anchors an anisotropic Gaussian cloud and carries $k$ mobile valence clouds. Their positions and shapes determine local overlap, electrostatic screening and dispersion. The default model uses one mobile cloud per atom. Setting $k=0$ reduces the cost of force evaluation.
 
-Molecular interactions arise from extended electron distributions rather than point nuclei: local shape directs covalent overlap, while finite width and off-nuclear shift govern electrostatics and polarization. Point-atom potentials separate local bonding from external long-range modules (often needing fixed widths, dipole labels, or fragmentation), whereas explicit density models rely on grids or density supervision instead of fast conservative forces. We introduce **TUCIP** (*Tunable Unbound Clouds for Interatomic Potentials*), an exact $O(3)$-equivariant conservative potential pairing each atom with an anchored anisotropic 3D Gaussian nuclear cloud and $k \ge 0$ mobile valence clouds ($\text{TUCIP}_k$). Trained solely on energies and forces, one cloud geometry unifies analytical local overlap with finite-width global Coulomb and dispersion interactions while recovering spherical nuclear-only clouds as a special case. Across supramolecular complexes, unfragmented folded proteins, unseen chemical graphs, and broad ten-element benchmarks (MD22, Chignolin, QM7-X, and SPICE-MACE-OFF), default $\text{TUCIP}_1$ consistently matches or outperforms specialized local and long-range baselines while capturing transferable molecular dipoles and zero-shot radial, angular, and three-body intermolecular physics. Varying cloud anisotropy and valence count $k$ further exposes a tunable accuracy–cost frontier, scaling conservative force evaluation smoothly to thousand-atom proteins where nuclear-only $\text{TUCIP}_0$ runs $3.7\times$ faster with $85\%$ less memory than MACE. By bridging electronic-structure intuition and fast conservative neural potentials, TUCIP provides a strong general-purpose foundation for multiscale molecular modeling.
+[Experiment guide](experiments/README.md) · [Recorded results](results/README.md) · [Mathematical checks](theory/TUCIP.lean)
 
-## Overview
+## Selected results
 
-`tucip` provides:
+| Measurement | Configuration | Result |
+| --- | --- | --- |
+| [SPICE-MACE-OFF](results/spice/k1_ep64/spice_full951k_seed0/panel_results.json) mean over seven subsets | $k=1$, epoch 64, seed 0 | Energy MAE 0.0861 meV/atom and force MAE 2.7862 meV/Å |
+| [QM7-X dipole probe](results/diagnostics/qm7x_frozen_dipole_probe.json) on 25 unseen molecular graphs | Frozen model, three seeds | Keeping the learned charge positions reduced dipole MAE by 15.5% compared with moving the same charges to the nuclei |
+| [Energy and forces on 2,002 atoms](results/pareto/pareto_speed_memory_accuracy.json) | $k=0$, one solvated protein, RTX 5090 | 91.36 ms median latency and 4.52 GiB peak allocated memory |
 
-- The self-contained `TUCIP` (`k_bond_splats = 0, 1, 2, ...`) architecture, including `TUCIPMultiMol` and `TUCIPQM7X` packed multi-molecule variants (`src/tucip/model.py`, `src/tucip/data/`).
-- Fused forward, first-backward, and second-backward sparse-graph Triton autograd kernels with automatic PyTorch fallbacks for CPU/macOS execution (`src/tucip/kernels.py`).
-- Guarded strict-FP32 (`allow_tf32 = False`) training utilities, $O(3)$ equivariance and gradient audits, EMA calibration, and deterministic dataset protocols (`src/tucip/common.py`, `src/tucip/training.py`).
-- Reproducible training, ablation, mechanistic evaluation, and same-hardware baseline scripts (`experiments/`), deterministic dataset splits (`splits/`), and recorded JSON evidence with SHA-256 inventory (`results/`).
+These are recorded measurements. The [results guide](results/README.md) defines the averages, controls and measurement conditions.
 
-## Installation
+## Install and run
+
+Use Python 3.10 or later. From a checkout of this repository, install the package and test dependencies.
 
 ```bash
-git clone https://github.com/KurbanIntelligenceLab/TUCIP.git
-cd TUCIP
-pip install .
+python -m pip install ".[dev,qm7x]"
 ```
 
-Optional extras:
-
-- `pip install ".[qm7x]"` — `h5py` for reading QM7-X HDF5 archives
-- `pip install ".[triton]"` — `triton` for CUDA fused second-order sparse-graph kernels
-- `pip install ".[viz]"` — `matplotlib` for plotting scripts
-- `pip install ".[dev]"` — `pytest` for running the verification suite
-
-## Minimal Usage
+The example uses randomly initialized weights to check the interface. Supply trained weights for physical predictions.
 
 ```python
 import torch
 from tucip import TUCIP
 
-model = TUCIP(k_bond_splats=1, direct_forces=False)  # 4,994,168 active trainable params
-model.eval()
-
-# Single batch of 6 atoms (coordinates in Angstrom, atomic numbers Z)
-R = torch.randn(1, 6, 3, requires_grad=True)
-Z = torch.tensor([[6, 6, 8, 1, 1, 1]])
-
-energy, forces = model(R, Z, compute_forces=True)  # F = -dE/dR
-print("Energy shape:", energy.shape, "Forces shape:", forces.shape)
+model = TUCIP(k_bond_splats=1).prepare_for_inference()
+positions = torch.tensor([[[0., 0., 0.], [0.958, 0., 0.], [-0.240, 0.927, 0.]]])
+atomic_numbers = torch.tensor([[8, 1, 1]])
+energy, forces = model(positions, atomic_numbers, compute_forces=True)
+print(energy.shape, forces.shape)
 ```
 
-For nuclear-only high-throughput dynamics ($\text{TUCIP}_0$), pass `k_bond_splats=0, d_ffn=204`.
+Coordinates are in Å. The model computes forces as the negative position gradient of the energy. Conservative force evaluation freezes parameter gradients in evaluation mode. Calling `model.train()` restores their previous settings. For the nuclear-only benchmark use `TUCIP(k_bond_splats=0, d_ffn=204)`.
 
-## Verification
+The core package supports PyTorch on CPU. Install `.[triton]` for the fused CUDA kernels on a supported GPU. The packed variants are `TUCIPMultiMol` and `TUCIPQM7X`. Raw training data and trained weights are external inputs.
 
-Run the test suite (verifies parameter counts, `state_dict` compatibility, proper/improper $O(3)$ equivariance, finite-difference conservative force exactness, packed vs. single-molecule parity, and mechanistic invariants):
+## Verify
 
 ```bash
-pytest tests/
+python experiments/eval/verify_results.py
+python experiments/eval/reconcile_scaling.py --validate-only
+python -m pytest -q -rs tests
 ```
 
-(Tests that inspect unshipped raw archives such as `chignolin.npz` are automatically skipped when local datasets are not mounted.)
+The first command uses only the Python standard library. It checks the evidence inventory and recomputes selected statistics. The second checks the scaling records with NumPy. The test suite covers symmetry, force derivatives, packed evaluation, checkpoint loading, split reconstruction and training utilities. Dataset-dependent tests use local archives when available.
 
-## Repository Layout
-
-```text
-TUCIP/
-  src/tucip/          Core model, Triton/PyTorch kernels, training & data protocols
-  experiments/        Training, ablation, mechanistic evaluation, and baseline scripts
-  splits/             Deduplicated deterministic train/val/test split manifests
-  results/            Recorded JSON outputs, descriptions, and SHA-256 manifest
-  tests/              Unit and mechanistic verification suite
-  pyproject.toml      Package metadata and optional dependency extras
-  LICENSE             MIT License
-```
-
-See [experiments/README.md](experiments/README.md) for dataset setup and runner commands, and [results/README.md](results/README.md) for a guide to the recorded numerical artifacts.
+The [Lean file](theory/TUCIP.lean) checks mathematical statements in exact real arithmetic under the hypotheses stated there. In a Lean 4.33.1 project with mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`, run `lake env lean /path/to/TUCIP/theory/TUCIP.lean`.
 
 ## Citation
 
 ```bibtex
 @misc{polat2026tucip,
-  title  = {TUCIP: Tunable Unbound Clouds for Interatomic Potentials},
+  title  = {Tunable Unbound Clouds for Interatomic Potentials},
   author = {Polat, Can and Kurban, Mustafa and Serpedin, Erchin and Kurban, Hasan},
   year   = {2026},
   url    = {https://github.com/KurbanIntelligenceLab/TUCIP}

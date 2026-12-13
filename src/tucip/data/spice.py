@@ -1,6 +1,6 @@
 """
 Self-contained SPICE-50k (10-element multi-molecule organic & biomolecular) benchmark protocol
-for Cloud-IP (ASGF v10):
+for TUCIP (ASGF v10):
   - Deterministic stratified 50,000-frame selection (47,500 train / 2,500 molecule-disjoint val,
     split_seed=123) from official SPICE-MACE-OFF:
       * Excludes all 25 exact train-test geometry overlaps and 267 exact train geometry duplicates
@@ -109,8 +109,8 @@ UNGROUPED_SUBSETS: frozenset[str] = frozenset({"QMugs", "water"})
 
 # Published SPICE-MACE-OFF held-out test SOTA baselines (verified verbatim from primary LaTeX sources:
 #   - MACE-OFF23(S/M/L): Kovacs et al., J. Am. Chem. Soc. 2025 / arXiv:2312.15211 SI.tex Table S1 (190 epochs, batch_size=128, float64)
-#   - EScAIP-45M* (direct-force, 45M params): Qu & Krishnapriyan, NeurIPS 2024 (as reported on SPICE-MACE-OFF in Fu et al., ICML 2025 Table 4)
-#   - eSEN-3.2M & eSEN-6.5M (conservative): Fu et al., ICML 2025 / arXiv:2502.12147 Table 4 & Table 6 (100 epochs, batch_size=128)
+#   - EScAIP-45M* (direct-force, 45M params): Qu & Krishnapriyan, NeurIPS 2024 (as reported on SPICE-MACE-OFF in Fu et al., 2025 Table 4)
+#   - eSEN-3.2M & eSEN-6.5M (conservative): Fu et al., 2025 / arXiv:2502.12147 Table 4 & Table 6 (100 epochs, batch_size=128)
 # Tuple format per subset: (Energy MAE in meV/atom, Force MAE in meV/A).
 MACE_OFF23_PUBLISHED_951K_MAE: dict[str, dict[str, tuple[float, float]]] = {
     "MACE-OFF23(S) [951k train, ~1M params, 190ep]": {
@@ -2030,7 +2030,7 @@ class TUCIPMultiMol(TUCIP):
         d_soft_len0 = torch.sqrt(d_sq0 + r0_sq0)
         u0 = d_mu0 * (1.0 / d_soft_len0).unsqueeze(-1)
         rbf0, env0 = self.edge_init_rbf(d_sq0)
-        edge_raw0 = self.edge_init(fast_cat([csr_gather_src(h0, graph), csr_gather_dst(h0, graph), rbf0])) * env0.unsqueeze(-1)
+        edge_raw0 = self._project_edge_init(h0, rbf0, graph, env0)
         w_edge, b_raw = torch.split(edge_raw0, [self.d_edge, self.d_bond_vec], dim=-1)
         B_edge = u0.unsqueeze(-1) * b_raw.unsqueeze(-2)
 

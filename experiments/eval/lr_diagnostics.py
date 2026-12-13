@@ -38,7 +38,7 @@ from spice_s66 import (
 )
 from s66_separation import compute_com, load_begdb_1p00_complexes
 from tucip.data.qm7x import ASGFQM7XV10, DEFAULT_QM7X_RAW_DIR, build_or_load_qm7x_splits
-from tucip.common import EV_TO_MEV, SharedForceReferences
+from tucip.common import EV_TO_MEV, SharedForceReferences, get_output_dir
 from tucip.data.spice import ASGFMultiMolV10, SYMBOL_TO_Z
 
 Z_TO_SYMBOL = {int(v): k for k, v in SYMBOL_TO_Z.items()}
@@ -750,7 +750,7 @@ def extract_spice_32ep_training_curve(spice_ep32_log: Path) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--main-outputs", type=Path, default=REPO_ROOT / "outputs")
+    ap.add_argument("--main-outputs", type=Path, default=get_output_dir())
     ap.add_argument("--pareto-xyz", type=Path, required=True)
     ap.add_argument("--out-json", type=Path, required=True)
     ap.add_argument("--device", type=str, default="cuda")
@@ -774,7 +774,7 @@ def main() -> None:
 
     print("[2/4] Auditing SPICE 32-epoch C_lr=16 specialization and S66x8 neutrality modes...", flush=True)
     spice_res = extract_spice_ep32_channel_stats_and_s66_neutrality(
-        spice_ckpt=mo / "asgf_v10_spice_ep32" / "spice_full951k_seed0" / "checkpoints" / "best.pt",
+        spice_ckpt=mo / "spice" / "k1_ep32" / "spice_full951k_seed0" / "checkpoints" / "best.pt",
         radial_zip=mo / "s66_eval" / "raw_data" / "DESS66x8.zip",
         begdb_zip=mo / "s66_eval" / "raw_data" / "begdb_S66x8.zip",
         spice_cache_dir=mo / "spice_full951k_cache",
@@ -783,7 +783,7 @@ def main() -> None:
 
     print("[3/4] Auditing 3-seed QM7-X C_lr=16 SVD effective rank and top-r dipole recovery...", flush=True)
     qm7x_ckpts = [
-        mo / "asgf_v10_qm7x" / f"qm7x_full3p6m_v10_qm7x_prod_seed{s}" / "checkpoints" / "best.pt"
+        mo / "qm7x" / f"qm7x_full3p6m_v10_qm7x_prod_seed{s}" / "checkpoints" / "best.pt"
         for s in (0, 1, 2)
     ]
     qm7x_res = audit_qm7x_channels_and_rank_truncated_dipole(
@@ -795,7 +795,7 @@ def main() -> None:
 
     print("[4/4] Extracting 32-epoch SPICE validation trajectory...", flush=True)
     spice_curve = extract_spice_32ep_training_curve(
-        mo / "asgf_v10_spice_ep32" / "spice_full951k_seed0" / "training_log.json"
+        mo / "spice" / "k1_ep32" / "spice_full951k_seed0" / "training_log.json"
     )
 
     payload = {

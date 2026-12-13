@@ -1,6 +1,6 @@
 {
   "checkpoint_identity": {
-    "model": "TUCI / Cloud-IP ASGFMultiMolV10 (k=1, 10-element SPICE-MACE-OFF ~951k)",
+    "model": "TUCIP ASGFMultiMolV10 (k=1, 10-element SPICE-MACE-OFF ~951k)",
     "selected_epoch": 32,
     "run_stage": "32-epoch warm-cosine continuation from 16-epoch full-951k run (Seed 0, split_seed=123)",
     "source_checkpoint_path": "outputs/asgf_v10_spice_ep32/spice_full951k_seed0/checkpoints/best.pt",

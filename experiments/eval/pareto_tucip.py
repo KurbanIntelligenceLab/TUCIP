@@ -16,12 +16,7 @@ Evaluates:
       * no_long_range_k1  (--no-long-range --d-ffn 209,               4,994,749 params)
       * no_overlap_k1     (--no-overlap-features --d-ffn 204,         4,992,980 params)
 
-Across four real molecular conformations spanning 21 to 166 atoms:
-  1. rMD17 aspirin (21 atoms)
-  2. MD22 Ac-Ala3-NHMe (42 atoms)
-  3. MD22 buckyball-catcher (148 atoms)
-  4. Chignolin mini-protein (166 atoms)
-
+The current runner uses three MD22 systems and Chignolin (42 to 370 atoms).
 Also joins all completed held-out validation and test metrics from saved run records
 to produce a unified accuracy-latency-memory Pareto table.
 """
@@ -39,6 +34,7 @@ import torch
 
 from tucip.model import TUCIP as ASGFForRMD17V10
 from tucip.data.chignolin import DEFAULT_CHIGNOLIN_DATA_ROOT, load_chignolin_official_split
+from tucip.common import get_output_dir
 from tucip.data.md22 import DEFAULT_MD22_DATA_ROOT, load_md22_official_split
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -99,7 +95,7 @@ def resolve_md22_root() -> Path:
     default_root = DEFAULT_MD22_DATA_ROOT
     if (default_root / "buckyball-catcher" / "md22_buckyball-catcher.npz").exists():
         return default_root
-    return REPO_ROOT / "outputs" / "md22_cache"
+    return get_output_dir("md22_cache")
 
 
 def load_benchmark_structures() -> dict[str, tuple[np.ndarray, np.ndarray]]:
@@ -256,7 +252,7 @@ def collect_completed_accuracy_records(system: str, base_root: Path, abl_root: P
 
 def main():
     parser = argparse.ArgumentParser(description="Benchmark TUCI tunable family latency & memory Pareto frontier")
-    parser.add_argument("--output", type=Path, default=REPO_ROOT / "outputs" / "pareto_eval" / "tuci_pareto_latency_memory.json")
+    parser.add_argument("--output", type=Path, default=get_output_dir("pareto_eval/tuci_pareto_latency_memory.json"))
     parser.add_argument("--n-iters", type=int, default=120)
     parser.add_argument(
         "--refresh-accuracy-only",
@@ -265,7 +261,9 @@ def main():
     )
     args = parser.parse_args()
 
-    if args.refresh_accuracy_only and args.output.exists():
+    if args.refresh_accuracy_only:
+        if not args.output.is_file():
+            parser.error("--refresh-accuracy-only requires an existing --output file")
         prev_doc = json.loads(args.output.read_text())
         device_meta = prev_doc["device"]
         family_results = prev_doc["family_latency_and_memory"]
@@ -330,18 +328,27 @@ def main():
             "n_timed_iters_single": args.n_iters,
         }
 
-    accuracy_joined = {
-        "Ac-Ala3-NHMe": collect_completed_accuracy_records(
-            "Ac-Ala3-NHMe", REPOROOT_MD22 := REPO_ROOT / "outputs" / "asgf_v10_md22", REPO_ROOT / "outputs" / "asgf_v10_ablation_md22", [0, 1, 2]
-        ),
-        "buckyball-catcher": collect_completed_accuracy_records(
-            "buckyball-catcher", REPOROOT_MD22, REPO_ROOT / "outputs" / "asgf_v10_ablation_md22", [0, 1, 2]
-        ),
-    }
-
-    # Matched seeds [0, 1] comparison on aspirin and Ac-Ala3-NHMe
+    accuracy_joined = {}
     matched_s01 = {}
+    if args.refresh_accuracy_only:
+        accuracy_joined.update(prev_doc.get("completed_accuracy_by_system", {}))
+        matched_s01.update(prev_doc.get("matched_seeds_0_1_comparison", {}))
+    found = False
+    for system in ("Ac-Ala3-NHMe", "buckyball-catcher"):
+        rows = collect_completed_accuracy_records(
+            system, get_output_dir("md22"), get_output_dir("ablations/md22"), [0, 1, 2]
+        )
+        for key, row in rows.items():
+            previous = accuracy_joined.setdefault(system, {}).get(key, {})
+            if not set(previous.get("seeds", ())).issubset(row["seeds"]):
+                parser.error(f"Missing previously measured seeds for {system}/{key}")
+            accuracy_joined[system][key] = row
+            found = True
+    if args.refresh_accuracy_only and not found:
+        parser.error("No completed accuracy records under TUCIP_OUTPUT_DIR")
     for sys_name in ("Ac-Ala3-NHMe",):
+        if sys_name not in accuracy_joined:
+            continue
         sys_acc = accuracy_joined[sys_name]
         s01_table = {}
         for key, rec in sys_acc.items():

@@ -1,5 +1,5 @@
 """
-Verification suite for Cloud-IP (ASGFMultiMolV10) and the 10-element SPICE-50k benchmark protocol:
+Verification suite for TUCIP (ASGFMultiMolV10) and the 10-element SPICE-50k benchmark protocol:
   [PASS 1] Parameter budget (4,994,168 participating / 5,053,668 allocated), strict=True state_dict
            compatibility with ASGFForRMD17V10, and 100% active gradient verification.
   [PASS 2] Machine-precision equivalence (< 1e-12 in float64) between packed heterogeneous multi-molecule
@@ -51,7 +51,7 @@ def test_spice_multimol_and_trainer() -> None:
     else:
         device = torch.device("cpu")
 
-    print(f"Running Cloud-IP SPICE-50k / ASGFMultiMolV10 verification on {device}...", flush=True)
+    print(f"Running TUCIP SPICE-50k / ASGFMultiMolV10 verification on {device}...", flush=True)
 
     # ------------------------------------------------------------------
     # [PASS 1] Parameter counts, state_dict parity, and active gradients

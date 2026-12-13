@@ -1,5 +1,5 @@
 """
-trainer_qm7x.py: Train & evaluate ~5.0M Cloud-IP (ASGFQM7XV10) on the QM7-X PBE0+MBD
+trainer_qm7x.py: Train & evaluate ~5.0M TUCIP (ASGFQM7XV10) on the QM7-X PBE0+MBD
 benchmark (4,195,237 structures across 6,950 H, C, N, O, S, Cl molecular graphs).
 
 Supports two strict zero-leakage modes:
@@ -244,7 +244,7 @@ def train_qm7x(args: argparse.Namespace) -> dict:
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(args.seed)
 
-    # Hard-disable test evaluation during Stage-1 screening per AGENTS.md
+    # Keep the screening run validation-only until checkpoint selection.
     evaluate_test = bool(args.evaluate_test) and (args.mode == "full3p6m")
     if args.mode == "screen100k" and args.evaluate_test and is_main:
         print("[Notice] --mode screen100k enforces evaluate_test=False (never evaluate test during screening).", flush=True)
@@ -471,6 +471,12 @@ def train_qm7x(args: argparse.Namespace) -> dict:
         "cov_s_cap": cov_s_cap,
     }
 
+    run_settings = {
+        key: getattr(args, key) for key in (
+            "warmup_epochs", "lr", "min_lr", "max_atoms", "max_splat_pairs", "max_graphs",
+            "eval_max_atoms", "eval_max_splat_pairs", "ckpt_every_steps", "first_epoch_ckpt_every_steps",
+        )
+    }
     last_ckpt = ckpt_dir / "last.pt"
     if args.resume and last_ckpt.exists():
         ckpt = torch.load(last_ckpt, map_location=device, weights_only=False)
@@ -547,6 +553,9 @@ def train_qm7x(args: argparse.Namespace) -> dict:
         consecutive_skips = 0
         last_log_step = init_step
         last_subckpt_step = init_step
+        interval = args.ckpt_every_steps
+        if epoch == 1 and args.first_epoch_ckpt_every_steps is not None:
+            interval = args.first_epoch_ckpt_every_steps
 
         for step_idx, batch in enumerate(train_loader, start=init_step + 1):
             ep_prog = (epoch - 1) + (step_idx - 1) / max(n_steps, 1)
@@ -707,11 +716,11 @@ def train_qm7x(args: argparse.Namespace) -> dict:
                 )
 
             if (
-                args.ckpt_every_steps > 0
-                and (step_idx - last_subckpt_step) >= args.ckpt_every_steps
+                interval > 0
+                and (step_idx - last_subckpt_step) >= interval
                 and (n_steps - step_idx) >= 1000
             ):
-                last_subckpt_step = (step_idx // args.ckpt_every_steps) * args.ckpt_every_steps
+                last_subckpt_step = (step_idx // interval) * interval
                 tr_e_abs_sum = float(tr_e_abs_gpu.item())
                 tr_f_abs_sum = float(tr_f_abs_gpu.item())
                 calibrate_ema_qm7x_bias(raw_model, ema, bias_cal_loader, device=device, max_batches=80, is_ddp=is_ddp)
@@ -841,6 +850,7 @@ def train_qm7x(args: argparse.Namespace) -> dict:
                         "mode": args.mode,
                         "variant": args.variant,
                         "resolved_variant": resolved_variant_dict,
+                        "run_settings": run_settings,
                         "seed": args.seed,
                         "split_seed": args.split_seed,
                         "world_size": world_size,
@@ -1001,6 +1011,7 @@ def train_qm7x(args: argparse.Namespace) -> dict:
                 "mode": args.mode,
                 "variant": args.variant,
                 "resolved_variant": resolved_variant_dict,
+                "run_settings": run_settings,
                 "seed": args.seed,
                 "split_seed": args.split_seed,
                 "world_size": world_size,
@@ -1115,7 +1126,7 @@ def train_qm7x(args: argparse.Namespace) -> dict:
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="Train Cloud-IP (ASGFQM7XV10) on QM7-X")
+    p = argparse.ArgumentParser(description="Train TUCIP (ASGFQM7XV10) on QM7-X")
     p.add_argument("--raw-dir", type=Path, default=DEFAULT_QM7X_RAW_DIR)
     p.add_argument("--cache-dir", type=Path, default=DEFAULT_QM7X_CACHE_DIR)
     p.add_argument("--output-dir", type=Path, default=get_output_dir("qm7x"))
@@ -1174,6 +1185,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--num-workers", type=int, default=2)
     p.add_argument("--log-interval", type=int, default=250)
     p.add_argument("--ckpt-every-steps", type=int, default=0)
+    p.add_argument("--first-epoch-ckpt-every-steps", type=int, default=None,
+                   help="Override the validation interval in epoch 1 only.")
     p.add_argument("--max-valid-loss", type=float, default=200.0)
     p.add_argument("--max-valid-gnorm", type=float, default=50_000.0)
     p.add_argument("--resume", action=argparse.BooleanOptionalAction, default=True)

@@ -4,16 +4,8 @@ evaluate_tuci_nve_md.py: Conservative Velocity Verlet NVE molecular dynamics ver
 for TUCI (ASGF v10) checkpoints under strict float32 force evaluation (allow_tf32=False)
 and float64 phase-space integration.
 
-Tests:
-  1. rMD17 aspirin (21 atoms, dt = 0.5 fs, 4,000 steps = 2.0 ps at 300 K):
-       - Compares full TUCI (anisotropic k=1, seed 0), nuclear-only (anisotropic k=0, seed 0),
-         and spherical (isotropic k=1, seed 0).
-       - Reports total energy drift (meV/atom/ps), energy conservation ratio std(E_tot)/std(E_kin),
-         linear & angular momentum conservation, non-finite frame count, and MD throughput.
-  2. MD22 buckyball-catcher (148 atoms, dt = 0.5 fs, 2,000 steps = 1.0 ps at 300 K):
-       - Compares full TUCI (anisotropic k=1, seed 0) vs nuclear-only (anisotropic k=0, seed 0).
-       - Tracks total energy conservation, host-guest center-of-mass confinement distance,
-         and continuous C60 fullerene rotational angular velocity and cumulative rotation angle.
+This runner compares k=0 and k=1 on MD22 buckyball-catcher and tracks
+energy conservation, host-guest confinement, and fullerene rotation.
 """
 
 from __future__ import annotations
@@ -29,7 +21,7 @@ import numpy as np
 import torch
 
 from tucip.data.md22 import load_md22_official_split
-from tucip.common import EV_TO_MEV, SharedForceReferences
+from tucip.common import EV_TO_MEV, SharedForceReferences, get_output_dir
 from tucip.data.md22 import DEFAULT_MD22_DATA_ROOT
 from tucip.model import TUCIP
 ASGFForRMD17V10 = TUCIP
@@ -93,18 +85,24 @@ def load_md22_checkpoint(ckpt_path: Path, device: torch.device) -> tuple[TUCIP, 
         residual_mean=float(refs_dict["residual_mean"]),
         residual_std=float(refs_dict["residual_std"]),
     )
+    state = ck["model"]
+    # Older checkpoint metadata sometimes omitted the width and cloud count.
+    width = state["blocks.0.ffn_out.weight"].shape[1]
+    k_bond = state["initializer.role_emb.weight"].shape[0] - 1
     model = TUCIP(
         hidden_dim=int(cfg.get("hidden_dim") or 196),
         num_vec_channels=int(cfg.get("num_vec_channels") or 72),
         num_quad_channels=int(cfg.get("num_quad_channels") or 32),
-        k_bond_splats=1 if cfg.get("k_bond_splats") is None else int(cfg["k_bond_splats"]),
+        k_bond_splats=k_bond,
         num_layers=int(cfg.get("num_layers") or 6),
         d_edge=int(cfg.get("d_edge") or 64),
         d_bond_vec=int(cfg.get("d_bond_vec") or 16),
         d_edge_vec=int(cfg.get("d_edge_vec") or 24),
         d_edge_quad=int(cfg.get("d_edge_quad") or 16),
         num_fourier_shells=int(cfg.get("num_fourier_shells") or 8),
-        d_ffn=int(cfg.get("d_ffn") or 201),
+        d_ffn=width,
+        use_edge_8shell=cfg.get("use_edge_8shell", True),
+        use_4body_triple=cfg.get("use_4body_triple", True),
         r_max=float(cfg.get("r_max") or 5.5),
         r0_intra=float(cfg.get("r0_intra") or 0.25),
         max_shift=0.50 if cfg.get("max_shift") is None else float(cfg["max_shift"]),
@@ -200,7 +198,24 @@ def run_velocity_verlet_nve(
         f_f64 = (fstd.detach() * model.energy_std.to(dtype=fstd.dtype)).squeeze(0).cpu().numpy().astype(np.float64)
         return pe_f64, f_f64
 
+    def failed_run(step: int) -> dict:
+        # An interrupted trajectory has no full-duration statistics. Avoid
+        # reducing the uninitialized tail of the history buffers.
+        completed = max(0, step - 1)
+        return {
+            "n_atoms": n_atoms, "requested_steps": n_steps, "n_steps": completed,
+            "failed_step": step, "nonfinite_steps": 1, "dt_fs": dt_fs,
+            "sim_time_ps": completed * dt_fs / 1000.0,
+            "energy_drift_slope_mev_per_atom_ps": None,
+            "etot_to_ekin_fluctuation_ratio": None,
+            "max_abs_etot_deviation_mev_per_atom": None,
+        }
+
+    if n_steps < 1 or dt_fs <= 0:
+        raise ValueError("NVE requires a positive step count and time step")
     pe0, f = eval_ef(r)
+    if not (math.isfinite(pe0) and np.isfinite(f).all()):
+        return failed_run(0)
     e_tot_hist = np.empty(n_steps + 1, dtype=np.float64)
     e_kin_hist = np.empty(n_steps + 1, dtype=np.float64)
     e_pot_hist = np.empty(n_steps + 1, dtype=np.float64)
@@ -242,7 +257,6 @@ def run_velocity_verlet_nve(
             guest_omega_deg_ps[step_i] = omega_mag_deg_ps
 
     record_state(0, pe0)
-    nonfinite_steps = 0
     t_wall0 = time.perf_counter()
 
     for s in range(1, n_steps + 1):
@@ -250,8 +264,7 @@ def run_velocity_verlet_nve(
         r_next = r + dt_fs * v_half
         pe_next, f_next = eval_ef(r_next)
         if not (math.isfinite(pe_next) and np.isfinite(f_next).all()):
-            nonfinite_steps += 1
-            break
+            return failed_run(s)
         v = v_half + 0.5 * dt_fs * f_next * inv_m
         r = r_next
         f = f_next
@@ -271,7 +284,7 @@ def run_velocity_verlet_nve(
         "n_steps": n_steps,
         "dt_fs": dt_fs,
         "sim_time_ps": round(n_steps * dt_fs / 1000.0, 3),
-        "nonfinite_steps": nonfinite_steps,
+        "nonfinite_steps": 0,
         "wall_seconds": round(wall_s, 2),
         "steps_per_sec": round(n_steps / wall_s, 2),
         "mean_temperature_K": round(float(np.mean(temp_hist)), 2),
@@ -303,7 +316,7 @@ def run_velocity_verlet_nve(
 
 def main():
     parser = argparse.ArgumentParser(description="Run conservative NVE MD stability & conservation suite for TUCI")
-    parser.add_argument("--output", type=Path, default=REPO_ROOT / "outputs" / "md_eval" / "tuci_nve_md_conservation.json")
+    parser.add_argument("--output", type=Path, default=get_output_dir("md_eval") / "tuci_nve_md_conservation.json")
     parser.add_argument("--buckyball-steps", type=int, default=2000)
     args = parser.parse_args()
 
@@ -317,15 +330,15 @@ def main():
     # 2. MD22 buckyball-catcher (148 atoms)
     md22_root = DEFAULT_MD22_DATA_ROOT
     if not (md22_root / "buckyball-catcher" / "md22_buckyball-catcher.npz").exists():
-        md22_root = REPO_ROOT / "outputs" / "md22_cache"
+        md22_root = get_output_dir("md22_cache")
     bb_coords, bb_z, _, _, bb_split, _, _ = load_md22_official_split(
         data_root=md22_root, molecule="buckyball-catcher", split_seed=123, split_protocol="md22_mace"
     )
     host_idx, guest_idx = verify_host_guest_topology(bb_coords[0], bb_z)
     r0_bb = bb_coords[bb_split.test_idx[0]]
     bb_runs = {
-        "anisotropic_k1_default": REPO_ROOT / "outputs" / "asgf_v10_md22" / "buckyball-catcher_seed0" / "checkpoints" / "best.pt",
-        "anisotropic_k0_atoms_only": REPO_ROOT / "outputs" / "asgf_v10_ablation_md22" / "atoms_only" / "buckyball-catcher_seed0" / "checkpoints" / "best.pt",
+        "anisotropic_k1_default": get_output_dir("md22") / "buckyball-catcher_seed0" / "checkpoints" / "best.pt",
+        "anisotropic_k0_atoms_only": get_output_dir("ablations/md22") / "atoms_only" / "buckyball-catcher_seed0" / "checkpoints" / "best.pt",
     }
     buckyball_results = {}
     for name, ck_path in bb_runs.items():
@@ -334,6 +347,9 @@ def main():
             model, r0_bb, bb_z, device=device, n_steps=args.buckyball_steps, dt_fs=0.5, temp_k=300.0, guest_idx=guest_idx, host_idx=host_idx
         )
         buckyball_results[name] = r
+        if r["nonfinite_steps"]:
+            print(f"[NVE Buckyball | {name}] Nonfinite energy or force at step {r['failed_step']}")
+            continue
         print(
             f"[NVE Buckyball | {name:24s}] {r['sim_time_ps']} ps ({r['steps_per_sec']} step/s) | "
             f"drift={r['energy_drift_slope_mev_per_atom_ps']:+.5f} meV/at/ps | "

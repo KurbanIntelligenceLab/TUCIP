@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 evaluate_spice_s66.py: Reusable zero-shot S66x8 (radial) and S66a8 (angular) evaluator
-for SPICE-trained TUCI / Cloud-IP (ASGFMultiMolV10) checkpoints.
+for SPICE-trained TUCIP (ASGFMultiMolV10) checkpoints.
 
 Protocol:
   1. Loads an isolated/frozen SPICE `best.pt` checkpoint (which stores EMA-averaged weights
@@ -40,16 +40,16 @@ import zipfile
 import numpy as np
 import torch
 
-from tucip.common import KCAL_PER_MOL_TO_EV, SharedForceReferences
+from tucip.common import KCAL_PER_MOL_TO_EV, SharedForceReferences, get_output_dir
 from tucip.data.spice import ASGFMultiMolV10, SYMBOL_TO_Z
 
 EV_TO_KCAL_PER_MOL: float = 1.0 / KCAL_PER_MOL_TO_EV  # 23.06054783061903
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_FROZEN_CKPT = REPO_ROOT / "outputs" / "s66_eval" / "frozen_spice_ep23" / "best_ep23.pt"
-DEFAULT_RADIAL_ZIP = REPO_ROOT / "outputs" / "s66_eval" / "raw_data" / "DESS66x8.zip"
-DEFAULT_ANGULAR_ZIP = REPO_ROOT / "outputs" / "s66_eval" / "raw_data" / "ct200523a_si_003.zip"
-DEFAULT_OUT_DIR = REPO_ROOT / "outputs" / "s66_eval"
+DEFAULT_FROZEN_CKPT = get_output_dir("spice/k1_ep64/spice_full951k_seed0/checkpoints/best.pt")
+DEFAULT_RADIAL_ZIP = get_output_dir("s66_eval") / "raw_data" / "DESS66x8.zip"
+DEFAULT_ANGULAR_ZIP = get_output_dir("s66_eval") / "raw_data" / "ct200523a_si_003.zip"
+DEFAULT_OUT_DIR = get_output_dir("s66_eval")
 
 
 def sha256_path(path: Path) -> str:
@@ -480,7 +480,7 @@ def main():
     parser.add_argument(
         "--source-checkpoint-path",
         type=str,
-        default="outputs/asgf_v10_spice_ep32/spice_full951k_seed0/checkpoints/best.pt",
+        default=None,
     )
     parser.add_argument("--radial-zip", type=Path, default=DEFAULT_RADIAL_ZIP)
     parser.add_argument("--angular-zip", type=Path, default=DEFAULT_ANGULAR_ZIP)
@@ -624,13 +624,13 @@ def main():
 
     result_doc = {
         "checkpoint_identity": {
-            "model": "TUCI / Cloud-IP ASGFMultiMolV10 (k=1, 10-element SPICE-MACE-OFF ~951k)",
+            "model": f"TUCIP (k={model.k_bond}, SPICE-MACE-OFF)",
             "selected_epoch": selected_epoch,
-            "run_stage": "32-epoch warm-cosine continuation from 16-epoch full-951k run (Seed 0, split_seed=123)",
-            "source_checkpoint_path": args.source_checkpoint_path,
+            "run_stage": f"SPICE-MACE-OFF epoch {selected_epoch}",
+            "source_checkpoint_path": args.source_checkpoint_path or args.checkpoint.name,
             "frozen_checkpoint_path": str(args.checkpoint.relative_to(REPO_ROOT))
             if args.checkpoint.is_relative_to(REPO_ROOT)
-            else str(args.checkpoint),
+            else args.checkpoint.name,
             "sha256": ckpt_sha,
             "weights_loaded": "EMA shadow weights + DDP-calibrated per-atom energy_bias saved atomically in best.pt['model']",
             "calibrated_energy_bias_std_per_atom": energy_bias_val,
