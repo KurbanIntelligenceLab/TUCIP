@@ -1,7 +1,7 @@
 {
   "benchmark": "S66x8 Rigid COM Separation (Size-Consistency & Monomer Cloud-Charge Leakage) Test",
   "models_included": [
-    "TUCI / Cloud-IP ASGFMultiMolV10 (SPICE Epoch 23)"
+    "TUCIP ASGFMultiMolV10 (SPICE Epoch 23)"
   ],
   "protocol": {
     "base_geometries": "66 equilibrium (1.00) dimers from BEGDB S66x8.zip",

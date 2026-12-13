@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 evaluate_tuci_s66_separation.py: S66x8 rigid COM separation (size-consistency) and
-intermolecular cloud-charge leakage test for SPICE-trained TUCI (ASGFMultiMolV10, Epoch 23).
+intermolecular cloud-charge leakage test for SPICE-trained TUCIP.
 
 Protocol:
   - Uses the 66 equilibrium (`1.00`) dimer geometries from the original BEGDB S66x8 archive
@@ -9,7 +9,7 @@ Protocol:
   - Rigidly translates monomer B along the A -> B atomic-mass centre-of-mass (COM) unit vector
     so ||COM(B') - COM(A)|| equals 10, 20, 50, and 100 A.
   - Evaluates I = E_AB - E_A - E_B in exact float64 subtraction (eV -> kcal/mol with
-    23.06054783061903) using the frozen Epoch 23 EMA checkpoint (`best_ep23.pt`).
+    23.06054783061903) using the selected EMA checkpoint.
   - Records max |I| and mean |I| over all 66 complexes at each distance, pass/fail against
     `max |I| < 0.01 kcal/mol` at 50 A and 100 A, and per-channel net neutralized cloud charges
     `sum_{m in A} q_tilde_{m,c}` (and scale-weighted `qw_{m,c}`) on monomer A at 100 A.
@@ -38,11 +38,11 @@ from spice_s66 import (
     predict_total_energies_ev_f64,
     sha256_path,
 )
-from tucip.common import SharedForceReferences
+from tucip.common import SharedForceReferences, get_output_dir
 from tucip.data.spice import ASGFMultiMolV10, SYMBOL_TO_Z
 
-DEFAULT_BEGDB_ZIP = REPO_ROOT / "outputs" / "s66_eval" / "raw_data" / "begdb_S66x8.zip"
-DEFAULT_OUT_JSON = REPO_ROOT / "outputs" / "s66_eval" / "s66x8_separation_test.json"
+DEFAULT_BEGDB_ZIP = get_output_dir("s66_eval") / "raw_data" / "begdb_S66x8.zip"
+DEFAULT_OUT_JSON = get_output_dir("s66_eval") / "s66x8_separation_test.json"
 
 # Standard IUPAC / ASE atomic weights (u)
 ATOMIC_MASSES_U: dict[int, float] = {
@@ -327,7 +327,7 @@ def main() -> None:
     wall_s = time.perf_counter() - t0
     out_payload = {
         "benchmark": "S66x8 Rigid COM Separation (Size-Consistency & Monomer Cloud-Charge Leakage) Test",
-        "models_included": [f"TUCI / Cloud-IP ASGFMultiMolV10 (SPICE Epoch {epoch})"],
+        "models_included": [f"TUCIP ASGFMultiMolV10 (SPICE Epoch {epoch})"],
         "protocol": {
             "base_geometries": "66 equilibrium (1.00) dimers from BEGDB S66x8.zip",
             "begdb_archive_sha256": begdb_sha,
@@ -336,8 +336,9 @@ def main() -> None:
             "interaction_formula": "I = E_AB - E_A - E_B (float64 subtraction, EV_TO_KCAL_PER_MOL = 23.06054783061903)",
             "pass_criterion": "max |I| < 0.01 kcal/mol at 50 A and 100 A, decaying with distance",
         },
-        "tuci_ep23": {
-            "checkpoint_path": str(args.checkpoint.relative_to(REPO_ROOT)),
+        f"tuci_ep{epoch}": {
+            "checkpoint_path": str(args.checkpoint.relative_to(REPO_ROOT))
+            if args.checkpoint.is_relative_to(REPO_ROOT) else args.checkpoint.name,
             "checkpoint_sha256": ckpt_sha,
             "selected_epoch": epoch,
             "local_cutoff_r_max_ang": float(model.r_max),
@@ -380,8 +381,8 @@ def main() -> None:
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(out_payload, indent=2) + "\n", encoding="utf-8")
     print(f"Saved: {args.out_json}")
-    print(json.dumps(out_payload["tuci_ep23"]["summary_by_com_distance"], indent=2))
-    print(json.dumps(out_payload["tuci_ep23"]["monomer_A_cloud_charge_leakage_at_100A_summary"], indent=2))
+    print(json.dumps(out_payload[f"tuci_ep{epoch}"]["summary_by_com_distance"], indent=2))
+    print(json.dumps(out_payload[f"tuci_ep{epoch}"]["monomer_A_cloud_charge_leakage_at_100A_summary"], indent=2))
 
 
 if __name__ == "__main__":

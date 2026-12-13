@@ -1284,7 +1284,7 @@ if _HAS_TRITON:
 
     @triton.jit
     def _inv3x3_tl(s00, s01, s02, s10, s11, s12, s20, s21, s22):
-        # Cofactors C_{ij} of S; A = S^{-1} = C^T / det(S)
+        # Cofactors C of S. A = C^T / max(det(S), 1e-8) is the inverse above the floor.
         c00 = s11 * s22 - s12 * s21
         c01 = s12 * s20 - s10 * s22
         c02 = s10 * s21 - s11 * s20
@@ -1301,8 +1301,35 @@ if _HAS_TRITON:
         a00 = c00 * inv_d; a01 = c10 * inv_d; a02 = c20 * inv_d
         a10 = c01 * inv_d; a11 = c11 * inv_d; a12 = c21 * inv_d
         a20 = c02 * inv_d; a21 = c12 * inv_d; a22 = c22 * inv_d
-        return det_safe, a00, a01, a02, a10, a11, a12, a20, a21, a22
+        return det_safe, det < 1e-8, a00, a01, a02, a10, a11, a12, a20, a21, a22
 
+
+    @triton.jit
+    def _cofactor_jvp_tl(s, u):
+        # Row-wise cross product rule for the 3x3 cofactor matrix.
+        a, b, c, d, e, f, g, h, i = s
+        A, B, C, D, E, F, G, H, I = u
+        return (
+            E*i + e*I - F*h - f*H, F*g + f*G - D*i - d*I, D*h + d*H - E*g - e*G,
+            C*h + c*H - B*i - b*I, A*i + a*I - C*g - c*G, B*g + b*G - A*h - a*H,
+            B*f + b*F - C*e - c*E, C*d + c*D - A*f - a*F, A*e + a*E - B*d - b*D,
+        )
+
+    @triton.jit
+    def _solve_matrix_grad_tl(s, a, p, q, d, gp, gl, gt, floored):
+        # Above the floor: gl A^T + gt I - (A^T gp) p^T.
+        # Below: the denominator and log determinant are constant, but the
+        # adjugate is still quadratic. Differentiate it without dividing by det.
+        dx, dy, dz = d
+        gpx, gpy, gpz = gp
+        h = _cofactor_jvp_tl(s, (dx*gpx, dx*gpy, dx*gpz, dy*gpx, dy*gpy, dy*gpz, dz*gpx, dz*gpy, dz*gpz))
+        out = ()
+        for i in tl.static_range(3):
+            for j in tl.static_range(3):
+                diag = gt if i == j else 0.0
+                exact = gl * a[3*j+i] + diag - q[i] * p[j]
+                out += (tl.where(floored, h[3*i+j] * 1e8 + diag, exact),)
+        return out
 
     @triton.jit
     def _spd3x3_solve_fwd_kernel(S_ptr, d_ptr, p_ptr, ldet_ptr, tr_ptr, N, BLOCK: tl.constexpr):
@@ -1324,7 +1351,7 @@ if _HAS_TRITON:
         dy = tl.load(d_ptr + db + 1, mask=m, other=0.0).to(tl.float32)
         dz = tl.load(d_ptr + db + 2, mask=m, other=0.0).to(tl.float32)
 
-        det_s, a00, a01, a02, a10, a11, a12, a20, a21, a22 = _inv3x3_tl(s00, s01, s02, s10, s11, s12, s20, s21, s22)
+        det_s, _, a00, a01, a02, a10, a11, a12, a20, a21, a22 = _inv3x3_tl(s00, s01, s02, s10, s11, s12, s20, s21, s22)
         tl.store(p_ptr + db + 0, a00 * dx + a01 * dy + a02 * dz, mask=m)
         tl.store(p_ptr + db + 1, a10 * dx + a11 * dy + a12 * dz, mask=m)
         tl.store(p_ptr + db + 2, a20 * dx + a21 * dy + a22 * dz, mask=m)
@@ -1360,7 +1387,7 @@ if _HAS_TRITON:
         gl = tl.load(gl_ptr + offs, mask=m, other=0.0).to(tl.float32)
         gt = tl.load(gt_ptr + offs, mask=m, other=0.0).to(tl.float32)
 
-        _, a00, a01, a02, a10, a11, a12, a20, a21, a22 = _inv3x3_tl(s00, s01, s02, s10, s11, s12, s20, s21, s22)
+        _, floored, a00, a01, a02, a10, a11, a12, a20, a21, a22 = _inv3x3_tl(s00, s01, s02, s10, s11, s12, s20, s21, s22)
         px = a00 * dx + a01 * dy + a02 * dz
         py = a10 * dx + a11 * dy + a12 * dz
         pz = a20 * dx + a21 * dy + a22 * dz
@@ -1374,16 +1401,19 @@ if _HAS_TRITON:
         tl.store(dd_ptr + db + 1, qy, mask=m)
         tl.store(dd_ptr + db + 2, qz, mask=m)
 
-        # dS = gl * A^T + gt * I - q p^T
-        tl.store(dS_ptr + sb + 0, gl * a00 + gt - qx * px, mask=m)
-        tl.store(dS_ptr + sb + 1, gl * a10 - qx * py, mask=m)
-        tl.store(dS_ptr + sb + 2, gl * a20 - qx * pz, mask=m)
-        tl.store(dS_ptr + sb + 3, gl * a01 - qy * px, mask=m)
-        tl.store(dS_ptr + sb + 4, gl * a11 + gt - qy * py, mask=m)
-        tl.store(dS_ptr + sb + 5, gl * a21 - qy * pz, mask=m)
-        tl.store(dS_ptr + sb + 6, gl * a02 - qz * px, mask=m)
-        tl.store(dS_ptr + sb + 7, gl * a12 - qz * py, mask=m)
-        tl.store(dS_ptr + sb + 8, gl * a22 + gt - qz * pz, mask=m)
+        gs00, gs01, gs02, gs10, gs11, gs12, gs20, gs21, gs22 = _solve_matrix_grad_tl(
+            (s00, s01, s02, s10, s11, s12, s20, s21, s22), (a00, a01, a02, a10, a11, a12, a20, a21, a22),
+            (px, py, pz), (qx, qy, qz), (dx, dy, dz), (gpx, gpy, gpz), gl, gt, floored,
+        )
+        tl.store(dS_ptr + sb + 0, gs00, mask=m)
+        tl.store(dS_ptr + sb + 1, gs01, mask=m)
+        tl.store(dS_ptr + sb + 2, gs02, mask=m)
+        tl.store(dS_ptr + sb + 3, gs10, mask=m)
+        tl.store(dS_ptr + sb + 4, gs11, mask=m)
+        tl.store(dS_ptr + sb + 5, gs12, mask=m)
+        tl.store(dS_ptr + sb + 6, gs20, mask=m)
+        tl.store(dS_ptr + sb + 7, gs21, mask=m)
+        tl.store(dS_ptr + sb + 8, gs22, mask=m)
 
 
     @triton.jit
@@ -1430,7 +1460,7 @@ if _HAS_TRITON:
         gpz = tl.load(gp_ptr + db + 2, mask=m, other=0.0).to(tl.float32)
         gl = tl.load(gl_ptr + offs, mask=m, other=0.0).to(tl.float32)
 
-        _, a00, a01, a02, a10, a11, a12, a20, a21, a22 = _inv3x3_tl(s00, s01, s02, s10, s11, s12, s20, s21, s22)
+        _, floored, a00, a01, a02, a10, a11, a12, a20, a21, a22 = _inv3x3_tl(s00, s01, s02, s10, s11, s12, s20, s21, s22)
         # p = A d
         px = a00 * dx + a01 * dy + a02 * dz
         py = a10 * dx + a11 * dy + a12 * dz
@@ -1456,15 +1486,6 @@ if _HAS_TRITON:
         zy = a01 * utqx + a11 * utqy + a21 * utqz
         zz = a02 * utqx + a12 * utqy + a22 * utqz
 
-        tl.store(dgp_ptr + db + 0, rx, mask=m)
-        tl.store(dgp_ptr + db + 1, ry, mask=m)
-        tl.store(dgp_ptr + db + 2, rz, mask=m)
-        tl.store(dgl_ptr + offs, u00 * a00 + u01 * a10 + u02 * a20 + u10 * a01 + u11 * a11 + u12 * a21 + u20 * a02 + u21 * a12 + u22 * a22, mask=m)
-        tl.store(dgt_ptr + offs, u00 + u11 + u22, mask=m)
-        tl.store(dd2_ptr + db + 0, -zx, mask=m)
-        tl.store(dd2_ptr + db + 1, -zy, mask=m)
-        tl.store(dd2_ptr + db + 2, -zz, mask=m)
-
         # K = B @ U_S^T @ B = (A @ U_S @ A)^T: first M = U_S @ A, then N_mat = A @ M, then K = N_mat^T
         m00 = u00 * a00 + u01 * a10 + u02 * a20
         m01 = u00 * a01 + u01 * a11 + u02 * a21
@@ -1486,16 +1507,36 @@ if _HAS_TRITON:
         n21 = a20 * m01 + a21 * m11 + a22 * m21
         n22 = a20 * m02 + a21 * m12 + a22 * m22
 
-        # dS2_{ij} = -gl * n_{ji} - q_i * r_j + z_i * p_j
-        tl.store(dS2_ptr + sb + 0, -gl * n00 - qx * rx + zx * px, mask=m)
-        tl.store(dS2_ptr + sb + 1, -gl * n10 - qx * ry + zx * py, mask=m)
-        tl.store(dS2_ptr + sb + 2, -gl * n20 - qx * rz + zx * pz, mask=m)
-        tl.store(dS2_ptr + sb + 3, -gl * n01 - qy * rx + zy * px, mask=m)
-        tl.store(dS2_ptr + sb + 4, -gl * n11 - qy * ry + zy * py, mask=m)
-        tl.store(dS2_ptr + sb + 5, -gl * n21 - qy * rz + zy * pz, mask=m)
-        tl.store(dS2_ptr + sb + 6, -gl * n02 - qz * rx + zz * px, mask=m)
-        tl.store(dS2_ptr + sb + 7, -gl * n12 - qz * ry + zz * py, mask=m)
-        tl.store(dS2_ptr + sb + 8, -gl * n22 - qz * rz + zz * pz, mask=m)
+        # The ordinary solve derivative applies only where the floor is inactive.
+        # For a floored determinant, dA[U] = D cof(S)[U]^T / 1e-8.
+        s = (s00, s01, s02, s10, s11, s12, s20, s21, s22)
+        u = (u00, u01, u02, u10, u11, u12, u20, u21, u22)
+        a = (a00, a01, a02, a10, a11, a12, a20, a21, a22)
+        d = (dx, dy, dz)
+        ud = (udx, udy, udz)
+        gp = (gpx, gpy, gpz)
+        p = (px, py, pz)
+        q = (qx, qy, qz)
+        r = (rx, ry, rz)
+        z = (zx, zy, zz)
+        n = (n00, n01, n02, n10, n11, n12, n20, n21, n22)
+        h = _cofactor_jvp_tl(s, u)
+        h1 = _cofactor_jvp_tl(u, (dx*gpx, dx*gpy, dx*gpz, dy*gpx, dy*gpy, dy*gpz, dz*gpx, dz*gpy, dz*gpz))
+        h2 = _cofactor_jvp_tl(s, (udx*gpx, udx*gpy, udx*gpz, udy*gpx, udy*gpy, udy*gpz, udz*gpx, udz*gpy, udz*gpz))
+        dgl = u00*a00 + u01*a10 + u02*a20 + u10*a01 + u11*a11 + u12*a21 + u20*a02 + u21*a12 + u22*a22
+        tl.store(dgl_ptr + offs, tl.where(floored, 0.0, dgl), mask=m)
+        tl.store(dgt_ptr + offs, u00 + u11 + u22, mask=m)
+        for i in tl.static_range(3):
+            fp = 0.0
+            fd = 0.0
+            for j in tl.static_range(3):
+                fp += a[3*i+j] * ud[j] + 1e8 * h[3*j+i] * d[j]
+                fd += 1e8 * h[3*i+j] * gp[j]
+                ds = -gl * n[3*j+i] - q[i] * r[j] + z[i] * p[j]
+                fs = 1e8 * (h1[3*i+j] + h2[3*i+j])
+                tl.store(dS2_ptr + sb + 3*i+j, tl.where(floored, fs, ds), mask=m)
+            tl.store(dgp_ptr + db + i, tl.where(floored, fp, r[i]), mask=m)
+            tl.store(dd2_ptr + db + i, tl.where(floored, fd, -z[i]), mask=m)
 
     @triton.jit
     def _geom_scalars_fwd_kernel(mu_ptr, mu0_ptr, S_ptr, out_ptr, M, BLOCK: tl.constexpr):
@@ -1557,7 +1598,8 @@ if _HAS_TRITON:
         s20 = tl.load(S_ptr + sb + 6, mask=m, other=0.0).to(tl.float32)
         s21 = tl.load(S_ptr + sb + 7, mask=m, other=0.0).to(tl.float32)
         s22 = tl.load(S_ptr + sb + 8, mask=m, other=1.0).to(tl.float32)
-        _, a00, a01, a02, a10, a11, a12, a20, a21, a22 = _inv3x3_tl(s00, s01, s02, s10, s11, s12, s20, s21, s22)
+        _, floored, a00, a01, a02, a10, a11, a12, a20, a21, a22 = _inv3x3_tl(s00, s01, s02, s10, s11, s12, s20, s21, s22)
+        gl = tl.where(floored, 0.0, gl)
 
         tl.store(dS_ptr + sb + 0, gl * a00 + gt, mask=m)
         tl.store(dS_ptr + sb + 1, gl * a10, mask=m)
@@ -1618,9 +1660,10 @@ if _HAS_TRITON:
         u21 = tl.load(uS_ptr + sb + 7, mask=m, other=0.0).to(tl.float32)
         u22 = tl.load(uS_ptr + sb + 8, mask=m, other=0.0).to(tl.float32)
 
-        _, a00, a01, a02, a10, a11, a12, a20, a21, a22 = _inv3x3_tl(s00, s01, s02, s10, s11, s12, s20, s21, s22)
+        _, floored, a00, a01, a02, a10, a11, a12, a20, a21, a22 = _inv3x3_tl(s00, s01, s02, s10, s11, s12, s20, s21, s22)
+        gl = tl.where(floored, 0.0, gl)
         tl.store(dg_ptr + vb + 0, u00 + u11 + u22, mask=m)
-        tl.store(dg_ptr + vb + 1, u00 * a00 + u01 * a10 + u02 * a20 + u10 * a01 + u11 * a11 + u12 * a21 + u20 * a02 + u21 * a12 + u22 * a22, mask=m)
+        tl.store(dg_ptr + vb + 1, tl.where(floored, 0.0, u00 * a00 + u01 * a10 + u02 * a20 + u10 * a01 + u11 * a11 + u12 * a21 + u20 * a02 + u21 * a12 + u22 * a22), mask=m)
         tl.store(dg_ptr + vb + 2, 2.0 * (dx * dux + dy * duy + dz * duz), mask=m)
 
         m00 = u00 * a00 + u01 * a10 + u02 * a20
@@ -2455,7 +2498,7 @@ if _HAS_TRITON:
         s10 = i10 + j10; s11 = i11 + j11; s12 = i12 + j12
         s20 = i20 + j20; s21 = i21 + j21; s22 = i22 + j22
 
-        det_s, a00, a01, a02, a10, a11, a12, a20, a21, a22 = _inv3x3_tl(
+        det_s, _, a00, a01, a02, a10, a11, a12, a20, a21, a22 = _inv3x3_tl(
             s00, s01, s02, s10, s11, s12, s20, s21, s22
         )
         px = a00 * dx + a01 * dy + a02 * dz
@@ -2540,7 +2583,7 @@ if _HAS_TRITON:
         s10 = i10 + j10; s11 = i11 + j11; s12 = i12 + j12
         s20 = i20 + j20; s21 = i21 + j21; s22 = i22 + j22
 
-        det_s, a00, a01, a02, a10, a11, a12, a20, a21, a22 = _inv3x3_tl(
+        det_s, floored, a00, a01, a02, a10, a11, a12, a20, a21, a22 = _inv3x3_tl(
             s00, s01, s02, s10, s11, s12, s20, s21, s22
         )
         px = a00 * dx + a01 * dy + a02 * dz
@@ -2575,10 +2618,10 @@ if _HAS_TRITON:
         tl.store(dd_ptr + vb + 1, qy + gm * py, mask=m)
         tl.store(dd_ptr + vb + 2, qz + gm * pz, mask=m)
 
-        # gS = gldet * A^T + gtr * I - q (x) p
-        gs00 = gldet * a00 + gtr - qx * px; gs01 = gldet * a10 - qx * py; gs02 = gldet * a20 - qx * pz
-        gs10 = gldet * a01 - qy * px;       gs11 = gldet * a11 + gtr - qy * py; gs12 = gldet * a21 - qy * pz
-        gs20 = gldet * a02 - qz * px;       gs21 = gldet * a12 - qz * py;       gs22 = gldet * a22 + gtr - qz * pz
+        gs00, gs01, gs02, gs10, gs11, gs12, gs20, gs21, gs22 = _solve_matrix_grad_tl(
+            (s00, s01, s02, s10, s11, s12, s20, s21, s22), (a00, a01, a02, a10, a11, a12, a20, a21, a22),
+            (px, py, pz), (qx, qy, qz), (dx, dy, dz), (gpx, gpy, gpz), gldet, gtr, floored,
+        )
 
         uu00 = ux * ux; uu01 = ux * uy; uu02 = ux * uz
         uu11 = uy * uy; uu12 = uy * uz; uu22 = uz * uz
@@ -4330,7 +4373,8 @@ if _HAS_TRITON:
         s00 = tl.load(S_ptr + sb + 0).to(tl.float32); s01 = tl.load(S_ptr + sb + 1).to(tl.float32); s02 = tl.load(S_ptr + sb + 2).to(tl.float32)
         s10 = tl.load(S_ptr + sb + 3).to(tl.float32); s11 = tl.load(S_ptr + sb + 4).to(tl.float32); s12 = tl.load(S_ptr + sb + 5).to(tl.float32)
         s20 = tl.load(S_ptr + sb + 6).to(tl.float32); s21 = tl.load(S_ptr + sb + 7).to(tl.float32); s22 = tl.load(S_ptr + sb + 8).to(tl.float32)
-        _, a00, a01, a02, a10, a11, a12, a20, a21, a22 = _inv3x3_tl(s00, s01, s02, s10, s11, s12, s20, s21, s22)
+        _, floored, a00, a01, a02, a10, a11, a12, a20, a21, a22 = _inv3x3_tl(s00, s01, s02, s10, s11, s12, s20, s21, s22)
+        gl = tl.where(floored, 0.0, gl)
         tl.store(dS_ptr + sb + 0 + offs_s, gl * a00 + gt, mask=m0); tl.store(dS_ptr + sb + 1 + offs_s, gl * a10, mask=m0); tl.store(dS_ptr + sb + 2 + offs_s, gl * a20, mask=m0)
         tl.store(dS_ptr + sb + 3 + offs_s, gl * a01, mask=m0);      tl.store(dS_ptr + sb + 4 + offs_s, gl * a11 + gt, mask=m0); tl.store(dS_ptr + sb + 5 + offs_s, gl * a21, mask=m0)
         tl.store(dS_ptr + sb + 6 + offs_s, gl * a02, mask=m0);      tl.store(dS_ptr + sb + 7 + offs_s, gl * a12, mask=m0);      tl.store(dS_ptr + sb + 8 + offs_s, gl * a22 + gt, mask=m0)
@@ -4899,7 +4943,7 @@ def sym_traceless(M: torch.Tensor) -> torch.Tensor:
 
 
 def batch_3x3_inv_and_det(A: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-    """Vectorized analytical 3x3 cofactor matrix inversion and clamped determinant (min=1e-8)."""
+    """Return the regularized adjugate quotient and floored determinant."""
     C = torch.linalg.cross(A.roll(-1, dims=-2), A.roll(-2, dims=-2), dim=-1)
     det = torch.sum(A[..., 0, :] * C[..., 0, :], dim=-1)
     det_safe = det.clamp(min=1e-8)
@@ -6218,12 +6262,18 @@ def r3_csr_node_edge_sum_mul(a_node: torch.Tensor, b_edge: torch.Tensor, graph: 
     dims = (dim,) if isinstance(dim, int) else tuple(dim)
     return _R3CSRNodeEdgeSumMul.apply(a_node, b_edge, graph, is_src, dims)
 
-def _inv3x3_torch(S: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+def _inv3x3_torch(S: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     C = torch.linalg.cross(S.roll(-1, dims=-2), S.roll(-2, dims=-2), dim=-1)
     det = torch.sum(S[..., 0, :] * C[..., 0, :], dim=-1)
     det_safe = det.clamp(min=1e-8)
     A = C.transpose(-1, -2) / det_safe.unsqueeze(-1).unsqueeze(-1)
-    return A, det_safe
+    return A, det_safe, det < 1e-8
+
+
+def _cofactor_jvp(S: torch.Tensor, U: torch.Tensor) -> torch.Tensor:
+    """Directional derivative of the 3x3 cofactor matrix, also valid at rank loss."""
+    return (torch.linalg.cross(U.roll(-1, -2), S.roll(-2, -2), dim=-1)
+            + torch.linalg.cross(S.roll(-1, -2), U.roll(-2, -2), dim=-1))
 
 
 class _SPD3x3SolveBwd(torch.autograd.Function):
@@ -6238,13 +6288,16 @@ class _SPD3x3SolveBwd(torch.autograd.Function):
             dd = torch.empty_like(d_c)
             _spd3x3_solve_bwd1_kernel[(triton.cdiv(N, 128),)](gp_c, gl_c, gt_c, S_c, d_c, dS, dd, N, BLOCK=128)
             return dS, dd
-        A, _ = _inv3x3_torch(S)
+        A, _, floored = _inv3x3_torch(S)
         B = A.transpose(-1, -2)
         p = torch.bmm(A, d.unsqueeze(-1)).squeeze(-1)
         q = torch.bmm(B, gp.unsqueeze(-1)).squeeze(-1)
         eye = torch.eye(3, device=S.device, dtype=S.dtype).unsqueeze(0)
         dS = gl[:, None, None] * B + gt[:, None, None] * eye - q.unsqueeze(-1) * p.unsqueeze(-2)
-        return dS, q
+        # With constant denominator, dS is the cofactor differential at d gp^T.
+        outer = d.unsqueeze(-1) * gp.unsqueeze(-2)
+        sat = gt[:, None, None] * eye + 1e8 * _cofactor_jvp(S, outer)
+        return torch.where(floored[:, None, None], sat, dS), q
 
     @staticmethod
     def backward(ctx, uS: torch.Tensor, ud: torch.Tensor):
@@ -6265,7 +6318,7 @@ class _SPD3x3SolveBwd(torch.autograd.Function):
                 uS_c, ud_c, gp_c, gl_c, S_c, d_c, dgp, dgl, dgt, dS2, dd2, N, BLOCK=128
             )
             return dgp, dgl, dgt, dS2, dd2
-        A, _ = _inv3x3_torch(S)
+        A, _, floored = _inv3x3_torch(S)
         B = A.transpose(-1, -2)
         p = torch.bmm(A, d.unsqueeze(-1)).squeeze(-1)
         q = torch.bmm(B, gp.unsqueeze(-1)).squeeze(-1)
@@ -6277,7 +6330,13 @@ class _SPD3x3SolveBwd(torch.autograd.Function):
         dgt = uS_in[:, 0, 0] + uS_in[:, 1, 1] + uS_in[:, 2, 2]
         K = torch.bmm(torch.bmm(A, uS_in), A).transpose(-1, -2)
         dS2 = -gl[:, None, None] * K - q.unsqueeze(-1) * r.unsqueeze(-2) + z.unsqueeze(-1) * p.unsqueeze(-2)
-        return r, dgl, dgt, dS2, -z
+        h = 1e8 * _cofactor_jvp(S, uS_in)
+        sat_gp = (A @ ud_in.unsqueeze(-1) + h.transpose(-1, -2) @ d.unsqueeze(-1)).squeeze(-1)
+        sat_d = (h @ gp.unsqueeze(-1)).squeeze(-1)
+        sat_S = 1e8 * (_cofactor_jvp(uS_in, d.unsqueeze(-1) * gp.unsqueeze(-2))
+                       + _cofactor_jvp(S, ud_in.unsqueeze(-1) * gp.unsqueeze(-2)))
+        return (torch.where(floored[:, None], sat_gp, r), dgl.masked_fill(floored, 0), dgt,
+                torch.where(floored[:, None, None], sat_S, dS2), torch.where(floored[:, None], sat_d, -z))
 
 
 class _SPD3x3Solve(torch.autograd.Function):
@@ -6292,7 +6351,7 @@ class _SPD3x3Solve(torch.autograd.Function):
             tr = torch.empty(N, device=S.device, dtype=S.dtype)
             _spd3x3_solve_fwd_kernel[(triton.cdiv(N, 128),)](S_c, d_c, p, ldet, tr, N, BLOCK=128)
             return p, ldet, tr
-        A, det_s = _inv3x3_torch(S)
+        A, det_s, _ = _inv3x3_torch(S)
         p = torch.bmm(A, d.unsqueeze(-1)).squeeze(-1)
         tr = S[:, 0, 0] + S[:, 1, 1] + S[:, 2, 2]
         return p, torch.log(det_s), tr
@@ -6309,7 +6368,7 @@ class _SPD3x3Solve(torch.autograd.Function):
 
 
 def fused_spd3x3_solve_logdet_tr(S: torch.Tensor, d: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-    """Returns (S^{-1} d, log(det(S)), tr(S)) in 1 fused kernel with exact analytical double-backward."""
+    """Return (adj(S) d / D, log D, tr(S)) for D = max(det(S), 1e-8)."""
     return _SPD3x3Solve.apply(S, d)
 
 class _GeomScalarsBwd(torch.autograd.Function):
@@ -6327,7 +6386,8 @@ class _GeomScalarsBwd(torch.autograd.Function):
         gt, gl, gd = g[:, 0], g[:, 1], g[:, 2]
         disp = mu - mu0
         dmu = (2.0 * gd).unsqueeze(-1) * disp
-        A, _ = _inv3x3_torch(S)
+        A, _, floored = _inv3x3_torch(S)
+        gl = gl.masked_fill(floored, 0)
         eye = torch.eye(3, device=S.device, dtype=S.dtype).unsqueeze(0)
         dS = gl[:, None, None] * A.transpose(-1, -2) + gt[:, None, None] * eye
         return dmu, -dmu, dS
@@ -6354,10 +6414,11 @@ class _GeomScalarsBwd(torch.autograd.Function):
         disp = mu - mu0
         du = umu_in - umu0_in
         dmu2 = (2.0 * gd).unsqueeze(-1) * du
-        A, _ = _inv3x3_torch(S)
+        A, _, floored = _inv3x3_torch(S)
+        gl = gl.masked_fill(floored, 0)
         B = A.transpose(-1, -2)
         dgt = uS_in[:, 0, 0] + uS_in[:, 1, 1] + uS_in[:, 2, 2]
-        dgl = torch.sum(uS_in * B, dim=(-2, -1))
+        dgl = torch.sum(uS_in * B, dim=(-2, -1)).masked_fill(floored, 0)
         dgd = 2.0 * torch.sum(disp * du, dim=-1)
         dg = torch.stack([dgt, dgl, dgd], dim=-1)
         dS2 = -gl[:, None, None] * torch.bmm(torch.bmm(A, uS_in), A).transpose(-1, -2)
@@ -6374,7 +6435,7 @@ class _GeomScalars(torch.autograd.Function):
             out = torch.empty((M, 3), device=mu.device, dtype=mu.dtype)
             _geom_scalars_fwd_kernel[(triton.cdiv(M, 128),)](mu_c, mu0_c, S_c, out, M, BLOCK=128)
             return out
-        _, det_s = _inv3x3_torch(S)
+        _, det_s, _ = _inv3x3_torch(S)
         tr = S[:, 0, 0] + S[:, 1, 1] + S[:, 2, 2]
         disp = mu - mu0
         return torch.stack([tr, torch.log(det_s), torch.sum(disp * disp, dim=-1)], dim=-1)
@@ -8149,17 +8210,32 @@ class _AlgebraicMsgHeadAttnSingleBwd(torch.autograd.Function):
         dfv_c = torch.zeros((E, fv_dim), device=dev, dtype=dt) if dfv is None else dfv.contiguous()
         dfq_c = torch.zeros((E, fq_dim), device=dev, dtype=dt) if dfq is None else dfq.contiguous()
         dswi = torch.empty((E, D_IN), device=dev, dtype=dt)
-        dattn = torch.zeros_like(at_c)
         cols_per_h = (d_s + fv_dim + fq_dim) // H
-        BM = 64
-        BN = 64
-        _alg_msg_head_bwd_kernel[(triton.cdiv(E, BM), triton.cdiv(D_IN, BN))](
-            dfs_c, dfv_c, dfq_c,
-            swi_c, w_perm, b_perm, col_perm, at_c,
-            dswi, dattn,
-            E, D_IN=D_IN, D_S=d_s, FV_DIM=fv_dim, FQ_DIM=fq_dim,
-            H=H, COLS_PER_H=cols_per_h, BM=BM, BN=BN, BC=32, num_warps=4,
-        )
+        if E >= 16384:
+            dattn = torch.empty_like(at_c)
+            w_perm_t = w_perm.t()
+            TILE = 16384
+            for e0 in range(0, E, TILE):
+                e1 = min(e0 + TILE, E)
+                et = e1 - e0
+                dy_t = torch.cat([dfs_c[e0:e1], dfv_c[e0:e1], dfq_c[e0:e1]], dim=-1).index_select(1, col_perm)
+                raw_t = torch.addmm(b_perm, swi_c[e0:e1], w_perm_t)
+                dattn[e0:e1] = (dy_t * raw_t).view(et, H, cols_per_h).sum(dim=-1)
+                del raw_t
+                dy_t.view(et, H, cols_per_h).mul_(at_c[e0:e1].unsqueeze(-1))
+                torch.mm(dy_t, w_perm, out=dswi[e0:e1])
+                del dy_t
+        else:
+            dattn = torch.zeros_like(at_c)
+            BM = 64
+            BN = 64
+            _alg_msg_head_bwd_kernel[(triton.cdiv(E, BM), triton.cdiv(D_IN, BN))](
+                dfs_c, dfv_c, dfq_c,
+                swi_c, w_perm, b_perm, col_perm, at_c,
+                dswi, dattn,
+                E, D_IN=D_IN, D_S=d_s, FV_DIM=fv_dim, FQ_DIM=fq_dim,
+                H=H, COLS_PER_H=cols_per_h, BM=BM, BN=BN, BC=32, num_warps=4,
+            )
         return (dswi, dattn, *nones)
 
 

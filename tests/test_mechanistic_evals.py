@@ -219,3 +219,45 @@ def test_velocity_verlet_symplectic_order(device: torch.device) -> None:
     assert r_dt05["nonfinite_steps"] == 0 and r_dt025["nonfinite_steps"] == 0
     ratio = r_dt05["total_energy_std_mev_per_atom"] / max(r_dt025["total_energy_std_mev_per_atom"], 1e-12)
     assert ratio > 2.8, f"Expected O(dt^2) ~4x total-energy fluctuation reduction when halving dt, got {ratio:.2f}x"
+
+
+def test_incomplete_dynamics_metrics():
+    from nvt_ac_ala3 import histogram_errors, run_batched_baoab_nvt
+
+    class InterruptedModel:
+        per_element_ref = torch.zeros(10)
+        energy_std = torch.tensor(1.0)
+        energy_mean = torch.tensor(0.0)
+        calls = 0
+
+        def __call__(self, positions, *args, **kwargs):
+            self.calls += 1
+            energy = 0.0 if self.calls <= 2 else float("nan")
+            return torch.tensor([energy]), torch.zeros_like(positions)
+
+    r = np.array([[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]])
+    run = run_velocity_verlet_nve(InterruptedModel(), r, np.array([8, 1, 1]), torch.device("cpu"), 10)
+    assert run["nonfinite_steps"] == 1 and run["failed_step"] == 2
+    assert run["n_steps"] == 1 and run["requested_steps"] == 10
+    assert run["energy_drift_slope_mev_per_atom_ps"] is None
+
+    rows = {"hr_per_replica": [[1., 0.], [0., 0.]], "equilibrated_hist_frames": [1, 0]}
+    scores = histogram_errors(rows, np.array([1., 0.]), 1.0)
+    assert scores["hr_mae_per_replica"] == [0., None]
+    assert scores["hr_mae_mean"] is None and scores["hr_mae_pooled"] is None
+
+    class FailingForce(InterruptedModel):
+        def __call__(self, positions, *args, **kwargs):
+            self.calls += 1
+            forces = torch.zeros_like(positions)
+            if self.calls == 3:
+                forces[0, 0, 0] = float("nan")
+            return torch.zeros(len(positions)), forces
+
+    short = run_batched_baoab_nvt(
+        FailingForce(), np.stack([r, r]), np.array([8, 1, 1]),
+        np.array([0]), np.array([1]), np.array([1.0]), np.linspace(0, 4, 41),
+        torch.device("cpu"), n_steps=2, dt_fs=0.001, sample_stride=20, equil_steps=0,
+    )
+    assert short["stable_count"] == 1
+    assert short["equilibrated_hist_frames"] == [0, 0]

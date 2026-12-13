@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Evaluate the three trained Cloud-IP (ASGF v10) Chignolin checkpoints on the official
+Evaluate the three trained TUCIP (ASGF v10) Chignolin checkpoints on the official
 1,909-frame held-out test set ('lsrm_712', split_seed=1), bin held-out conformations
 by the two published Chignolin backbone hydrogen-bond distances:
   - x: d(Asp3 O - Gly7 N)  [0-based atom indices 55 - 99]

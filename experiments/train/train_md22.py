@@ -26,8 +26,6 @@ from tucip.model import TUCIP as ASGFv10
 from tucip.data.md22 import (
     DEFAULT_MD22_DATA_ROOT,
     MACE_MD22_REFERENCE_MAE,
-    MD22_BATCH_SIZE,
-    MD22_CHECKPOINT_ODE,
     MD22_EFFECTIVE_BATCH,
     MD22_MOLECULES,
     MD22_N_ATOMS,
@@ -80,16 +78,18 @@ def train_md22(
     num_quad_channels: int = 32,
     num_oct_channels: int = 16,
     k_bond_splats: int | None = None,
-    num_layers: int = 5,
+    num_layers: int = 6,
     d_bond_vec: int = 16,
     num_ode_steps: int = 2,
     steps_per_stage: int = 3,
     num_fourier_shells: int = 8,
-    d_ffn: int = 322,
+    d_ffn: int = 201,
     r_max: float = 5.5,
     r0_intra: float = 0.25,
     max_shift: float = 0.50,
     overlap_features: bool = True,
+    use_edge_8shell: bool = True,
+    use_4body_triple: bool = True,
     anisotropic: bool = True,
     variant: str | None = None,
     long_range: bool = True,
@@ -177,19 +177,13 @@ def train_md22(
     )
 
     if batch_size is None or batch_size <= 0:
-        batch_size = (
-            MD22_V6_BATCH_SIZE[molecule]
-            if model_version in ("v10", "v9", "v8", "v7", "v6")
-            else MD22_BATCH_SIZE[molecule]
-        )
+        batch_size = MD22_V6_BATCH_SIZE[molecule]
     if accum_steps is None or accum_steps <= 0:
         accum_steps = max(MD22_EFFECTIVE_BATCH // batch_size, 1)
     if epochs <= 0:
         epochs = md22_default_epochs(molecule, len(energies_ev))
     if checkpoint_ode is None:
-        checkpoint_ode = (
-            False if model_version in ("v10", "v9", "v8", "v7", "v6") else MD22_CHECKPOINT_ODE[molecule]
-        )
+        checkpoint_ode = False
 
     sched_total_epochs = int(schedule_epochs) if schedule_epochs is not None else int(epochs)
     s2_mult = resolve_stage2_energy_mult(recipe, stage2_energy_mult)
@@ -228,8 +222,8 @@ def train_md22(
         v_chan = 72 if num_vec_channels is None else num_vec_channels
         q_chan = num_quad_channels
         kb = 1 if k_bond_splats is None else k_bond_splats
-        n_lay = 6 if num_layers == 5 else num_layers
-        d_f = 201 if d_ffn == 322 else d_ffn
+        n_lay = num_layers
+        d_f = d_ffn
         model = ASGFv10(
             hidden_dim=h_dim,
             num_vec_channels=v_chan,
@@ -242,6 +236,8 @@ def train_md22(
             r0_intra=r0_intra,
             max_shift=max_shift,
             overlap_features=overlap_features,
+            use_edge_8shell=use_edge_8shell,
+            use_4body_triple=use_4body_triple,
             anisotropic=anisotropic,
             long_range=long_range,
             readout_linear_mix=readout_linear_mix,
@@ -255,8 +251,7 @@ def train_md22(
             checkpoint_blocks=checkpoint_ode,
         ).to(device)
     else:
-        if model_version not in ("tucip", "v10"):
-            raise ValueError(f"Unsupported model_version={model_version!r}; use 'tucip' (or 'v10')")
+        raise ValueError(f"Unsupported model_version={model_version!r}; use 'tucip' (or 'v10')")
     n_trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
     n_allocated = sum(p.numel() for p in model.parameters())
     n_atoms = MD22_N_ATOMS[molecule]
@@ -271,6 +266,8 @@ def train_md22(
         overlap_features=eff_overlap,
         anisotropic=eff_aniso,
         variant=variant,
+        use_edge_8shell=use_edge_8shell,
+        use_4body_triple=use_4body_triple,
     )
     print(
         f"ASGF {model_version} initialized ({molecule}: {n_atoms} atoms -> {n_atoms * (1 + kb)} splats, variant='{variant_label}'): "
@@ -316,8 +313,8 @@ def train_md22(
             min_lr=plateau_min_lr,
         )
 
-    use_ema_warmup = (True) or recipe.startswith(("tucip_", "v10_"))
-    use_joint_best = (True) or recipe.startswith(("tucip_", "v10_"))
+    use_ema_warmup = True
+    use_joint_best = True
     ema = EMA(model, decay=ema_val, warmup=use_ema_warmup)
     clipper = ZScoreGradClipper(threshold=grad_clip, alpha=0.99, warmup=10)
     stopper = PlateauStopper()
@@ -409,25 +406,27 @@ def train_md22(
         "accum_steps": accum_steps,
         "hidden_dim": h_dim,
         "num_vec_channels": v_chan,
-        "num_ax_channels": num_ax_channels if False else 0,
+        "num_ax_channels": 0,
         "num_quad_channels": q_chan,
-        "num_oct_channels": num_oct_channels if False else 0,
+        "num_oct_channels": 0,
         "k_bond_splats": kb,
         "num_layers": eff_n_layers,
         "d_ffn": eff_d_ffn,
-        "d_bond_vec": d_bond_vec if model_version in ("tucip", "v10") else 0,
+        "d_bond_vec": d_bond_vec,
         "r_max": r_max,
-        "r0_intra": r0_intra if model_version in ("v10", "v9", "v8", "v7") else 0.0,
+        "r0_intra": r0_intra,
         "max_shift": max_shift,
         "overlap_features": eff_overlap,
+        "use_edge_8shell": bool(use_edge_8shell),
+        "use_4body_triple": bool(use_4body_triple),
         "anisotropic": eff_aniso,
         "long_range": long_range,
-        "readout_linear_mix": readout_linear_mix if True else 0.0,
-        "zbl_repulsion": zbl_repulsion if False else False,
-        "zbl_scale": zbl_scale if False else 0.0,
-        "covalent_core": covalent_core if True else False,
-        "core_alpha_sr": core_alpha_sr if True else 0.0,
-        "core_scale": core_scale if True else 0.0,
+        "readout_linear_mix": readout_linear_mix,
+        "zbl_repulsion": False,
+        "zbl_scale": 0.0,
+        "covalent_core": covalent_core,
+        "core_alpha_sr": core_alpha_sr,
+        "core_scale": core_scale,
         "direct_forces": model.direct_forces,
         "n_trainable_params": n_trainable,
         "n_allocated_params": n_allocated,
@@ -710,15 +709,17 @@ def main():
     parser.add_argument("--num-quad-channels", type=int, default=32)
     parser.add_argument("--num-oct-channels", type=int, default=16)
     parser.add_argument("--k-bond-splats", type=int, default=None)
-    parser.add_argument("--num-layers", type=int, default=5)
+    parser.add_argument("--num-layers", type=int, default=6)
     parser.add_argument("--d-bond-vec", type=int, default=16)
     parser.add_argument("--num-ode-steps", type=int, default=2)
     parser.add_argument("--steps-per-stage", type=int, default=3)
-    parser.add_argument("--d-ffn", type=int, default=322)
+    parser.add_argument("--d-ffn", type=int, default=201)
     parser.add_argument("--r-max", type=float, default=5.5)
     parser.add_argument("--r0-intra", type=float, default=0.25)
     parser.add_argument("--max-shift", type=float, default=0.50)
     parser.add_argument("--no-overlap-features", action="store_true")
+    parser.add_argument("--no-edge-8shell", action="store_true")
+    parser.add_argument("--no-4body-triple", action="store_true")
     parser.add_argument("--isotropic", action="store_true")
     parser.add_argument("--variant", type=str, default=None)
     parser.add_argument("--no-long-range", action="store_true")
@@ -788,6 +789,8 @@ def main():
         r0_intra=args.r0_intra,
         max_shift=args.max_shift,
         overlap_features=not args.no_overlap_features,
+        use_edge_8shell=not args.no_edge_8shell,
+        use_4body_triple=not args.no_4body_triple,
         anisotropic=not args.isotropic,
         variant=args.variant,
         long_range=not args.no_long_range,

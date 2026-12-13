@@ -8,6 +8,7 @@ checkpoints/
 
 # Local datasets and caches
 /data/
+/outputs/
 *_cache/
 *_raw/
 *.npz

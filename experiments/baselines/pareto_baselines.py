@@ -44,7 +44,7 @@ import numpy as np
 import torch
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_STRUCTURES_XYZ = REPO_ROOT / "outputs" / "pareto_eval" / "benchmark_structures_8sys.xyz"
+DEFAULT_STRUCTURES_XYZ = REPO_ROOT / "results" / "pareto" / "benchmark_structures_8sys.xyz"
 DEFAULT_OUTPUT_JSON = REPO_ROOT / "outputs" / "pareto_eval" / "pareto_speed_memory_accuracy.json"
 
 SYM2Z = {"H": 1, "C": 6, "N": 7, "O": 8, "F": 9, "P": 15, "S": 16, "Cl": 17, "Br": 35, "I": 53}
@@ -120,6 +120,7 @@ def profile_callable_on_structure(
     n_iters: int = 120,
     n_batch_warmup: int = 8,
     n_batch_iters: int = 30,
+    save_raw_times: bool = False,
 ) -> dict:
     """Profiles B=1 latency & peak VRAM (25 warmup + 120 timed) plus batched throughput."""
     n_atoms = int(len(z_np))
@@ -181,6 +182,8 @@ def profile_callable_on_structure(
             "activation_overhead_b1_mib": round(act_b1_mib, 2),
             "batch_size_throughput": int(bs),
         }
+        if save_raw_times:
+            rec["raw_times_ms"] = [round(float(t), 6) for t in times_ms]
     except Exception as exc:
         if is_oom_error(exc):
             exc.__traceback__ = None
@@ -246,7 +249,7 @@ def profile_callable_on_structure(
 
 
 # =============================================================================
-# Published / Measured Accuracy Reference Tables (from PR #4 LaTeX tables)
+# Published / Measured Accuracy Reference Tables
 # =============================================================================
 
 MD22_SYSTEMS_ORDER = (
@@ -293,8 +296,14 @@ PUBLISHED_ACCURACY: dict[str, dict] = {
             "unseen": {"energy_mae_mev": 3.91, "force_mae_mev_per_ang": 4.38},
         },
         "spice_mace_off": {
+            "ep16_macro7": {"energy_mae_mev_per_atom": 0.127, "force_mae_mev_per_ang": 3.67},
+            "ep16_weighted": {"energy_mae_mev_per_atom": 0.174, "force_mae_mev_per_ang": 5.30},
             "ep32_macro7": {"energy_mae_mev_per_atom": 0.105, "force_mae_mev_per_ang": 3.16},
             "ep32_weighted": {"energy_mae_mev_per_atom": 0.142, "force_mae_mev_per_ang": 4.66},
+            "ep48_macro7": {"energy_mae_mev_per_atom": 0.093, "force_mae_mev_per_ang": 2.89},
+            "ep48_weighted": {"energy_mae_mev_per_atom": 0.128, "force_mae_mev_per_ang": 4.35},
+            "ep64_macro7": {"energy_mae_mev_per_atom": 0.086, "force_mae_mev_per_ang": 2.79},
+            "ep64_weighted": {"energy_mae_mev_per_atom": 0.120, "force_mae_mev_per_ang": 4.21},
         },
     },
     "tuci_k2": {
@@ -450,6 +459,7 @@ def run_model_sweep(
     out_path: Path,
     n_warmup: int,
     n_iters: int,
+    save_raw_times: bool = False,
 ) -> None:
     print(
         f"\n=== [{key}] {label} | trainable={n_trainable:,} (alloc={n_allocated:,}) | F=-dE/dR={forces_from_grad} ===",
@@ -467,6 +477,7 @@ def run_model_sweep(
             k_bond_splats=k_bond_splats,
             n_warmup=n_warmup,
             n_iters=n_iters,
+            save_raw_times=save_raw_times,
         )
         profiles[sname] = prof
         if prof["status"] == "ok":
@@ -506,7 +517,16 @@ def run_model_sweep(
 # Group Runners
 # =============================================================================
 
-def run_group_tuci(structures: list[dict], device: torch.device, doc: dict, out_path: Path, n_warmup: int, n_iters: int, only_keys: set[str] | None) -> None:
+def run_group_tuci(
+    structures: list[dict],
+    device: torch.device,
+    doc: dict,
+    out_path: Path,
+    n_warmup: int,
+    n_iters: int,
+    only_keys: set[str] | None,
+    save_raw_times: bool = False,
+) -> None:
     from tucip.model import TUCIP as ASGFForRMD17V10
 
     doc.get("models", {}).pop("tuci_k3", None)
@@ -562,6 +582,7 @@ def run_group_tuci(structures: list[dict], device: torch.device, doc: dict, out_
             out_path=out_path,
             n_warmup=n_warmup,
             n_iters=n_iters,
+            save_raw_times=save_raw_times,
         )
         del model
         gc.collect()
@@ -578,6 +599,7 @@ def run_group_mlip(
     equiformer_dir: Path | None,
     only_keys: set[str] | None,
     maceles_checkpoint: Path | None = None,
+    save_raw_times: bool = False,
 ) -> None:
     import sys
     if equiformer_dir is not None and str(equiformer_dir) not in sys.path:
@@ -649,6 +671,7 @@ def run_group_mlip(
             out_path=out_path,
             n_warmup=n_warmup,
             n_iters=n_iters,
+            save_raw_times=save_raw_times,
         )
 
     # 1. MACE (MD22 architecture: Kovacs et al. JCP 2023)
@@ -795,6 +818,7 @@ def run_group_mlip(
             out_path=out_path,
             n_warmup=n_warmup,
             n_iters=n_iters,
+            save_raw_times=save_raw_times,
         )
         del vm
         gc.collect()
@@ -807,7 +831,7 @@ def run_group_mlip(
         torch.manual_seed(0)
         eqf = graph_attention_transformer_nonlinear_exp_l2_md17(
             irreps_in="64x0e", radius=5.0, num_basis=32
-        ).to(device).eval()
+        ).to(device=device, dtype=torch.float32).eval()
         n_train = sum(p.numel() for p in eqf.parameters() if p.requires_grad)
         n_alloc = sum(p.numel() for p in eqf.parameters())
 
@@ -846,6 +870,7 @@ def run_group_mlip(
             out_path=out_path,
             n_warmup=n_warmup,
             n_iters=n_iters,
+            save_raw_times=save_raw_times,
         )
         del eqf
         gc.collect()
@@ -881,10 +906,10 @@ def run_group_mlip(
             sep_dir=True,
             sep_tensor=True,
             max_num_neighbors=1000,
-        ).to(device).eval()
+        ).to(device=device, dtype=torch.float32).eval()
         ghead_m = Atomwise(
             n_in=nb, n_hidden=nb, property="energy", derivative="forces", create_graph=False
-        ).to(device).eval()
+        ).to(device=device, dtype=torch.float32).eval()
         n_train = sum(p.numel() for p in grep_m.parameters() if p.requires_grad) + sum(
             p.numel() for p in ghead_m.parameters() if p.requires_grad
         )
@@ -929,6 +954,7 @@ def run_group_mlip(
             out_path=out_path,
             n_warmup=n_warmup,
             n_iters=n_iters,
+            save_raw_times=save_raw_times,
         )
         del grep_m, ghead_m
         gc.collect()
@@ -963,7 +989,7 @@ def run_group_mlip(
                 "reduce_op": "add",
                 "precision": 32,
             }
-        ).to(device).eval()
+        ).to(device=device, dtype=torch.float32).eval()
         n_train = sum(p.numel() for p in et.parameters() if p.requires_grad)
         n_alloc = sum(p.numel() for p in et.parameters())
 
@@ -1000,12 +1026,13 @@ def run_group_mlip(
             out_path=out_path,
             n_warmup=n_warmup,
             n_iters=n_iters,
+            save_raw_times=save_raw_times,
         )
         del et
         gc.collect()
         torch.cuda.empty_cache()
 
-    # 7. PaiNN (Schutt et al., ICML 2021)
+    # 7. PaiNN (Schutt et al., 2021)
     if not only_keys or "painn" in only_keys:
         import schnetpack as spk
         from schnetpack import properties
@@ -1016,7 +1043,7 @@ def run_group_mlip(
             n_interactions=6,
             radial_basis=spk.nn.GaussianRBF(20, 5.0),
             cutoff_fn=spk.nn.CosineCutoff(5.0),
-        ).to(device).eval()
+        ).to(device=device, dtype=torch.float32).eval()
         painn_head = spk.atomistic.Atomwise(n_in=128, output_key="energy").to(device).eval()
         n_train = sum(p.numel() for p in painn_rep.parameters() if p.requires_grad) + sum(
             p.numel() for p in painn_head.parameters() if p.requires_grad
@@ -1055,7 +1082,7 @@ def run_group_mlip(
                 "n_rbf": 20,
                 "cutoff": 5.0,
                 "package": "schnetpack==2.2.0",
-                "citation": "Schutt et al., ICML 2021; Li et al., ICLR 2024",
+                "citation": "Schutt et al., 2021; Li et al., ICLR 2024",
             },
             n_trainable=n_train,
             n_allocated=n_alloc,
@@ -1068,13 +1095,165 @@ def run_group_mlip(
             out_path=out_path,
             n_warmup=n_warmup,
             n_iters=n_iters,
+            save_raw_times=save_raw_times,
         )
         del painn_rep, painn_head
         gc.collect()
         torch.cuda.empty_cache()
 
+    # 8. SchNet (schnetpack 2.2.0: 6 interactions, d=128, r_cut=5.0)
+    if only_keys is None or "schnet" in only_keys:
+        import schnetpack as spk
+        from schnetpack import properties
 
-def run_group_esen(structures: list[dict], device: torch.device, doc: dict, out_path: Path, n_warmup: int, n_iters: int, only_keys: set[str] | None) -> None:
+        schnet_rep = spk.representation.SchNet(
+            n_atom_basis=128,
+            n_interactions=6,
+            radial_basis=spk.nn.GaussianRBF(50, 5.0),
+            cutoff_fn=spk.nn.CosineCutoff(5.0),
+        ).to(device=device, dtype=torch.float32).eval()
+        schnet_head = spk.atomistic.Atomwise(n_in=128, output_key="energy").to(device).eval()
+        n_train = sum(p.numel() for p in schnet_rep.parameters() if p.requires_grad) + sum(
+            p.numel() for p in schnet_head.parameters() if p.requires_grad
+        )
+        n_alloc = sum(p.numel() for p in schnet_rep.parameters()) + sum(p.numel() for p in schnet_head.parameters())
+
+        def _run_schnet(R: torch.Tensor, Z: torch.Tensor, _rep=schnet_rep, _hd=schnet_head):
+            B, N, _ = R.shape
+            pos = R.reshape(B * N, 3).detach().requires_grad_(True)
+            zf = Z.reshape(B * N)
+            batch_v = torch.arange(B, device=device, dtype=torch.long).repeat_interleave(N)
+            ei = radius_graph(pos, r=5.0, batch=batch_v, max_num_neighbors=1000)
+            rij = pos.index_select(0, ei[1]) - pos.index_select(0, ei[0])
+            inp = {
+                properties.Z: zf,
+                properties.R: pos,
+                properties.idx_i: ei[0].int(),
+                properties.idx_j: ei[1].int(),
+                properties.Rij: rij,
+                properties.n_atoms: torch.full((B,), N, device=device, dtype=torch.int32),
+                properties.idx_m: batch_v,
+            }
+            out = _hd(_rep(inp))
+            f = -torch.autograd.grad(out["energy"].sum(), pos, create_graph=False)[0]
+            return out["energy"], f
+
+        run_model_sweep(
+            key="schnet",
+            label="SchNet (6L, d=128)",
+            family="SchNet",
+            benchmarks=["rMD17", "MD22", "QM7-X"],
+            cutoff_ang=5.0,
+            arch_cfg={
+                "n_interactions": 6,
+                "n_atom_basis": 128,
+                "n_rbf": 50,
+                "cutoff": 5.0,
+                "package": "schnetpack==2.2.0",
+                "citation": "Schutt et al., NeurIPS 2017 / JCP 2018",
+            },
+            n_trainable=n_train,
+            n_allocated=n_alloc,
+            forces_from_grad=True,
+            k_bond_splats=None,
+            run_ef=_run_schnet,
+            structures=structures,
+            device=device,
+            doc=doc,
+            out_path=out_path,
+            n_warmup=n_warmup,
+            n_iters=n_iters,
+            save_raw_times=save_raw_times,
+        )
+        del schnet_rep, schnet_head
+        gc.collect()
+        torch.cuda.empty_cache()
+
+    # 9. SpookyNet (OUnke/SpookyNet: 6 modules, d=128, r_cut=5.2918 A, Q=0, S=0)
+    if only_keys is None or "spookynet" in only_keys:
+        import sys as _sys
+        import types as _types
+        if "sklearn" not in _sys.modules:
+            _sys.modules["sklearn"] = _types.ModuleType("sklearn")
+            _sys.modules["sklearn.neighbors"] = _types.ModuleType("sklearn.neighbors")
+            _sys.modules["sklearn.neighbors"].BallTree = object
+        from spookynet import SpookyNet
+
+        rcut_spooky = 5.291772105638412
+        spooky = SpookyNet(
+            num_features=128,
+            num_basis_functions=16,
+            num_modules=6,
+            cutoff=rcut_spooky,
+            use_zbl_repulsion=True,
+            use_electrostatics=True,
+            use_d4_dispersion=True,
+            use_irreps=True,
+        ).to(device=device, dtype=torch.float32)
+        n_train = sum(p.numel() for p in spooky.parameters() if p.requires_grad)
+        n_alloc = sum(p.numel() for p in spooky.parameters())
+        spooky.eval()
+
+        def _run_spooky(R: torch.Tensor, Z: torch.Tensor, _m=spooky):
+            B, N, _ = R.shape
+            pos = R.reshape(B * N, 3).detach().requires_grad_(True)
+            zf = Z.reshape(B * N).to(torch.long)
+            batch_v = torch.arange(B, device=device, dtype=torch.long).repeat_interleave(N)
+            ei = radius_graph(pos, r=rcut_spooky, batch=batch_v, max_num_neighbors=1000)
+            Q = torch.zeros(B, device=device, dtype=torch.float32)
+            S = torch.zeros(B, device=device, dtype=torch.float32)
+            e, f, *_ = _m.energy_and_forces(
+                Z=zf, Q=Q, S=S, R=pos, idx_i=ei[0], idx_j=ei[1],
+                num_batch=B, batch_seg=batch_v, create_graph=False,
+            )
+            return e, f
+
+        run_model_sweep(
+            key="spookynet",
+            label="SpookyNet (6L, d=128, Q=0/S=0)",
+            family="SpookyNet",
+            benchmarks=["QM7-X", "MD22"],
+            cutoff_ang=round(rcut_spooky, 4),
+            arch_cfg={
+                "num_modules": 6,
+                "num_features": 128,
+                "num_basis_functions": 16,
+                "cutoff": rcut_spooky,
+                "charge_Q": 0,
+                "spin_S": 0,
+                "use_electrostatics": True,
+                "use_d4_dispersion": True,
+                "package": "OUnke/SpookyNet",
+                "citation": "Unke et al., Nature Communications 2021",
+            },
+            n_trainable=n_train,
+            n_allocated=n_alloc,
+            forces_from_grad=True,
+            k_bond_splats=None,
+            run_ef=_run_spooky,
+            structures=structures,
+            device=device,
+            doc=doc,
+            out_path=out_path,
+            n_warmup=n_warmup,
+            n_iters=n_iters,
+            save_raw_times=save_raw_times,
+        )
+        del spooky
+        gc.collect()
+        torch.cuda.empty_cache()
+
+
+def run_group_esen(
+    structures: list[dict],
+    device: torch.device,
+    doc: dict,
+    out_path: Path,
+    n_warmup: int,
+    n_iters: int,
+    only_keys: set[str] | None,
+    save_raw_times: bool = False,
+) -> None:
     import ase
     from fairchem.core.datasets.atomic_data import AtomicData, atomicdata_list_to_batch
     from fairchem.core.models.base import HydraModel
@@ -1159,7 +1338,7 @@ def run_group_esen(structures: list[dict], device: torch.device, doc: dict, out_
                 "otf_graph": True,
                 "direct_forces": False,
                 "package": "fairchem-core==2.26.0 (eSCNMDBackbone + MLP_EFS_Head)",
-                "citation": "Fu et al., ICML 2025",
+                "citation": "Fu et al., 2025",
             },
             n_trainable=n_train,
             n_allocated=n_alloc,
@@ -1172,23 +1351,120 @@ def run_group_esen(structures: list[dict], device: torch.device, doc: dict, out_
             out_path=out_path,
             n_warmup=n_warmup,
             n_iters=n_iters,
+            save_raw_times=save_raw_times,
         )
         del batch_cache, model
         gc.collect()
         torch.cuda.empty_cache()
 
 
+def run_group_dpa4(
+    structures: list[dict],
+    device: torch.device,
+    doc: dict,
+    out_path: Path,
+    n_warmup: int,
+    n_iters: int,
+    dpa4_checkpoint: Path | None,
+    only_keys: set[str] | None,
+    save_raw_times: bool = False,
+) -> None:
+    if only_keys is not None and "dpa4_air_omol25" not in only_keys:
+        return
+    if dpa4_checkpoint is None or not dpa4_checkpoint.exists():
+        raise FileNotFoundError(f"DPA4 checkpoint not found: {dpa4_checkpoint}")
+    from ase.data import chemical_symbols
+    from deepmd.infer import DeepPot
+
+    dp = DeepPot(str(dpa4_checkpoint))
+    model = dp.deep_eval.dp.to(device)
+    model.eval()
+    type_map = dp.get_type_map()
+    sym_to_idx = {s: i for i, s in enumerate(type_map)}
+    z_to_type = torch.full((len(chemical_symbols),), -1, dtype=torch.long, device=device)
+    for z, sym in enumerate(chemical_symbols):
+        if sym in sym_to_idx:
+            z_to_type[z] = sym_to_idx[sym]
+
+    n_alloc = sum(p.numel() for p in model.parameters())
+    n_train = sum(p.numel() for p in model.parameters() if p.requires_grad)
+
+    def _run_dpa4(R: torch.Tensor, Z: torch.Tensor, _m=model, _zmap=z_to_type):
+        T = _zmap[Z]
+        out = _m(R, T, box=None, do_atomic_virial=False)
+        if isinstance(out, tuple):
+            out = out[0]
+        return out["energy"], out["force"]
+
+    run_model_sweep(
+        key="dpa4_air_omol25",
+        label="DPA4-Air (OMol25-100M)",
+        family="DPA4 (SeZM / EMFA SO(2))",
+        benchmarks=["OMol25-100M"],
+        cutoff_ang=float(dp.get_rcut()),
+        arch_cfg={
+            "checkpoint": dpa4_checkpoint.name,
+            "package": "deepmd-kit>=3.2.0",
+            "direct_forces": False,
+        },
+        n_trainable=n_train,
+        n_allocated=n_alloc,
+        forces_from_grad=True,
+        k_bond_splats=None,
+        run_ef=_run_dpa4,
+        structures=structures,
+        device=device,
+        doc=doc,
+        out_path=out_path,
+        n_warmup=n_warmup,
+        n_iters=n_iters,
+        save_raw_times=save_raw_times,
+    )
+    del model
+    gc.collect()
+    torch.cuda.empty_cache()
+
+
+MODEL_GROUP_MAP = {
+    "tuci_k0": "tuci",
+    "tuci_k1": "tuci",
+    "tuci_k2": "tuci",
+    "mace_md22": "mlip",
+    "mace_off23_s": "mlip",
+    "mace_off23_m": "mlip",
+    "mace_off23_l": "mlip",
+    "maceles_off": "mlip",
+    "visnet_md22": "mlip",
+    "visnet_chignolin": "mlip",
+    "equiformer": "mlip",
+    "gotennet_s": "mlip",
+    "gotennet_b": "mlip",
+    "torchmd_net": "mlip",
+    "painn": "mlip",
+    "schnet": "mlip",
+    "spookynet": "mlip",
+    "esen_3p2m": "esen",
+    "esen_6p5m": "esen",
+    "dpa4_air_omol25": "dpa4",
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Same-hardware MLIP speed, memory, and accuracy Pareto benchmark")
-    parser.add_argument("--group", choices=["tuci", "mlip", "esen", "refresh_accuracy"], required=True)
+    parser.add_argument("--group", choices=["tuci", "mlip", "esen", "dpa4", "refresh_accuracy"], default=None)
     parser.add_argument("--structures-xyz", type=Path, default=DEFAULT_STRUCTURES_XYZ)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_JSON)
     parser.add_argument("--equiformer-dir", type=Path, default=None)
     parser.add_argument("--maceles-checkpoint", type=Path, default=None)
+    parser.add_argument("--dpa4-checkpoint", type=Path, default=None)
     parser.add_argument("--n-warmup", type=int, default=25)
     parser.add_argument("--n-iters", type=int, default=120)
     parser.add_argument("--models", type=str, default=None, help="Optional comma-separated subset of model keys")
+    parser.add_argument("--save-raw-times", action="store_true", help="Store per-iteration raw timings in ok profiles")
     args = parser.parse_args()
+
+    if args.group is None and not args.models:
+        parser.error("the following arguments are required: --group (or specify --models)")
 
     os.environ.setdefault("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")
     torch.manual_seed(0)
@@ -1210,30 +1486,53 @@ def main() -> None:
         print(f"Refreshed accuracy metadata in {args.output}", flush=True)
         return
 
-    print(
-        f"Running group '{args.group}' on {torch.cuda.get_device_name(device)} "
-        f"(torch={torch.__version__}, allow_tf32=False, warmup={args.n_warmup}, iters={args.n_iters})...",
-        flush=True,
-    )
+    if args.group is not None:
+        groups_to_run = [args.group]
+    else:
+        assert only_keys is not None
+        unknown = sorted(only_keys - set(MODEL_GROUP_MAP))
+        if unknown:
+            raise ValueError(f"Unknown model key(s) for auto-group dispatch: {unknown}")
+        groups_to_run = []
+        for g in ("tuci", "mlip", "esen", "dpa4"):
+            if any(MODEL_GROUP_MAP[k] == g for k in only_keys):
+                groups_to_run.append(g)
 
-    if args.group == "tuci":
-        run_group_tuci(structures, device, doc, args.output, args.n_warmup, args.n_iters, only_keys)
-    elif args.group == "mlip":
-        run_group_mlip(
-            structures,
-            device,
-            doc,
-            args.output,
-            args.n_warmup,
-            args.n_iters,
-            args.equiformer_dir,
-            only_keys,
-            maceles_checkpoint=args.maceles_checkpoint,
+    for grp in groups_to_run:
+        print(
+            f"Running group '{grp}' on {torch.cuda.get_device_name(device)} "
+            f"(torch={torch.__version__}, allow_tf32=False, warmup={args.n_warmup}, iters={args.n_iters})...",
+            flush=True,
         )
-    elif args.group == "esen":
-        run_group_esen(structures, device, doc, args.output, args.n_warmup, args.n_iters, only_keys)
-
-    print(f"\nCompleted group '{args.group}' -> saved {args.output}", flush=True)
+        if grp == "tuci":
+            run_group_tuci(
+                structures, device, doc, args.output, args.n_warmup, args.n_iters, only_keys,
+                save_raw_times=args.save_raw_times,
+            )
+        elif grp == "mlip":
+            run_group_mlip(
+                structures,
+                device,
+                doc,
+                args.output,
+                args.n_warmup,
+                args.n_iters,
+                args.equiformer_dir,
+                only_keys,
+                maceles_checkpoint=args.maceles_checkpoint,
+                save_raw_times=args.save_raw_times,
+            )
+        elif grp == "esen":
+            run_group_esen(
+                structures, device, doc, args.output, args.n_warmup, args.n_iters, only_keys,
+                save_raw_times=args.save_raw_times,
+            )
+        elif grp == "dpa4":
+            run_group_dpa4(
+                structures, device, doc, args.output, args.n_warmup, args.n_iters, args.dpa4_checkpoint, only_keys,
+                save_raw_times=args.save_raw_times,
+            )
+        print(f"\nCompleted group '{grp}' -> saved {args.output}", flush=True)
 
 
 if __name__ == "__main__":

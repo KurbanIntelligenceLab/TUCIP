@@ -1,10 +1,10 @@
 """
-Self-contained MD22 benchmark protocol for Cloud-IP (ASGF v5):
+Self-contained MD22 benchmark protocol for TUCIP (ASGF v5):
   - Official sGDML .npz loading, MD5 array fingerprint verification, and kcal/mol -> eV conversion
   - Published MD22 per-system train+val sample budgets (Chmiela et al., Sci. Adv. 2023)
   - MACE 95/5 inner train/val split (Kovacs et al., JCP 2023 Appendix D, split_seed=123), verified
-    byte-for-byte against frozen splits/md22/<molecule>/split.json
-  - Also supports split_protocol='seeded_permutation' (split_seed=0) for exact parity with ~/e3grand_runs
+    by index order against frozen splits/md22/<molecule>/split.json
+  - Also supports split_protocol='seeded_permutation' (split_seed=0)
   - Least-squares per-element reference energies & shared_force standardization fit strictly on train_idx
   - Per-system micro-batching and gradient accumulation (effective_batch=4) for 32 GB GPU memory
 """
@@ -109,7 +109,7 @@ MD22_CHECKPOINT_ODE: dict[str, bool] = {
 # Equal-optimizer-step reference budget (190,000 steps matches 1,000 epochs of rMD17 at 190 steps/epoch)
 REFERENCE_OPTIMIZER_STEPS: int = 190_000
 
-# E3-GRAND seed-0 reference results (MAE in meV and meV/A from ~/e3grand_runs/md22_e3grand_*_seed0)
+# E3-GRAND seed-0 reference results (MAE in meV and meV/A)
 E3GRAND_MD22_SEED0_MAE: dict[str, tuple[float, float]] = {
     "Ac-Ala3-NHMe": (5.58, 5.31),
     "DHA": (6.16, 3.74),
@@ -196,6 +196,16 @@ def build_md22_split(
     return split
 
 
+def _check_frozen_split(split: SplitArtifact, path: Path) -> None:
+    """Compare ordered indices to the packaged split or an older benchmark export."""
+    if path.exists():
+        doc = json.loads(path.read_text())
+        frozen = doc["split"] if "split" in doc else doc["artifacts"]["split.json"]
+        for key in ("train_idx", "val_idx", "test_idx"):
+            if tuple(frozen[key]) != getattr(split, key):
+                raise ValueError(f"Generated MD22 {key} differs from frozen {path}")
+
+
 def load_md22_official_split(
     data_root: Path = DEFAULT_MD22_DATA_ROOT,
     molecule: str = "Ac-Ala3-NHMe",
@@ -245,16 +255,8 @@ def load_md22_official_split(
 
     source_hashes = {f"{molecule}/{npz_file.name}": sha256_file(npz_file)}
 
-    # Verify byte-for-byte identity against frozen E3-GRAND benchmark_splits/md22/<molecule>/split.json
-    frozen_split_file = Path(benchmark_splits_dir) / molecule / "split.json"
-    if split_protocol == "md22_mace" and split_seed == 123 and frozen_split_file.exists():
-        frozen = json.loads(frozen_split_file.read_text())["artifacts"]["split.json"]
-        if (
-            tuple(frozen["train_idx"]) != split.train_idx
-            or tuple(frozen["val_idx"]) != split.val_idx
-            or tuple(frozen["test_idx"]) != split.test_idx
-        ):
-            raise ValueError(f"Generated MD22 split for {molecule} differs from frozen {frozen_split_file}")
+    if split_protocol == "md22_mace" and split_seed == 123:
+        _check_frozen_split(split, Path(benchmark_splits_dir) / molecule / "split.json")
 
     # Fit per-element least-squares reference energies and shared_force scale on train_idx
     elements = sorted({int(z) for z in nuclear_charges.tolist()})
@@ -265,7 +267,8 @@ def load_md22_official_split(
 
     train_e = energies_ev[list(split.train_idx)]
     coeffs, *_ = np.linalg.lstsq(count_mat, train_e, rcond=None)
-    residual = train_e - count_mat @ coeffs
+    # Every frame has the same composition, so evaluate its reference energy once.
+    residual = train_e - np.sum(count_mat[0] * coeffs)
     per_element = {z: float(c) for z, c in zip(elements, coeffs, strict=True)}
 
     train_f = forces_ev[list(split.train_idx)].reshape(-1)

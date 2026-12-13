@@ -515,6 +515,8 @@ class SparseGraphonHTRBlockV10(nn.Module):
         anisotropic: bool = True,
         d_ffn: int = 201,
         dropout: float = 0.0,
+        use_edge_8shell: bool = True,
+        use_4body_triple: bool = True,
     ):
         super().__init__()
         assert hidden_dim % num_heads == 0
@@ -541,6 +543,8 @@ class SparseGraphonHTRBlockV10(nn.Module):
         self.s_min = s_min
         self.max_shift = max_shift
         self.overlap_features = bool(overlap_features)
+        self.use_edge_8shell = bool(use_edge_8shell)
+        self.use_4body_triple = bool(use_4body_triple)
         self.anisotropic = bool(anisotropic)
 
         self.norm1 = PerIrrepO3RMSNorm(hidden_dim, num_vec_channels, num_quad_channels)
@@ -549,7 +553,7 @@ class SparseGraphonHTRBlockV10(nn.Module):
         self.rbf = HybridExpSincRBF(num_radial=num_radial, r_max=r_max, r0=r0)
 
         init_tau = torch.logspace(math.log10(0.35), math.log10(5.5), num_fourier_shells)
-        self.log_tau_shells = nn.Parameter(torch.log(init_tau))
+        self.log_tau_shells = nn.Parameter(torch.log(init_tau), requires_grad=self.use_edge_8shell)
 
         init_decay = torch.linspace(1.2, 0.05, num_heads)
         self.raw_head_decay = nn.Parameter(torch.log(torch.expm1(init_decay)))
@@ -562,11 +566,14 @@ class SparseGraphonHTRBlockV10(nn.Module):
         self.q_edge_all = nn.Linear(num_quad_channels, 2 * d_edge_quad + num_fourier_shells, bias=False)
 
         overlap_dim = 6 if self.overlap_features else 0
+        shell_dim = (3 * num_fourier_shells) if self.use_edge_8shell else 0
+        triple_dim = num_torsion if self.use_4body_triple else 0
         e_geom_dim = (
             overlap_dim
             + num_radial
-            + 3 * num_fourier_shells
-            + 4 * num_torsion
+            + shell_dim
+            + 3 * num_torsion
+            + triple_dim
             + 5 * d_edge_quad
             + 4 * d_bond_vec
         )
@@ -761,6 +768,7 @@ class SparseGraphonHTRBlockV10(nn.Module):
         r0_edge: torch.Tensor | float | None = None,
         static_edge_geom: tuple[torch.Tensor | None, ...] | None = None,
         pre_act: tuple[torch.Tensor, SplatGraphCSR, torch.Tensor, torch.Tensor] | None = None,
+        return_edges: bool = True,
     ) -> tuple[
         torch.Tensor,
         torch.Tensor,
@@ -768,8 +776,8 @@ class SparseGraphonHTRBlockV10(nn.Module):
         torch.Tensor,
         torch.Tensor,
         torch.Tensor,
-        torch.Tensor,
-        torch.Tensor,
+        torch.Tensor | None,
+        torch.Tensor | None,
     ]:
         M = mu.size(0)
         E_cand = src.numel()
@@ -789,6 +797,7 @@ class SparseGraphonHTRBlockV10(nn.Module):
         )
         fast_geom_l2 = (
             fast_eval and T == 16 and S == 8 and Ev == 24 and Eq == 16 and Db == 16 and self.rbf.num_radial == 32
+            and self.use_edge_8shell and self.use_4body_triple
         )
 
         hn, Vn, Qn = self.norm1(h, V, Q)
@@ -843,6 +852,9 @@ class SparseGraphonHTRBlockV10(nn.Module):
                         r0_sq_edge = r0_sq_edge.index_select(0, act_idx)
                     w_edge = w_edge_cand.index_select(0, act_idx)
                     B_edge = B_edge_cand.index_select(0, act_idx)
+                    if not return_edges:
+                        w_edge_cand = None
+                        B_edge_cand = None
                     E = act_idx.numel()
                 else:
                     act_idx = None
@@ -986,17 +998,17 @@ class SparseGraphonHTRBlockV10(nn.Module):
                 if self.overlap_features
                 else []
             )
+            shell_parts = [I_f0, I_f1, I_f2] if self.use_edge_8shell else []
+            triple_parts = [s_even] if self.use_4body_triple else []
             e_geom = fast_cat(
                 [
                     *overlap_parts,
                     rbf_e,
-                    I_f0,
-                    I_f1,
-                    I_f2,
+                    *shell_parts,
                     pi_l,
                     pj_l,
                     trans_cos,
-                    s_even,
+                    *triple_parts,
                     qi_uu,
                     qj_uu,
                     qq_cos2phi,
@@ -1296,6 +1308,8 @@ class SparseGraphonHTRBlockV10(nn.Module):
             mu_next = mu0 + movable_mask.unsqueeze(-1) * self._squash_shift(raw_shift)
         L_next, Sigma_next = self.update_covariance(h, Vcov, Q)
 
+        if not return_edges:
+            return mu_next, L_next, Sigma_next, h, V, Q, None, None
         if act_idx is not None:
             w_edge_out = w_edge_cand.index_add(0, act_idx, dw_scaled)
             B_edge_out = B_edge_cand.index_add(0, act_idx, dB_scaled)
@@ -1381,6 +1395,8 @@ class TUCIP(nn.Module):
         max_z: int = 100,
         dropout: float = 0.0,
         layer_drop: float = 0.0,
+        use_edge_8shell: bool = True,
+        use_4body_triple: bool = True,
     ):
         super().__init__()
         self.dropout = float(dropout)
@@ -1399,6 +1415,8 @@ class TUCIP(nn.Module):
         self.s_min = s_min
         self.max_shift = max_shift
         self.overlap_features = bool(overlap_features)
+        self.use_edge_8shell = bool(use_edge_8shell)
+        self.use_4body_triple = bool(use_4body_triple)
         self.anisotropic = bool(anisotropic)
         self.long_range = bool(long_range)
         self.exclude_intra_atom_lr = bool(exclude_intra_atom_lr)
@@ -1453,6 +1471,8 @@ class TUCIP(nn.Module):
                     s_min=s_min,
                     max_shift=max_shift,
                     overlap_features=overlap_features,
+                    use_edge_8shell=use_edge_8shell,
+                    use_4body_triple=use_4body_triple,
                     anisotropic=anisotropic,
                     d_ffn=d_ffn,
                     dropout=dropout,
@@ -1527,13 +1547,46 @@ class TUCIP(nn.Module):
         return ids
 
     def set_direct_forces(self, enabled: bool) -> None:
+        self._unfreeze_eval_params()
         self.direct_forces = bool(enabled)
         for p in self.direct_force_head.parameters():
             p.requires_grad_(self.direct_forces)
 
+    def _freeze_eval_params(self) -> None:
+        """Freezes trainable parameters once for single-backward inference."""
+        if not getattr(self, "_eval_params_frozen", False):
+            frozen = [p for p in self.parameters() if p.requires_grad]
+            for p in frozen:
+                p.requires_grad_(False)
+            object.__setattr__(self, "_eval_frozen_params", frozen)
+            object.__setattr__(self, "_eval_params_frozen", True)
+
+    def _unfreeze_eval_params(self) -> None:
+        """Restores parameter requires_grad flags frozen for inference."""
+        if getattr(self, "_eval_params_frozen", False):
+            for p in getattr(self, "_eval_frozen_params", ()):
+                p.requires_grad_(True)
+            object.__setattr__(self, "_eval_frozen_params", None)
+            object.__setattr__(self, "_eval_params_frozen", False)
+
+    def prepare_for_inference(self):
+        """Sets eval mode and freezes parameters once to avoid per-call toggling."""
+        self.eval()
+        self._freeze_eval_params()
+        return self
+
     def train(self, mode: bool = True):
+        if mode:
+            self._unfreeze_eval_params()
         object.__setattr__(self, "_top_eval_cache", None)
         return super().train(mode)
+
+    def _load_from_state_dict(self, *args, **kwargs):
+        self._unfreeze_eval_params()
+        object.__setattr__(self, "_top_eval_cache", None)
+        for blk in self.blocks:
+            object.__setattr__(blk, "_blk_eval_cache", None)
+        return super()._load_from_state_dict(*args, **kwargs)
 
     def set_normalization(
         self,
@@ -1884,6 +1937,23 @@ class TUCIP(nn.Module):
         e_std_scale = self.energy_std.to(dtype=dt).clamp(min=1e-6)
         return torch.zeros(B, device=dev, dtype=dt).index_add_(0, eb, e_pair_ev) / e_std_scale
 
+    def _project_edge_init(
+        self, h0: torch.Tensor, rbf0: torch.Tensor, graph: SplatGraphCSR, env0: torch.Tensor
+    ) -> torch.Tensor:
+        """Factorizes edge_init[0] across source nodes, destination nodes, and radial basis."""
+        lin0 = self.edge_init[0]
+        lin2 = self.edge_init[2]
+        d_h = h0.size(-1)
+        p_src = F.linear(h0, lin0.weight[:, :d_h])
+        p_dst = F.linear(h0, lin0.weight[:, d_h : 2 * d_h])
+        pre = csr_gather_src(p_src, graph) + csr_gather_dst(p_dst, graph) + F.linear(rbf0, lin0.weight[:, 2 * d_h :], lin0.bias)
+        h_act = F.silu(pre)
+        if is_single_bwd_eval() and h_act.is_cuda and h_act.dtype == torch.float32:
+            out = _linear_fast(h_act, lin2.weight, lin2.bias)
+        else:
+            out = lin2(h_act)
+        return out * env0.unsqueeze(-1)
+
     def forward_splats(
         self, R: torch.Tensor, Z: torch.Tensor, dense_all_pairs: bool = False
     ) -> tuple[
@@ -1962,8 +2032,7 @@ class TUCIP(nn.Module):
             rbf0, env0 = _DsqOnlyRBFSingleBwd.apply(d_sq0, self.edge_init_rbf)
         else:
             rbf0, env0 = self.edge_init_rbf(d_sq0)
-        edge_in0 = fast_cat([csr_gather_src(h0, graph_init), csr_gather_dst(h0, graph_init), rbf0])
-        edge_raw0 = _seq_silu_mlp(self.edge_init, edge_in0) * env0.unsqueeze(-1)
+        edge_raw0 = self._project_edge_init(h0, rbf0, graph_init, env0)
         w_act0, b_raw0 = torch.split(edge_raw0, [self.d_edge, self.d_bond_vec], dim=-1)
         B_act0 = u0.unsqueeze(-1) * b_raw0.unsqueeze(-2)
         if act0 is not None:
@@ -1978,6 +2047,8 @@ class TUCIP(nn.Module):
             skip_t2 = (
                 fast_eval
                 and self.num_layers > 0
+                and self.blocks[0].use_edge_8shell
+                and self.blocks[0].use_4body_triple
                 and self.blocks[0].num_torsion == 16
                 and self.blocks[0].num_shells == 8
                 and self.blocks[0].d_ev == 24
@@ -2013,6 +2084,7 @@ class TUCIP(nn.Module):
                     r0_edge=r0_edge,
                     static_edge_geom=static_edge_geom,
                     pre_act=(pre_act0 if layer_idx == 0 else None),
+                    return_edges=(layer_idx < self.num_layers - 1 or use_layer_drop),
                 )
 
             if use_layer_drop:
@@ -2082,12 +2154,9 @@ class TUCIP(nn.Module):
             R = R.requires_grad_(True)
 
         prev_single_flag = is_single_bwd_eval()
-        frozen_params: list[torch.nn.Parameter] = []
         if eval_single_bwd:
             set_single_bwd_eval(True)
-            frozen_params = [p for p in self.parameters() if p.requires_grad]
-            for p in frozen_params:
-                p.requires_grad_(False)
+            self._freeze_eval_params()
 
         object.__setattr__(self.initializer, "_last_atom_graph", None)
         try:
@@ -2147,8 +2216,6 @@ class TUCIP(nn.Module):
             object.__setattr__(self.initializer, "_last_atom_graph", None)
             if eval_single_bwd:
                 set_single_bwd_eval(prev_single_flag)
-                for p in frozen_params:
-                    p.requires_grad_(True)
 
     @torch.no_grad()
     def calibrate_energy_bias(self, loader, device: torch.device, max_batches: int | None = None) -> float:

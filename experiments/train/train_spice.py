@@ -1,5 +1,5 @@
 """
-trainer_spice.py: Train & evaluate 5.0M Cloud-IP (ASGFMultiMolV10) on the 10-element
+trainer_spice.py: Train & evaluate 5.0M TUCIP (ASGFMultiMolV10) on the 10-element
 SPICE-50k organic & biomolecular benchmark (47,500 train / 2,500 molecule-disjoint val,
 split_seed=123; 50,195 held-out test conformations across all 7 official SPICE-MACE-OFF subsets).
 
@@ -1002,7 +1002,7 @@ def train_spice(
 
 
 def parse_args() -> argparse.Namespace:
-    ap = argparse.ArgumentParser(description="Train Cloud-IP (ASGFMultiMolV10) on SPICE-50k or Full 951k SPICE")
+    ap = argparse.ArgumentParser(description="Train TUCIP (ASGFMultiMolV10) on SPICE-50k or Full 951k SPICE")
     ap.add_argument("--mode", type=str, default="spice50k", choices=("spice50k", "full951k"))
     ap.add_argument("--data-root", type=Path, default=DEFAULT_SPICE_DATA_ROOT)
     ap.add_argument("--cache-dir", type=Path, default=None)
@@ -1297,7 +1297,13 @@ def train_spice_full951k_ddp(
         dist.barrier()
 
     ddp_model: nn.Module = (
-        DDP(raw_model, device_ids=[local_rank], output_device=local_rank, find_unused_parameters=False)
+        DDP(
+            raw_model,
+            device_ids=[local_rank],
+            output_device=local_rank,
+            find_unused_parameters=False,
+            gradient_as_bucket_view=True,
+        )
         if is_ddp
         else raw_model
     )
@@ -1455,6 +1461,7 @@ def train_spice_full951k_ddp(
                 collate_fn=collate_packed_spice,
                 num_workers=nw,
                 pin_memory=pin,
+                prefetch_factor=(4 if nw > 0 else None),
             )
 
             ddp_model.train()

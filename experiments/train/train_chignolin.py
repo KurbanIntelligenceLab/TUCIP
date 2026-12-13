@@ -1,5 +1,5 @@
 """
-trainer_chignolin.py: Train & evaluate 5M Cloud-IP (ASGF v10 default) on the official 166-atom
+trainer_chignolin.py: Train & evaluate 5M TUCIP (ASGF v10 default) on the official 166-atom
 Chignolin mini-protein benchmark (9,543 REMD DFT conformations; Wang et al., ViSNet, Nat. Commun. 2024;
 Li et al., LSR-MP, ICLR 2024 Table 1).
 
@@ -229,8 +229,7 @@ def train_chignolin(
             checkpoint_blocks=checkpoint_blocks,
         ).to(device)
     else:
-        if model_version not in ("tucip", "v10"):
-            raise ValueError(f"Unsupported model_version={model_version!r}; use 'tucip' (or 'v10')")
+        raise ValueError(f"Unsupported model_version={model_version!r}; use 'tucip' (or 'v10')")
     n_trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
     n_allocated = sum(p.numel() for p in model.parameters())
     print(
@@ -276,8 +275,8 @@ def train_chignolin(
             min_lr=plateau_min_lr,
         )
 
-    use_ema_warmup = (True) or recipe.startswith(("tucip_", "v10_"))
-    use_joint_best = (True) or recipe.startswith(("tucip_", "v10_"))
+    use_ema_warmup = True
+    use_joint_best = True
     ema = EMA(model, decay=ema_val, warmup=use_ema_warmup)
     clipper = ZScoreGradClipper(threshold=grad_clip, alpha=0.99, warmup=10)
     stopper = PlateauStopper()
@@ -369,9 +368,17 @@ def train_chignolin(
         "num_vec_channels": v_chan,
         "num_quad_channels": q_chan,
         "k_bond_splats": kb,
-        "d_bond_vec": d_bond_vec if model_version == "v10" else 0,
+        "d_bond_vec": d_bond_vec,
+        "num_layers": num_layers,
+        "d_ffn": d_ffn,
+        "d_edge": d_edge,
+        "d_edge_vec": d_edge_vec,
+        "d_edge_quad": d_edge_quad,
+        "num_fourier_shells": num_fourier_shells,
+        "r_max": r_max,
+        "long_range": long_range,
         "r0_intra": r0_intra,
-        "readout_linear_mix": readout_linear_mix if model_version == "v10" else 0.0,
+        "readout_linear_mix": readout_linear_mix,
         "covalent_core": covalent_core,
         "core_alpha_sr": core_alpha_sr,
         "core_scale": core_scale,
@@ -652,7 +659,7 @@ def train_chignolin(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Train 5M Cloud-IP (ASGF v10/v8) on official 166-atom Chignolin")
+    parser = argparse.ArgumentParser(description="Train 5M TUCIP (ASGF v10/v8) on official 166-atom Chignolin")
     parser.add_argument("--model-version", type=str, default="tucip", choices=["tucip", "v10"])
     parser.add_argument("--data-root", type=Path, default=DEFAULT_CHIGNOLIN_DATA_ROOT)
     parser.add_argument("--output-dir", type=Path, default=get_output_dir("chignolin"))

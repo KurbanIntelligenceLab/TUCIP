@@ -62,18 +62,19 @@ from spice_s66 import (
     sha256_path,
     verify_zero_predictor,
 )
+from tucip.common import get_output_dir
 from tucip.data.spice import SYMBOL_TO_Z
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 AUSTIN_TZ = ZoneInfo("America/Chicago")
 
-DEFAULT_RADIAL_ZIP = REPO_ROOT / "outputs" / "s66_eval" / "raw_data" / "DESS66x8.zip"
-DEFAULT_ANGULAR_ZIP = REPO_ROOT / "outputs" / "s66_eval" / "raw_data" / "ct200523a_si_003.zip"
-DEFAULT_BEGDB_ZIP = REPO_ROOT / "outputs" / "s66_eval" / "raw_data" / "begdb_S66x8.zip"
-DEFAULT_3B69_DIR = REPO_ROOT / "outputs" / "3b69_eval" / "raw_data"
-DEFAULT_TUCI_S66_JSON = REPO_ROOT / "outputs" / "s66_eval" / "spice_tuci_s66x8_s66a8_ep32.json"
-DEFAULT_TUCI_3B69_JSON = REPO_ROOT / "outputs" / "3b69_eval" / "spice_tuci_3b69_s66a8_summary.json"
-DEFAULT_OUT_ROOT = REPO_ROOT / "outputs" / "transfer_baselines"
+DEFAULT_RADIAL_ZIP = get_output_dir() / "s66_eval" / "raw_data" / "DESS66x8.zip"
+DEFAULT_ANGULAR_ZIP = get_output_dir() / "s66_eval" / "raw_data" / "ct200523a_si_003.zip"
+DEFAULT_BEGDB_ZIP = get_output_dir() / "s66_eval" / "raw_data" / "begdb_S66x8.zip"
+DEFAULT_3B69_DIR = get_output_dir() / "3b69_eval" / "raw_data"
+DEFAULT_TUCI_S66_JSON = REPO_ROOT / "results" / "transfer" / "spice_tuci_s66x8_s66a8_ep32.json"
+DEFAULT_TUCI_3B69_JSON = REPO_ROOT / "results" / "transfer" / "spice_tuci_3b69_s66a8_summary.json"
+DEFAULT_OUT_ROOT = get_output_dir() / "transfer_baselines"
 
 REFERENCE_PROVENANCE = {
     "s66x8_primary_begdb": {

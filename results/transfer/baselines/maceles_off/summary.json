@@ -8,7 +8,7 @@
     "model_version": "MACELES-OFF_small_converted (MACELES: 2 interaction layers, 192 ch, L=1, r_max=4.5 A + LES Ewald sigma=1.0 A, dl=2.0 A; real-space erf(r/(sqrt(2)*sigma))/r on non-periodic molecules)",
     "model_class": "mace.modules.extensions.MACELES",
     "checkpoint_source_url": "https://raw.githubusercontent.com/ChengUCB/les_fit/main/MACELES-OFF/MACELES-OFF_small_converted.model",
-    "checkpoint_local_path": "/home/can.polat/.gemini/antigravity/brain/d68c03ac-bb13-4d5b-9ec5-5e170982d347/scratch/maceles_eval/MACELES-OFF_small_converted.model",
+    "checkpoint_local_path": "checkpoints/MACELES-OFF_small_converted.model",
     "checkpoint_file_size_bytes": 11220051,
     "checkpoint_sha256": "44c0f363dd577eafc0912341f44e658fcf5d58d02b88da8682562d654889cf80",
     "checkpoint_git_blob_sha1": "b4d6fa6f61322129a69e4dbf38f2393b3e627728",
@@ -74,10 +74,10 @@
     "batch_graphs": 32,
     "constituent_geometries": "identical unrelaxed frozen-coordinate fragments for all complex and sub-cluster evaluations",
     "ev_to_kcal_per_mol": 23.06054783061903,
-    "radial_zip": "/home/can.polat/cloud-ip/outputs/s66_eval/raw_data/DESS66x8.zip",
-    "angular_zip": "/home/can.polat/cloud-ip/outputs/s66_eval/raw_data/ct200523a_si_003.zip",
-    "begdb_zip": "/home/can.polat/cloud-ip/outputs/s66_eval/raw_data/begdb_S66x8.zip",
-    "raw_3b69_dir": "/home/can.polat/cloud-ip/outputs/3b69_eval/raw_data"
+    "radial_zip": "outputs/s66_eval/raw_data/DESS66x8.zip",
+    "angular_zip": "outputs/s66_eval/raw_data/ct200523a_si_003.zip",
+    "begdb_zip": "outputs/s66_eval/raw_data/begdb_S66x8.zip",
+    "raw_3b69_dir": "outputs/3b69_eval/raw_data"
   },
   "reference_provenance": {
     "s66x8_primary_begdb": {
@@ -124,8 +124,8 @@
     "angular_uncentered_mae_kcal_mol": 4.087462
   },
   "tuci_ep32_reproduction_check": {
-    "tuci_ep32_s66_source": "/home/can.polat/cloud-ip/outputs/s66_eval/spice_tuci_s66x8_s66a8_ep32.json",
-    "tuci_ep32_3b69_source": "/home/can.polat/cloud-ip/outputs/3b69_eval/spice_tuci_3b69_s66a8_summary.json",
+    "tuci_ep32_s66_source": "outputs/s66_eval/spice_tuci_s66x8_s66a8_ep32.json",
+    "tuci_ep32_3b69_source": "outputs/3b69_eval/spice_tuci_3b69_s66a8_summary.json",
     "tuci_ep32_checkpoint_sha256": "c1a856720c53abb4e8627e040fe9e7d32237b15490e52b992214806ca1c59078",
     "reproduced_begdb_s66x8_rmse_kcal_mol": 0.21339796613030135,
     "reproduced_begdb_s66x8_rmse_4dec": 0.2134,

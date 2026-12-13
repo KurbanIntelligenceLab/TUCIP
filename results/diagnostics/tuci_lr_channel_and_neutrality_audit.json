@@ -698,7 +698,7 @@
     ]
   },
   "s66_ep32_neutrality_audit": {
-    "checkpoint": "/home/can.polat/cloud-ip/outputs/asgf_v10_spice_ep32/spice_full951k_seed0/checkpoints/best.pt",
+    "checkpoint": "outputs/asgf_v10_spice_ep32/spice_full951k_seed0/checkpoints/best.pt",
     "epoch": 32,
     "s66x8_528_begdb_kcal_mol": {
       "whole_graph_neutrality": {
@@ -806,7 +806,7 @@
     "per_seed": [
       {
         "seed": 0,
-        "checkpoint": "/home/can.polat/cloud-ip/outputs/asgf_v10_qm7x/qm7x_full3p6m_v10_qm7x_prod_seed0/checkpoints/best.pt",
+        "checkpoint": "outputs/asgf_v10_qm7x/qm7x_full3p6m_v10_qm7x_prod_seed0/checkpoints/best.pt",
         "channel_specialization_unseen_10100": {
           "n_clouds_analyzed": 333704,
           "num_lr_channels": 16,
@@ -1072,7 +1072,7 @@
       },
       {
         "seed": 1,
-        "checkpoint": "/home/can.polat/cloud-ip/outputs/asgf_v10_qm7x/qm7x_full3p6m_v10_qm7x_prod_seed1/checkpoints/best.pt",
+        "checkpoint": "outputs/asgf_v10_qm7x/qm7x_full3p6m_v10_qm7x_prod_seed1/checkpoints/best.pt",
         "channel_specialization_unseen_10100": {
           "n_clouds_analyzed": 333704,
           "num_lr_channels": 16,
@@ -1338,7 +1338,7 @@
       },
       {
         "seed": 2,
-        "checkpoint": "/home/can.polat/cloud-ip/outputs/asgf_v10_qm7x/qm7x_full3p6m_v10_qm7x_prod_seed2/checkpoints/best.pt",
+        "checkpoint": "outputs/asgf_v10_qm7x/qm7x_full3p6m_v10_qm7x_prod_seed2/checkpoints/best.pt",
         "channel_specialization_unseen_10100": {
           "n_clouds_analyzed": 333704,
           "num_lr_channels": 16,

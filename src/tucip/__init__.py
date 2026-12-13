@@ -16,7 +16,7 @@ from .model import (
     verify_o3_equivariance_v10,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "ASGFForRMD17V10",

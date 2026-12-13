@@ -16,17 +16,16 @@ for frozen SPICE-trained TUCI (ASGFMultiMolV10) checkpoints:
        - Runs a 100 A separated-trimer asymptotic check (monomers A, B, C rigidly translated 100 A
          apart) to quantify any whole-system charge-neutralization leakage separately from true
          intermolecular three-body polarization.
-       - Checks exact heavy-atom coordinate overlap against the SPICE-MACE-OFF training set.
-       - Reports MAE, RMSE, sign accuracy, Pearson/Spearman r, dispersion-group (Low/Medium/High)
+       - Reports MAE, RMSE, sign accuracy, Pearson r, dispersion-group (Low/Medium/High)
          breakdowns, and 23-crystal cluster-bootstrap 95% confidence intervals.
 
   2. S66a8 Angular Orientation Minimum Selection & Pairwise Energy-Gap Ordering + BEGDB S66x8
-     Rescore across Epoch 16, Epoch 23, and Epoch 32 SPICE checkpoints:
+     Rescore for the selected SPICE checkpoint:
        - Joins all 528 S66a8 angular geometries across 66 dimers to original CCSD(T)/CBS references.
        - Scores minimum-orientation hit rate (with tie-handling on all 66 dimers and strict unique
          minima on 55 dimers), pairwise ordering accuracy across all 1,785 unequal-energy pairs,
          gap MAE/RMSE, and dimer-level bootstrap 95% CIs.
-       - Re-scores Epoch 32 S66x8 against BEGDB CCSD(T)/CBS CP references alongside published
+       - Re-scores S66x8 against BEGDB CCSD(T)/CBS CP references alongside published
          MACE-OFF23(L) (0.357 kcal/mol) and FeNNix-Bio1(M) preprint (0.292 kcal/mol).
 """
 
@@ -58,7 +57,7 @@ from spice_s66 import (
 from tucip.common import EV_TO_MEV, SharedForceReferences
 from tucip.data.spice import ASGFMultiMolV10, SYMBOL_TO_Z
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+from tucip.common import get_output_dir
 COVALENT_RADII = {1: 0.31, 6: 0.76, 7: 0.71, 8: 0.66, 9: 0.57, 15: 1.07, 16: 1.05, 17: 1.02, 35: 1.20, 53: 1.39}
 
 
@@ -852,9 +851,12 @@ def analyze_s66a8_orientation_and_begdb_s66x8(s66_json_path: Path, begdb_zip: Pa
 
 def main():
     parser = argparse.ArgumentParser(description="Evaluate SPICE TUCI on 3B-69 trimers & S66a8 angular ranking")
-    parser.add_argument(
-        "--output", type=Path, default=REPO_ROOT / "outputs" / "3b69_eval" / "spice_tuci_3b69_s66a8_summary.json"
-    )
+    parser.add_argument("--epoch", type=int, default=64)
+    parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--s66-json", type=Path)
+    parser.add_argument("--raw-3b69", type=Path, default=get_output_dir("3b69_eval/raw_data"))
+    parser.add_argument("--begdb-zip", type=Path, default=get_output_dir("s66_eval/raw_data/begdb_S66x8.zip"))
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
 
     torch.manual_seed(0)
@@ -864,41 +866,28 @@ def main():
     torch.backends.cudnn.allow_tf32 = False
     device = torch.device("cuda:0")
 
-    raw_3b69 = REPO_ROOT / "outputs" / "3b69_eval" / "raw_data"
+    raw_3b69 = args.raw_3b69
     records_3b69 = parse_3b69_dataset(raw_3b69)
     print(f"Loaded all {len(records_3b69)} trimers across 23 crystals in 3B-69 (100% neutral supported elements).", flush=True)
 
-    ckpts = {
-        "ep23": REPO_ROOT / "outputs" / "s66_eval" / "frozen_spice_ep23" / "best_ep23.pt",
-        "ep32": REPO_ROOT / "outputs" / "asgf_v10_spice_ep32" / "spice_full951k_seed0" / "checkpoints" / "best.pt",
-    }
-
-    res_3b69 = {}
-    for tag, ck_path in ckpts.items():
-        t0 = time.perf_counter()
-        model, ck, refs = build_spice_model_from_checkpoint(ck_path, device=device)
-        r3 = evaluate_3b69_for_model(model, refs, records_3b69, device=device)
-        r3["checkpoint_sha256"] = sha256_path(ck_path)
-        r3["eval_seconds"] = round(time.perf_counter() - t0, 2)
-        res_3b69[tag] = r3
-        print(
-            f"  [3B-69 {tag}] TUCI MAE = {r3['tuci_3body_kcal_mol']['mae']:.4f} kcal/mol "
-            f"(RMSE {r3['tuci_3body_kcal_mol']['rmse']:.4f} | pairwise-zero MAE {r3['zero_pairwise_baseline']['mae']:.4f}, "
-            f"RMSE {r3['zero_pairwise_baseline']['rmse']:.4f} | -{r3['error_reduction_vs_pairwise_zero_pct']['mae_reduction_pct']:.1f}% MAE) | "
-            f"r={r3['pearson_r']:.4f} | sign(|ref|>=0.05)={r3['sign_accuracy_abs_ref_ge_0p05']['accuracy']*100:.1f}% | "
-            f"100A_asymp_mean={r3['asymptotic_100A_separation_check_kcal_mol']['mean_abs']:.6f} kcal/mol",
-            flush=True,
-        )
-
-    begdb_zip = REPO_ROOT / "outputs" / "s66_eval" / "raw_data" / "begdb_S66x8.zip"
-    s66_orient = {
-        "ep23": analyze_s66a8_orientation_and_begdb_s66x8(
-            REPO_ROOT / "outputs" / "s66_eval" / "spice_tuci_s66x8_s66a8_ep23.json", begdb_zip
-        ),
-        "ep32": analyze_s66a8_orientation_and_begdb_s66x8(
-            REPO_ROOT / "outputs" / "s66_eval" / "spice_tuci_s66x8_s66a8_ep32.json", begdb_zip
-        ),
-    }
+    tag = f"ep{args.epoch}"
+    ck_path = args.checkpoint or get_output_dir(f"spice/k1_{tag}/spice_full951k_seed0/checkpoints/best.pt")
+    s66_path = args.s66_json or get_output_dir(f"s66_eval/spice_tuci_s66x8_s66a8_{tag}.json")
+    identity = json.loads(s66_path.read_text())["checkpoint_identity"]
+    digest = sha256_path(ck_path)
+    if identity["selected_epoch"] != args.epoch or identity["sha256"] != digest:
+        raise ValueError("S66 predictions must come from the selected checkpoint and epoch.")
+    model, ck, refs = build_spice_model_from_checkpoint(ck_path, device=device)
+    if int(ck["epoch"]) != args.epoch:
+        raise ValueError("Checkpoint epoch differs from --epoch.")
+    args.output = args.output or get_output_dir(f"3b69_eval/spice_k{model.k_bond}_{tag}.json")
+    t0 = time.perf_counter()
+    r3 = evaluate_3b69_for_model(model, refs, records_3b69, device=device)
+    r3["checkpoint_sha256"] = digest
+    r3["eval_seconds"] = round(time.perf_counter() - t0, 2)
+    res_3b69 = {tag: r3}
+    print(f"3B-69 {tag} MAE {r3['tuci_3body_kcal_mol']['mae']:.5f} kcal/mol")
+    s66_orient = {tag: analyze_s66a8_orientation_and_begdb_s66x8(s66_path, args.begdb_zip)}
     for tag, so in s66_orient.items():
         print(
             f"  [S66a8/S66x8 {tag}] min_orient={so['s66a8_min_orientation_hits_all66']} "
