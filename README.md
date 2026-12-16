@@ -23,6 +23,45 @@
 
 These are recorded measurements. The [results guide](results/README.md) defines the averages, controls and measurement conditions.
 
+## Try TUCIP from Hugging Face
+
+Open the [training notebook](https://huggingface.co/kurbanintelligencelab/TUCIP/blob/main/quickstart.ipynb) or follow the CPU example below. The [Hugging Face repository](https://huggingface.co/kurbanintelligencelab/TUCIP) provides a training example without the paper’s pretrained weights. The ten synthetic configurations test the workflow only. Their predictions have no physical interpretation.
+
+### Train and evaluate on CPU
+
+Use a Python 3.12 environment with Git installed. Clone the Hugging Face repository into a separate directory because it contains the tutorial's `train.py`.
+
+```bash
+git clone https://huggingface.co/kurbanintelligencelab/TUCIP tucip-hf
+cd tucip-hf
+python -m pip install -r requirements.txt
+python train.py --epochs 1
+python train.py --evaluate
+```
+
+The first run saves `run.pt`. Evaluation reloads it and reports the mean absolute errors for energy (eV) and force components (eV/Å) on the two validation examples. To continue training, run `python train.py --resume --epochs 1`.
+
+### Predict energy and forces
+
+Start Python in `tucip-hf` after training. Pass coordinates in Å and atomic numbers in the same atom order. Keep gradients enabled because TUCIP computes forces from the energy gradient.
+
+```python
+import torch
+from train import build, predict
+
+model = build()
+state = torch.load("run.pt", map_location="cpu", weights_only=True)
+model.load_state_dict(state["model"])
+model.eval()
+
+positions = torch.tensor([[[0., 0., 0.], [1.05, 0., 0.], [0., 1., 0.]]])
+numbers = torch.tensor([[8, 1, 1]])
+energy, forces = predict(model, positions, numbers)
+print(energy.item(), forces.detach().tolist())
+```
+
+For this three-atom example, the model returns one energy and three force vectors. To train with your own reference energies and forces, follow the [NumPy data format and training instructions](https://huggingface.co/kurbanintelligencelab/TUCIP#bring-your-own-molecular-data).
+
 ## Install and run
 
 Use Python 3.10 or later. From a checkout of this repository, install the package and test dependencies.
