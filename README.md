@@ -1,5 +1,7 @@
 # Tunable Unbound Clouds for Interatomic Potentials
 
+[Paper (PDF)](https://arxiv.org/pdf/2612.21153) · [Hugging Face](https://huggingface.co/kurbanintelligencelab/TUCIP)
+
 **Can Polat**<sup>a</sup>, **Mustafa Kurban**<sup>b,c</sup>, **Erchin Serpedin**<sup>a</sup>, and **Hasan Kurban**<sup>d,b</sup>
 
 <sup>a</sup> Department of Electrical and Computer Engineering, Texas A&M University, College Station, Texas, USA.<br>
@@ -61,11 +63,14 @@ The [Lean file](theory/TUCIP.lean) checks mathematical statements in exact real 
 ## Citation
 
 ```bibtex
-@misc{polat2026tucip,
-  title  = {Tunable Unbound Clouds for Interatomic Potentials},
-  author = {Polat, Can and Kurban, Mustafa and Serpedin, Erchin and Kurban, Hasan},
-  year   = {2026},
-  url    = {https://github.com/KurbanIntelligenceLab/TUCIP}
+@misc{polat2026tunable,
+  title={Tunable Unbound Clouds for Interatomic Potentials},
+  author={Can Polat and Mustafa Kurban and Erchin Serpedin and Hasan Kurban},
+  year={2026},
+  eprint={2612.21153},
+  archivePrefix={arXiv},
+  primaryClass={cond-mat.mtrl-sci},
+  url={https://arxiv.org/abs/2612.21153},
 }
 ```
 
